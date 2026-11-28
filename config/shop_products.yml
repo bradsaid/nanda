@@ -11,10 +11,13 @@
 #   a snapshot from 2026-10-29 covers the first ~100 Amazon listings.
 # Amazon links and images were checked live on 2026-10-28. image: product photo URL (Amazon CDN or the
 # store's og:image); optional. Amazon image URLs can go stale; swap in PA-API images before going public.
-
 - item: kukri
-  survivors: ["Trenton Harper"]
-  episodes: [{"series":"Naked and Afraid","season":4,"title":"Fire on the Mountain"}]
+  survivors:
+  - Trenton Harper
+  episodes:
+  - series: Naked and Afraid
+    season: 4
+    title: Fire on the Mountain
   category: blade
   product: Behring Made hand-forged kukri
   brand: Behring Made Knives
@@ -31,7 +34,8 @@
     standard model. No Amazon listing found. The maker's Facebook post is not linked.
 - item: knife
   image: https://m.media-amazon.com/images/I/314PPzUZv7L._AC_SL500_.jpg
-  survivors: ["Eva Rupert"]
+  survivors:
+  - Eva Rupert
   category: blade
   product: Colonial Knife Defiant E.T.A.G. Bushcraft Knife (CE-400)
   brand: Colonial Knife
@@ -52,7 +56,9 @@
     url: https://www.colonialknifecorp.com/products/bushcraft-defiant-model-ce-400
   notes: Manufacturer page showed the item as sold out at time of research.
 - item: knife
-  survivors: ["Laura Zerra"]
+  survivors:
+  - Laura Zerra
+  - Ky Furneaux
   category: blade
   product: Diving Sparrow Knife Works Mako Shark
   brand: Diving Sparrow Knife Works
@@ -64,10 +70,16 @@
   buy:
   - store: dskw.ca
     url: https://www.dskw.ca/mako-shark.php
-  notes: No Amazon listing found. Custom Canadian maker; ordering is through the maker.
+  notes: 'No Amazon listing found. Custom Canadian maker; ordering is through the
+    maker. Ky Furneaux also brought a Diving Sparrow Knife Works machete on Naked
+    and Afraid: Alone (Amazon); model not named.'
+  more_sources:
+  - https://kyfurneaux.com/naked-and-afraid-alone-part-3-right-at-home/
 - item: knife
   image: https://www.extremeinstinct.com/uploads/5/8/0/1/5801928/s504521426379210152_p137_i1_w640.jpeg
-  survivors: ["Matt Wright"]
+  survivors:
+  - Matt Wright
+  - Tray Heinke
   category: blade
   product: Extreme Instinct 'The Naked and NOT Afraid' custom survival knife
   brand: Extreme Instinct
@@ -78,13 +90,21 @@
     the 60-day Louisiana XL Legends challenge.
   more_sources:
   - https://www.extremeinstinct.com/store/p137/The_Naked_and_%22NOT%22_Afraid.html
+  - https://www.extremeinstinct.com/store/p187/Naked_and_%22Not%22_Afraid_Legend%3A_V.2.0.html
+  - https://www.youtube.com/watch?v=JRcYtRQtL1E
   buy:
   - store: extremeinstinct.com
     url: https://www.extremeinstinct.com/store/p137/The_Naked_and_%22NOT%22_Afraid.html
-  notes: Handmade by Matt Wright's shop; not on Amazon.
+  - store: extremeinstinct.com
+    url: https://www.extremeinstinct.com/store/p187/Naked_and_%22Not%22_Afraid_Legend%3A_V.2.0.html
+  notes: Handmade by Matt Wright's shop; not on Amazon. Also sold as smaller variant
+    'Naked and Not Afraid Legend V.2.0' (CPM 3V, 8 in blade). Tray Heinke (S15E10
+    'Not Today, Satan', Mexico) said his challenge knife was a Matt Wright 'Naked
+    and Not Afraid' (Oh Heck NAA interview auto-captions).
 - item: knife
   image: https://static.wixstatic.com/media/8d054f_1bdb56c7acc14e2cbbcdc27ae4f12391%7Emv2.png/v1/fit/w_2500,h_1330,al_c/8d054f_1bdb56c7acc14e2cbbcdc27ae4f12391%7Emv2.png
-  survivors: ["Kaila Cumings"]
+  survivors:
+  - Kaila Cumings
   category: blade
   product: Kaila Cumings Knives custom blades (shop)
   brand: Kaila Cumings Knives
@@ -98,8 +118,12 @@
   notes: Made-to-order/limited; no Amazon listing.
 - item: knife
   image: https://m.media-amazon.com/images/I/51wiUdivizL._AC_SL500_.jpg
-  survivors: ["Laura Zerra"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"Punishment in Panama"}]
+  survivors:
+  - Laura Zerra
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: Punishment in Panama
   category: blade
   product: Kershaw Outcast Bush Knife (model 1079)
   brand: Kershaw
@@ -120,8 +144,12 @@
     page loaded as 'Kershaw Outcast Bush Knife' but stock/seller not verified.
 - item: axe
   image: https://cdn.arizonacustomknives.com/images/products/orig/010130868853146839942.jpg
-  survivors: ["Hakim Isler"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Himalayan Hell"}]
+  survivors:
+  - Hakim Isler
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Himalayan Hell
   category: blade
   product: RMJ Tactical Tengu Ono (Forest Spirit Axe), Hakim Isler design
   brand: RMJ Tactical
@@ -143,7 +171,8 @@
     link was seen only in a Soldier Systems page and was not fetched.
 - item: kukri
   image: https://slysteel.com/wp-content/uploads/2020/09/Survival-Kukri-with-black-Cerakote-clean-primary-grind-with-tan-Micarta-handles.jpg
-  survivors: ["Jeff Zausch"]
+  survivors:
+  - Jeff Zausch
   category: blade
   product: SLYSTEEL Survival Kukri
   brand: SLYSTEEL
@@ -158,8 +187,12 @@
     url: https://slysteel.com/shop/survival-kukri/
   notes: Amazon listing not found.
 - item: knife
-  survivors: ["Ali Williams"]
-  episodes: [{"series":"Naked and Afraid","season":19,"title":"Clash of the Survivalists"}]
+  survivors:
+  - Ali Williams
+  episodes:
+  - series: Naked and Afraid
+    season: 19
+    title: Clash of the Survivalists
   category: blade
   product: Stonegaard Forge 'Wayfinder' custom survival knife
   brand: Stonegaard Forge
@@ -177,8 +210,13 @@
     https://www.reddit.com/r/nakedandafraid/comments/1sxfdl5/what_21_days_in_zambia_did_to_my_knife/.
     Fan wiki episode page: https://www.nakedandafraidfan.com/episodes/419'
 - item: knife
-  survivors: ["EJ Snyder","Zack Buck"]
-  episodes: [{"series":"Naked and Afraid","season":4,"title":"Edge of Madness"}]
+  survivors:
+  - EJ Snyder
+  - Zack Buck
+  episodes:
+  - series: Naked and Afraid
+    season: 4
+    title: Edge of Madness
   category: blade
   product: T.M. Hunt Custom Knives M-18 (16 in, 10 in O1 blade)
   brand: T.M. Hunt Custom Knives
@@ -196,7 +234,8 @@
     and endorsed' on Naked and Afraid.
 - item: knife
   image: https://m.media-amazon.com/images/I/418Qvkn9BPL._AC_SL500_.jpg
-  survivors: ["Melissa Miller"]
+  survivors:
+  - Melissa Miller
   category: blade
   product: TOPS Knives B.O.B. Fieldcraft (Brothers of Bushcraft)
   brand: TOPS Knives
@@ -215,8 +254,13 @@
   notes: Interview does not say which steel/handle variant.
 - item: knife
   image: https://m.media-amazon.com/images/I/41PbyMenXFL._AC_SL500_.jpg
-  survivors: ["Zach Benton"]
-  episodes: [{"series":"Naked and Afraid","season":14,"title":"Haunted and Hungry"}]
+  survivors:
+  - Zach Benton
+  - EJ Snyder
+  episodes:
+  - series: Naked and Afraid
+    season: 14
+    title: Haunted and Hungry
   category: blade
   product: TOPS Knives SXB (Skullcrusher's X-treme Blade, designed by EJ Snyder)
   brand: TOPS Knives
@@ -227,6 +271,7 @@
     Knives SXB fixed blade designed by fellow cast member EJ Snyder.'
   more_sources:
   - https://www.americanoutdoor.guide/survival-gear/xtreme-blade-for-xtreme-situations-e-j-snyder-and-tops-sxb-xtreme-blade-performs-in-the-field/
+  - https://knifenewsroom.com/2016/07/we-talk-naked-and-afraid-hosting-dual-survival-and-tops-sxb-knives-with-ej-snyder/
   buy:
   - store: amazon
     url: https://www.amazon.com/dp/B013YXH7P0
@@ -236,11 +281,16 @@
   - store: theknifeconnection.com
     url: https://theknifeconnection.com/tops-knives-skullcrusher-s-x-treme-blade-sxb-black-traction-coated-9-38-blade-black-linen-micarta-handle/
   notes: Benton's knife was customized, so cosmetic details may differ. Amazon ASINs
-    are SXB listings (variants); check finish before linking.
+    are SXB listings (variants); check finish before linking. EJ Snyder designed the
+    SXB and says he used it 40 days on Naked and Afraid XL S1 (Colombia 2015).
 - item: kukri
   image: https://cdn11.bigcommerce.com/s-99kn4fj7jr/products/607/images/915/35GKP__87866.1611259428.386.513.jpg?c=1
-  survivors: ["Charlie Frattini"]
-  episodes: [{"series":"Naked and Afraid","season":4,"title":"Colombian Conflict"}]
+  survivors:
+  - Charlie Frattini
+  episodes:
+  - series: Naked and Afraid
+    season: 4
+    title: Colombian Conflict
   category: blade
   product: Cold Steel Gurkha Kukri Plus
   brand: Cold Steel
@@ -258,8 +308,12 @@
     Steel page is the CPM-3V version. Amazon listing has almost no detail.
 - item: axe
   image: https://m.media-amazon.com/images/I/617pvb7PVBL._AC_SL500_.jpg
-  survivors: ["Jonathan Klay"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"Island From Hell"}]
+  survivors:
+  - Jonathan Klay
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: Island From Hell
   category: blade
   product: Coleman Camp Axe
   brand: Coleman
@@ -277,8 +331,12 @@
     unknown. Coleman.com showed the item out of stock.
 - item: machete
   image: https://m.media-amazon.com/images/I/61CcstMelTL._AC_SL500_.jpg
-  survivors: ["Dani Julien"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Blood in the Water"}]
+  survivors:
+  - Dani Julien
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Blood in the Water
   category: blade
   product: Condor El Salvador Machete 18 in (black PP handle, leather sheath, 60927)
   brand: Condor Tool & Knife
@@ -295,8 +353,12 @@
     url: https://condortk.com/category/outdoors/el-salvador-machete-18-in-w-leath-sheath/
 - item: machete
   image: https://m.media-amazon.com/images/I/61FzlVR2GpL._AC_SL500_.jpg
-  survivors: ["Tom McElroy"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Argentina Impossible"}]
+  survivors:
+  - Tom McElroy
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Argentina Impossible
   category: blade
   product: Condor Golok Machete 14 in (CTK410-14HCS, walnut handle, leather sheath)
   brand: Condor Tool & Knife
@@ -312,8 +374,16 @@
   notes: Handle/sheath version used on the show is unknown.
 - item: machete
   image: https://m.media-amazon.com/images/I/61Rjr6Qy4hL._AC_SL500_.jpg
-  survivors: ["Adam Young","Fernando Calderon"]
-  episodes: [{"series":"Naked and Afraid","season":2,"title":"The Pain Forest"},{"series":"Naked and Afraid","season":3,"title":"Jungle Love"}]
+  survivors:
+  - Adam Young
+  - Fernando Calderon
+  episodes:
+  - series: Naked and Afraid
+    season: 2
+    title: The Pain Forest
+  - series: Naked and Afraid
+    season: 3
+    title: Jungle Love
   category: blade
   product: Condor Tool & Knife Bushcraft Parang Machete (13 in, model 60953 / CTK423-13HC)
   brand: Condor Tool & Knife
@@ -332,8 +402,12 @@
     url: https://condortk.com/category/survival/bushcraft-parang-machete-w-ballistic/
 - item: machete
   image: https://m.media-amazon.com/images/I/61u9ialOltL._AC_SL500_.jpg
-  survivors: ["Michael Jefferson"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Botswana Breakdown"}]
+  survivors:
+  - Michael Jefferson
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Botswana Breakdown
   category: blade
   product: Elk Ridge ER-279L machete
   brand: Elk Ridge
@@ -353,7 +427,8 @@
   notes: morethanjustsurviving.com's own ASIN is dead.
 - item: hatchet
   image: https://m.media-amazon.com/images/I/71w3WlJslmL._AC_SL500_.jpg
-  survivors: ["Sabrina Mergenthaler"]
+  survivors:
+  - Sabrina Mergenthaler
   category: blade
   product: Estwing E24A Sportsman's Axe (14 in leather grip hatchet)
   brand: Estwing
@@ -367,8 +442,15 @@
     asin: B00BNQR4SG
 - item: machete
   image: https://m.media-amazon.com/images/I/51VkQ6jVx5L._AC_SL500_.jpg
-  survivors: ["Keith Busch"]
-  episodes: [{"series":"Naked and Afraid","season":2,"title":"Paradise Lost"},{"series":"Naked and Afraid","season":4,"title":"Lord of the Rats"}]
+  survivors:
+  - Keith Busch
+  episodes:
+  - series: Naked and Afraid
+    season: 2
+    title: Paradise Lost
+  - series: Naked and Afraid
+    season: 4
+    title: Lord of the Rats
   category: blade
   product: Gerber Gator Machete (full size, nylon sheath)
   brand: Gerber
@@ -384,8 +466,27 @@
   notes: 'Amazon listing title: ''GERBER Gator Machete - Black w/ Nylon Sheath [31-000758]''.'
 - item: machete
   image: https://m.media-amazon.com/images/I/41wBebKcVYL._AC_SL500_.jpg
-  survivors: ["Carrie Booze","Cassie DePecol","Kim Shelton","Steve Hansen"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"The Jungle Curse"},{"series":"Naked and Afraid","season":2,"title":"Double Jeopardy"},{"series":"Naked and Afraid","season":3,"title":"Hearts of Darkness"},{"series":"Naked and Afraid","season":4,"title":"Rumble in the Jungle"},{"series":"Naked and Afraid","season":4,"title":"Lord of the Rats"}]
+  survivors:
+  - Carrie Booze
+  - Cassie DePecol
+  - Kim Shelton
+  - Steve Hansen
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: The Jungle Curse
+  - series: Naked and Afraid
+    season: 2
+    title: Double Jeopardy
+  - series: Naked and Afraid
+    season: 3
+    title: Hearts of Darkness
+  - series: Naked and Afraid
+    season: 4
+    title: Rumble in the Jungle
+  - series: Naked and Afraid
+    season: 4
+    title: Lord of the Rats
   category: blade
   product: Gerber Gator Machete Jr. (31-000759) with nylon sheath
   brand: Gerber
@@ -404,8 +505,12 @@
     not separately located on Amazon.
 - item: knife
   image: https://m.media-amazon.com/images/I/518GvWoBekL._AC_SL500_.jpg
-  survivors: ["EJ Snyder"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"Terror in Tanzania"}]
+  survivors:
+  - EJ Snyder
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: Terror in Tanzania
   category: blade
   product: KA-BAR Black Tanto knife
   brand: KA-BAR
@@ -426,8 +531,20 @@
     listing; serration/variant not verified against the episode.'
 - item: kukri
   image: https://m.media-amazon.com/images/I/5116SIoZFnL._AC_SL500_.jpg
-  survivors: ["Ryan Holt","Trenton Harper","Tyler Steinle"]
-  episodes: [{"series":"Naked and Afraid","season":2,"title":"Man vs. Amazon"},{"series":"Naked and Afraid","season":4,"title":"Alligator Alley"},{"series":"Naked and Afraid","season":4,"title":"Fire on the Mountain"}]
+  survivors:
+  - Ryan Holt
+  - Trenton Harper
+  - Tyler Steinle
+  episodes:
+  - series: Naked and Afraid
+    season: 2
+    title: Man vs. Amazon
+  - series: Naked and Afraid
+    season: 4
+    title: Alligator Alley
+  - series: Naked and Afraid
+    season: 4
+    title: Fire on the Mountain
   category: blade
   product: KA-BAR Kukri (2-1249-9)
   brand: KA-BAR
@@ -451,8 +568,12 @@
     Black Handle and Sheath''.'
 - item: machete
   image: https://m.media-amazon.com/images/I/51yXniuMaCL._AC_SL500_.jpg
-  survivors: ["Manu Toigo"]
-  episodes: [{"series":"Naked and Afraid","season":2,"title":"Double Jeopardy"}]
+  survivors:
+  - Manu Toigo
+  episodes:
+  - series: Naked and Afraid
+    season: 2
+    title: Double Jeopardy
   category: blade
   product: Ontario Knife Co. 6145 / 1-18 18 in Military Machete
   brand: Ontario Knife Company
@@ -469,8 +590,12 @@
   notes: Base Amazon listing is machete only; sheath sold separately.
 - item: knife
   image: https://www.trustedknives.com/wp-content/uploads/2024/01/tops-hawkes-hellion-hkh-2020.webp
-  survivors: ["Chris Fischer"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Playing With Fire"}]
+  survivors:
+  - Chris Fischer
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Playing With Fire
   category: blade
   product: TOPS Knives Hawke's Hellion Survivor 2020
   brand: TOPS Knives
@@ -489,7 +614,8 @@
     sellers.
 - item: knife
   image: https://m.media-amazon.com/images/I/81JNU-yGHlL._AC_SL500_.jpg
-  survivors: ["Shannon Thomas"]
+  survivors:
+  - Shannon Thomas
   category: blade
   product: TOPS Knives Tom Brown Tracker (TBT-010)
   brand: TOPS Knives
@@ -504,8 +630,12 @@
   notes: Handle/coating variant used on the show not confirmed.
 - item: machete
   image: https://m.media-amazon.com/images/I/311E20D3T9L._AC_SL500_.jpg
-  survivors: ["Amanda Leigh"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Nicaragua Nightmare"}]
+  survivors:
+  - Amanda Leigh
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Nicaragua Nightmare
   category: blade
   product: Woodman's Pal Model 145 Long Reach
   brand: Woodman's Pal (Pro Tool Industries)
@@ -522,8 +652,12 @@
     asin: B0009DV5RU
 - item: knife
   image: https://m.media-amazon.com/images/I/61MhacvBb-L._AC_SL500_.jpg
-  survivors: ["Billy Berger"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"Beware the Bayou"}]
+  survivors:
+  - Billy Berger
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: Beware the Bayou
   category: blade
   product: Buck 113 Ranger Skinner hunting knife
   brand: Buck Knives
@@ -540,8 +674,12 @@
     Equivalent only; original was custom.'
 - item: tomahawk
   image: https://m.media-amazon.com/images/I/618DI4IARoL._AC_SL500_.jpg
-  survivors: ["Luke McLaughlin"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Primal Fear"}]
+  survivors:
+  - Luke McLaughlin
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Primal Fear
   category: blade
   product: Cold Steel Frontier Hawk (90FH)
   brand: Cold Steel
@@ -573,8 +711,12 @@
   notes: The original knife was a custom piece; this is only a look-alike.
 - item: machete
   image: https://m.media-amazon.com/images/I/71GCzC2GbEL._AC_SL500_.jpg
-  survivors: ["Puma Cabra"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"Breaking Borneo"}]
+  survivors:
+  - Puma Cabra
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: Breaking Borneo
   category: blade
   product: Condor Tool & Knife Pack Golok / survival machete
   brand: Condor Tool & Knife
@@ -592,7 +734,8 @@
     original is not buyable.
 - item: knife
   image: https://m.media-amazon.com/images/I/61g1BJmqQML._AC_SL500_.jpg
-  survivors: ["Kaila Cumings"]
+  survivors:
+  - Kaila Cumings
   category: blade
   product: CRKT Bugsy fixed blade (Kaila Cumings design)
   brand: CRKT
@@ -628,7 +771,8 @@
   notes: Amazon page body text showed a different ASIN than the URL; URL ASIN recorded.
 - item: knife
   image: https://cdn11.bigcommerce.com/s-9ovoti0bdi/products/93840/images/269243/LT_Wright_SMKW_Exclusive_The_Naked_G.O.A.T._Primal_Fixed_Blade_Knife_ScandiGreen_Micarta_NGPRIMAL02__29276.1772638296.386.513.jpg?c=1
-  survivors: ["EJ Snyder"]
+  survivors:
+  - EJ Snyder
   category: blade
   product: L.T. Wright x SMKW Naked G.O.A.T. Primal
   brand: L.T. Wright Knives / Smoky Mountain Knife Works
@@ -644,8 +788,12 @@
     page itself. May be sold out.
 - item: machete
   image: https://m.media-amazon.com/images/I/61owomVFenL._AC_SL500_.jpg
-  survivors: ["Aaron Phillips"]
-  episodes: [{"series":"Naked and Afraid","season":6,"title":"All Falls Down"}]
+  survivors:
+  - Aaron Phillips
+  episodes:
+  - series: Naked and Afraid
+    season: 6
+    title: All Falls Down
   category: blade
   product: SOG SOGfari 13 in Machete (MC01-N)
   brand: SOG
@@ -663,7 +811,8 @@
   notes: Brand is confirmed by the survivor; the SOGfari model is a guess among SOG
     machetes. Match is only 'similar'.
 - item: knife
-  survivors: ["Melissa Miller"]
+  survivors:
+  - Melissa Miller
   category: blade
   product: T.Kell Knives WharnEDC
   brand: T.Kell Knives
@@ -678,8 +827,12 @@
   notes: EDC collaboration, not a show-used tool. No Amazon listing.
 - item: axe
   image: https://m.media-amazon.com/images/I/41tVzXssicL._AC_SL500_.jpg
-  survivors: ["Alyssa Ballestero"]
-  episodes: [{"series":"Naked and Afraid","season":4,"title":"Mayan Sacrifice"}]
+  survivors:
+  - Alyssa Ballestero
+  episodes:
+  - series: Naked and Afraid
+    season: 4
+    title: Mayan Sacrifice
   category: carpentry tool
   product: Gransfors Bruks Small Forest Axe
   brand: Gransfors Bruks
@@ -699,8 +852,12 @@
   notes: 'Amazon title: ''Gransfors Bruks Small Forest Axe 19 Inch, 420''.'
 - item: duct tape
   image: https://m.media-amazon.com/images/I/61CHJnlMGdL._AC_SL500_.jpg
-  survivors: ["Joshua Bell"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Nicaragua Nightmare"}]
+  survivors:
+  - Joshua Bell
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Nicaragua Nightmare
   category: comfort item
   product: Duck Brand Color Duct Tape, Blue, 1.88 in x 20 yd (model 1304959)
   brand: Duck Brand
@@ -721,8 +878,16 @@
     brand not stated.
 - item: tarp
   image: https://m.media-amazon.com/images/I/61cBf6Yts0L._AC_SL500_.jpg
-  survivors: ["Lindsay Boisclair","Steven Townes"]
-  episodes: [{"series":"Naked and Afraid","season":6,"title":"Hell or High Water"},{"series":"Naked and Afraid","season":9,"title":"Thieves in the Night"}]
+  survivors:
+  - Lindsay Boisclair
+  - Steven Townes
+  episodes:
+  - series: Naked and Afraid
+    season: 6
+    title: Hell or High Water
+  - series: Naked and Afraid
+    season: 9
+    title: Thieves in the Night
   category: comfort item
   product: AquaQuest Guide Tarp 10x7 ft, 40D ripstop (olive)
   brand: AquaQuest
@@ -754,8 +919,16 @@
     on size, so check before linking.
 - item: hammock
   image: https://m.media-amazon.com/images/I/71lmd8+Cy+L._AC_SL500_.jpg
-  survivors: ["Sarah Bartell","Trent Nielsen"]
-  episodes: [{"series":"Naked and Afraid","season":5,"title":"Fear the Unknown"},{"series":"Naked and Afraid","season":10,"title":"Threesome"}]
+  survivors:
+  - Sarah Bartell
+  - Trent Nielsen
+  episodes:
+  - series: Naked and Afraid
+    season: 5
+    title: Fear the Unknown
+  - series: Naked and Afraid
+    season: 10
+    title: Threesome
   category: comfort item
   product: ENO (Eagles Nest Outfitters) DoubleNest Hammock
   brand: ENO
@@ -775,8 +948,25 @@
     account.
 - item: duct tape
   image: https://m.media-amazon.com/images/I/71oP3WGxjNL._AC_SL500_.jpg
-  survivors: ["Amy Zindler","Anastasia Ashley","Jonathan Short","Joshua Bell","Malu Beyonce"]
-  episodes: [{"series":"Naked and Afraid","season":7,"title":"The Lost World"},{"series":"Naked and Afraid","season":8,"title":"Belize Breakdown"},{"series":"Naked and Afraid","season":15,"title":"Not Today, Satan"},{"series":"Naked and Afraid","season":17,"title":"Put Up or Shut Up"}]
+  survivors:
+  - Amy Zindler
+  - Anastasia Ashley
+  - Jonathan Short
+  - Joshua Bell
+  - Malu Beyonce
+  episodes:
+  - series: Naked and Afraid
+    season: 7
+    title: The Lost World
+  - series: Naked and Afraid
+    season: 8
+    title: Belize Breakdown
+  - series: Naked and Afraid
+    season: 15
+    title: Not Today, Satan
+  - series: Naked and Afraid
+    season: 17
+    title: Put Up or Shut Up
   category: comfort item
   product: Gorilla Duct Tape, Black, 1.88 in x 35 yd
   brand: Gorilla
@@ -812,7 +1002,8 @@
     covers several sizes.
 - item: hide
   image: https://m.media-amazon.com/images/I/8103T-Z6amL._AC_SL500_.jpg
-  survivors: ["Darrin Reay"]
+  survivors:
+  - Darrin Reay
   category: comfort item
   product: Leather Unlimited A-grade deerskin leather hide, 2-3 oz
   brand: Leather Unlimited
@@ -865,8 +1056,21 @@
     alternative.
 - item: mosquito net
   image: https://m.media-amazon.com/images/I/81A4W3hv1WL._AC_SL500_.jpg
-  survivors: ["Allison Frueh","Bo Stuart","Kate Wentworth","Lacey Jones"]
-  episodes: [{"series":"Naked and Afraid","season":8,"title":"Belize Breakdown"},{"series":"Naked and Afraid","season":10,"title":"Honduran Hell"},{"series":"Naked and Afraid","season":19,"title":"Flesh and Fangs"}]
+  survivors:
+  - Allison Frueh
+  - Bo Stuart
+  - Kate Wentworth
+  - Lacey Jones
+  episodes:
+  - series: Naked and Afraid
+    season: 8
+    title: Belize Breakdown
+  - series: Naked and Afraid
+    season: 10
+    title: Honduran Hell
+  - series: Naked and Afraid
+    season: 19
+    title: Flesh and Fangs
   category: comfort item
   product: Sea to Summit Nano Mosquito Pyramid Net Shelter (single)
   brand: Sea to Summit
@@ -888,7 +1092,11 @@
     links are the Insect Shield/permethrin-treated single. Not identified on the show.
 - item: cordage
   image: https://m.media-amazon.com/images/I/519PyM8D31L._AC_SL500_.jpg
-  survivors: ["Bulent Gurcan","Daniel Rosenberg","Kaiela Hobart","Wes Harper"]
+  survivors:
+  - Bulent Gurcan
+  - Daniel Rosenberg
+  - Kaiela Hobart
+  - Wes Harper
   category: cordage
   product: "#36 tarred twisted nylon bank line, 1/4 lb (about 117 ft)"
   brand: Generic (Amazon seller listing shows brand 'Artist Unknown')
@@ -906,7 +1114,12 @@
   notes: Typical bushcraft cordage; the cordage on the show is unspecified.
 - item: paracord
   image: https://m.media-amazon.com/images/I/71Sd-p-lW9L._AC_SL500_.jpg
-  survivors: ["Chev Dixon","Dawn Dussault","EJ Snyder","Greg Wells","Michael Angulo"]
+  survivors:
+  - Chev Dixon
+  - Dawn Dussault
+  - EJ Snyder
+  - Greg Wells
+  - Michael Angulo
   category: cordage
   product: Atwood Rope MFG 550 Paracord, 100 ft, 7-strand core
   brand: Atwood Rope MFG
@@ -925,8 +1138,12 @@
   notes: Made in Ohio. Not MIL-SPEC (per TruePrepper review). Amazon listing is the
     OD color; other colors have separate ASINs.
 - item: slack line
-  survivors: ["Elijah Strongheart"]
-  episodes: [{"series":"Naked and Afraid","season":14,"title":"Night Stalkers"}]
+  survivors:
+  - Elijah Strongheart
+  episodes:
+  - series: Naked and Afraid
+    season: 14
+    title: Night Stalkers
   category: cordage
   product: Gibbon Slacklines Classic Slackline, 15 m (49 ft) kit
   brand: Gibbon Slacklines
@@ -958,8 +1175,12 @@
   notes: No Amazon.com listing for this rope was seen in search results.
 - item: slack line
   image: https://m.media-amazon.com/images/I/61m5HhgWc9L._AC_SL500_.jpg
-  survivors: ["Elijah Strongheart"]
-  episodes: [{"series":"Naked and Afraid","season":14,"title":"Night Stalkers"}]
+  survivors:
+  - Elijah Strongheart
+  episodes:
+  - series: Naked and Afraid
+    season: 14
+    title: Night Stalkers
   category: cordage
   product: Slackline Industries Base Line 50 ft kit
   brand: Slackline Industries
@@ -975,8 +1196,17 @@
   notes: Second option for a slackline link.
 - item: climbing rope
   image: https://m.media-amazon.com/images/I/516V6heHZ5L._AC_SL500_.jpg
-  survivors: ["Darrin Reay","Shannon Kulpa","Wes Harper"]
-  episodes: [{"series":"Naked and Afraid","season":4,"title":"Lord of the Rats"},{"series":"Naked and Afraid","season":7,"title":"Hangry"}]
+  survivors:
+  - Darrin Reay
+  - Shannon Kulpa
+  - Wes Harper
+  episodes:
+  - series: Naked and Afraid
+    season: 4
+    title: Lord of the Rats
+  - series: Naked and Afraid
+    season: 7
+    title: Hangry
   category: cordage
   product: Sterling VR9 9.8mm Dynamic Climbing Rope, 60 m
   brand: Sterling Ropes
@@ -1031,7 +1261,13 @@
     url: https://www.amazon.com/dp/B005AJD8EQ
     asin: B005AJD8EQ
   notes: Brand used on the show is unknown; Council Tool is a generic, widely available
-    Pulaski.
+    Pulaski. Blair Braverman lists a Pulaski among team tools on her XL South Africa
+    challenge (brand not stated); card stays Similar.
+  survivors:
+  - Blair Braverman
+  - Gary Golding
+  more_sources:
+  - https://www.outsideonline.com/culture/books-media/naked-and-afraid-real-blair-braverman/
 - item: shovel
   category: digging tool
   product: Gerber Gorge folding shovel
@@ -1046,8 +1282,15 @@
   notes: No Amazon listing for this shovel was seen in results.
 - item: shovel
   image: https://m.media-amazon.com/images/I/61Dw2q7MxsL._AC_SL500_.jpg
-  survivors: ["John Hogfoss","Russell Sage","Sarah Danser","Trish Bulinsky"]
-  episodes: [{"series":"Naked and Afraid XL","season":5,"title":"Waterworld"}]
+  survivors:
+  - John Hogfoss
+  - Russell Sage
+  - Sarah Danser
+  - Trish Bulinsky
+  episodes:
+  - series: Naked and Afraid XL
+    season: 5
+    title: Waterworld
   category: digging tool
   product: SOG Entrenching Tool (F08-N) folding shovel
   brand: SOG
@@ -1081,10 +1324,18 @@
     asin: B00US61QQI
   - store: fire-fast.com
     url: https://fire-fast.com/products/trekker-waterproof-fire-starter
-  notes: 'Other pages seen: https://fire-fast.com/pages/about-us.'
+  notes: 'Other pages seen: https://fire-fast.com/pages/about-us. Also on Sara Kunz''s
+    personal My Survival Gear list (recommender; not show use). Amazon link unchanged.'
+  survivors:
+  - Sara Kunz
+  more_sources:
+  - https://www.youtube.com/watch?v=I1iBKmguQRM
 - item: fire starter
   image: https://purefiretactical.com/wp-content/uploads/2023/10/a31292_0d5658d3dc0b41f093966f62284a08d8mv2-e1696347314569.webp
-  episodes: [{"series":"Naked and Afraid","season":2,"title":"Man vs. Amazon"}]
+  episodes:
+  - series: Naked and Afraid
+    season: 2
+    title: Man vs. Amazon
   category: fire starting tool
   product: Purefire Tactical magnesium + ferro rod fire starter (Folding / Survival
     model)
@@ -1103,9 +1354,13 @@
   notes: Amazon listing not found. EJ's morethanjustsurviving.com comment says it
     was linked on Amazon at the time, but no ASIN was seen. Etsy seller says it was
     the item they chose on four of their own challenges (seller identity not verified).
+    EJ's gear page also mentions a 'Skullcrusher Signature Series' edition (~$40)
+    that may be discontinued; no buy link added.
+  more_sources: []
 - item: fire starter
   image: https://m.media-amazon.com/images/I/71CBq4z-3lL._AC_SL500_.jpg
-  survivors: ["Russell Sage"]
+  survivors:
+  - Russell Sage
   category: fire starting tool
   product: Coleman Magnesium Fire Starter
   brand: Coleman
@@ -1121,8 +1376,14 @@
   notes: 'Amazon page title verified: Coleman Company Magnesium Fire Starter.'
 - item: fire starter
   image: https://m.media-amazon.com/images/I/7153vU1+CBL._AC_SL500_.jpg
-  survivors: ["Alana Barfield","Justin Bullard"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Blood in the Water"}]
+  survivors:
+  - Alana Barfield
+  - Justin Bullard
+  - Lisa Coray
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Blood in the Water
   category: fire starting tool
   product: Light My Fire Swedish FireSteel 2.0 Army 12,000 Strike Fire Starter with
     whistle (orange)
@@ -1130,7 +1391,8 @@
   match: likely
   availability: out_of_stock
   used_by: S2E3 Alana Barfield; S3E3 Justin Bullard; S4E7 Danielle Beauchemin (2.0
-    with whistle); also brought by Alana Barfield in XL S1
+    with whistle); also brought by Alana Barfield in XL S1; Lisa Coray S3E6 'Argentina
+    Impossible' (BLACK Army 12,000 colorway; card is the orange 2.0)
   evidence_url: https://morethanjustsurviving.com/naked-and-afraid-survival-gear/
   evidence: morethanjustsurviving.com per-episode gear lists name 'Light My Fire Swedish
     FireSteel 12,000 Strike Fire Starter' (and 'FireSteel 2.0 with Emergency Whistle'
@@ -1141,10 +1403,13 @@
     asin: B00440VIYY
   notes: Brand site shows the current model as 'FireSteel Army 2in1'. Alana Barfield's
     XL S1 starter is from the fan wiki (items listed as 'fire starter' only), not
-    a brand statement.
+    a brand statement. Lisa Coray's unit was the black Army 12,000; this card is the
+    orange 2.0 listing. Label stays likely.
+  more_sources: []
 - item: fire starter
   image: https://m.media-amazon.com/images/I/51XyP0gLvFL._AC_SL500_.jpg
-  survivors: ["EJ Snyder"]
+  survivors:
+  - EJ Snyder
   category: fire starting tool
   product: Purefire Tactical Firestarter, Survival Model (magnesium + ferro rod, hollow
     handle)
@@ -1164,11 +1429,41 @@
     url: https://purefiretactical.com/our-products/
   notes: Cast-member statement, though posted as a blog comment (we cannot verify
     the account). Current Amazon listing is a newer one (first available Dec 2023);
-    the 2014 product may differ slightly.
+    the 2014 product may differ slightly. EJ's gear page also mentions a 'Skullcrusher
+    Signature Series' edition (~$40) that may be discontinued; no buy link added.
+  more_sources:
+  - https://ejsnyder333.wixsite.com/skullcrusher/gear--gadget-reviews
 - item: fire starter
   image: https://m.media-amazon.com/images/I/51chhDV4X4L._AC_SL500_.jpg
-  survivors: ["Afften DeShazer","AK Kaye","Alison Teal","Ashley Burns","Christina McQueen","Jeff Zausch","Ky Furneaux","Samantha Pearson","Zack Buck"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"Island From Hell"},{"series":"Naked and Afraid","season":1,"title":"Beware the Bayou"},{"series":"Naked and Afraid","season":2,"title":"Man vs. Amazon"},{"series":"Naked and Afraid","season":3,"title":"Botswana Breakdown"},{"series":"Naked and Afraid","season":4,"title":"Rumble in the Jungle"},{"series":"Naked and Afraid","season":4,"title":"Edge of Madness"}]
+  survivors:
+  - Afften DeShazer
+  - AK Kaye
+  - Alison Teal
+  - Ashley Burns
+  - Christina McQueen
+  - Jeff Zausch
+  - Ky Furneaux
+  - Samantha Pearson
+  - Zack Buck
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: Island From Hell
+  - series: Naked and Afraid
+    season: 1
+    title: Beware the Bayou
+  - series: Naked and Afraid
+    season: 2
+    title: Man vs. Amazon
+  - series: Naked and Afraid
+    season: 3
+    title: Botswana Breakdown
+  - series: Naked and Afraid
+    season: 4
+    title: Rumble in the Jungle
+  - series: Naked and Afraid
+    season: 4
+    title: Edge of Madness
   category: fire starting tool
   product: Ultimate Survival Technologies (UST) BlastMatch Fire Starter (one-handed
     flint)
@@ -1187,8 +1482,24 @@
   notes: Most-used brought fire starter in seasons 1-4.
 - item: fire starter
   image: https://m.media-amazon.com/images/I/61A4f8eNPvL._AC_SL500_.jpg
-  survivors: ["Amber Hargrove","Jaclyn McCaffrey","Phaedra Brothers","Shane Lewis"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"The Jungle Curse"},{"series":"Naked and Afraid","season":3,"title":"Jungle Love"},{"series":"Naked and Afraid","season":3,"title":"Himalayan Hell"},{"series":"Naked and Afraid","season":4,"title":"Alligator Alley"}]
+  survivors:
+  - Amber Hargrove
+  - Jaclyn McCaffrey
+  - Phaedra Brothers
+  - Shane Lewis
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: The Jungle Curse
+  - series: Naked and Afraid
+    season: 3
+    title: Jungle Love
+  - series: Naked and Afraid
+    season: 3
+    title: Himalayan Hell
+  - series: Naked and Afraid
+    season: 4
+    title: Alligator Alley
   category: fire starting tool
   product: UST StrikeForce Fire Starter (orange, flint bar with striker cap)
   brand: Ultimate Survival Technologies (UST)
@@ -1222,8 +1533,20 @@
   notes: Equivalent only.
 - item: fire starter
   image: https://m.media-amazon.com/images/I/51xIRS8vImL._AC_SL500_.jpg
-  survivors: ["Brandon Dix","Robin Barber","Tom Touw"]
-  episodes: [{"series":"Naked and Afraid","season":4,"title":"Garden of Evil"},{"series":"Naked and Afraid","season":6,"title":"Hell or High Water"},{"series":"Naked and Afraid","season":3,"title":"Hearts of Darkness"}]
+  survivors:
+  - Brandon Dix
+  - Robin Barber
+  - Tom Touw
+  episodes:
+  - series: Naked and Afraid
+    season: 4
+    title: Garden of Evil
+  - series: Naked and Afraid
+    season: 6
+    title: Hell or High Water
+  - series: Naked and Afraid
+    season: 3
+    title: Hearts of Darkness
   category: fire starting tool
   product: Generic waterproof magnesium + flint fire starter bar (SE FS374 shown)
   brand: SE
@@ -1245,8 +1568,12 @@
     Magnesium Firestarter Kit ... FS374''.'
 - item: glass magnifier lens
   image: https://m.media-amazon.com/images/I/51hj6xOtgyL._AC_SL500_.jpg
-  survivors: ["Honora Bowen"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Dunes of Despair"}]
+  survivors:
+  - Honora Bowen
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Dunes of Despair
   category: fire starting tool
   product: Glass lens handheld magnifier (SE 5x, 2 in)
   brand: SE
@@ -1263,7 +1590,8 @@
     Generic equivalent; brand on screen unknown.'
 - item: fire starter
   image: https://m.media-amazon.com/images/I/71CbXRAnOgL._AC_SL500_.jpg
-  survivors: ["EJ Snyder"]
+  survivors:
+  - EJ Snyder
   category: fire starting tool
   product: Live Fire Original emergency fire starter
   brand: Live Fire Gear
@@ -1280,7 +1608,17 @@
   notes: Endorsement only. Confirm the Amazon seller before linking.
 - item: bow drill kit
   image: https://m.media-amazon.com/images/I/81a9d0pNfcL._AC_SL500_.jpg
-  survivors: ["Alyssa Ballestero","Chad Keel","David Scott","Jesse Everett","Kim Kelly","Laura Zerra","Maria Corrales","Scott Thompson","Tara Skubella","Vincent Pinto"]
+  survivors:
+  - Alyssa Ballestero
+  - Chad Keel
+  - David Scott
+  - Jesse Everett
+  - Kim Kelly
+  - Laura Zerra
+  - Maria Corrales
+  - Scott Thompson
+  - Tara Skubella
+  - Vincent Pinto
   category: fire starting tool
   product: Primitive Fire Bow Drill Fire Starter Kit, 7-piece set
   brand: Primitive Fire
@@ -1369,7 +1707,8 @@
   notes: Brand site only (Amazon listing not found).
 - item: ''
   image: https://m.media-amazon.com/images/I/8184qUyH5YL._AC_SL500_.jpg
-  survivors: ["Dani Beau"]
+  survivors:
+  - Dani Beau
   category: fire starting tool
   product: Wazoo Survival Gear Bushcraft Bracelet / Necklace
   brand: Wazoo Survival Gear
@@ -1388,7 +1727,8 @@
     Which Amazon ASIN is bracelet vs necklace was not verified.
 - item: fishing kit
   image: https://m.media-amazon.com/images/I/81HHgHPdv8L._AC_SL500_.jpg
-  survivors: ["Melissa Miller"]
+  survivors:
+  - Melissa Miller
   category: fishing tool
   product: Yoyito aluminum hand line reel pocket fishing kit (Cuban-yoyo style handline)
   brand: Yoyito
@@ -1413,7 +1753,8 @@
     consent banner in my fetch, so the page title is the evidence.
 - item: snorkel mask
   image: https://m.media-amazon.com/images/I/81wwhKULVwL._AC_SL500_.jpg
-  survivors: ["Sarah Danser"]
+  survivors:
+  - Sarah Danser
   category: fishing tool
   product: Sea Sports low volume freediving/spearfishing mask (survivor fitted bifocal
     lenses and a slap strap)
@@ -1482,7 +1823,12 @@
   notes: Small emergency paddle, not a full-size kayak paddle.
 - item: cast net
   image: https://m.media-amazon.com/images/I/71TuhKAminL._AC_SL500_.jpg
-  survivors: ["Christopher James","Frank Eytcheson","James Lewis","Phaedra Brothers","Russell Sage"]
+  survivors:
+  - Christopher James
+  - Frank Eytcheson
+  - James Lewis
+  - Phaedra Brothers
+  - Russell Sage
   category: fishing tool
   product: Betts Tyzac Series cast net with utility box, 6 ft x 3/8 inch
   brand: Betts
@@ -1499,7 +1845,13 @@
   notes: Check local cast-net regulations.
 - item: gator line and hooks
   image: https://m.media-amazon.com/images/I/8174NxGgiLL._AC_SL500_.jpg
-  survivors: ["Adam Kavanagh","Amber Hargrove","Lacey Jones","Ryan Holt","Steven Lee Hall Jr","Tori Huggins"]
+  survivors:
+  - Adam Kavanagh
+  - Amber Hargrove
+  - Lacey Jones
+  - Ryan Holt
+  - Steven Lee Hall Jr
+  - Tori Huggins
   category: fishing tool
   product: 'Catahoula Gator Getter alligator kit (six 12/0 hooks, six ~30 ft lengths
     of #96 tarred twisted twine, six clothespins)'
@@ -1521,7 +1873,8 @@
   notes: Alligator regulations vary by state; check local law.
 - item: diving mask
   image: https://m.media-amazon.com/images/I/61rJhP88xKL._AC_SL500_.jpg
-  survivors: ["Max Djenohan"]
+  survivors:
+  - Max Djenohan
   category: fishing tool
   product: Cressi F1 frameless snorkel/dive mask
   brand: Cressi
@@ -1583,7 +1936,9 @@
   notes: Mask plus dry-top snorkel set.
 - item: fins
   image: https://m.media-amazon.com/images/I/71zzzeOV4KL._AC_SL500_.jpg
-  survivors: ["Jeff Zausch","Matt Wright"]
+  survivors:
+  - Jeff Zausch
+  - Matt Wright
   category: fishing tool
   product: Cressi Rondinella full foot snorkeling fins
   brand: Cressi
@@ -1629,7 +1984,9 @@
   notes: Check local cast-net regulations.
 - item: bailer
   image: https://m.media-amazon.com/images/I/61J4Jv1Wr0L._AC_SL500_.jpg
-  survivors: ["Ben Johnson","Sarah Danser"]
+  survivors:
+  - Ben Johnson
+  - Sarah Danser
   category: fishing tool
   product: Five Oceans 1 liter marine scoop bailer FO2149
   brand: Five Oceans
@@ -1694,8 +2051,13 @@
     confirm quantity.
 - item: swimming goggles
   image: https://m.media-amazon.com/images/I/61V+osYFKdL._AC_SL500_.jpg
-  survivors: ["Clint Jivoin","Jena Ocean"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"Punishment in Panama"}]
+  survivors:
+  - Clint Jivoin
+  - Jena Ocean
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: Punishment in Panama
   category: fishing tool
   product: Speedo Vanquisher 2.0 swim goggles
   brand: Speedo
@@ -1730,7 +2092,8 @@
     listing page.
 - item: bow
   image: https://static.wixstatic.com/media/dc2dca_92ed8e7d3b8e408c99e1316f0dc10962%7Emv2.png/v1/fit/w_2500,h_1330,al_c/dc2dca_92ed8e7d3b8e408c99e1316f0dc10962%7Emv2.png
-  survivors: ["Matt Wright"]
+  survivors:
+  - Matt Wright
   category: hunting weapon
   product: Great Plains bows built for the show (solid diamond-wood riser, bamboo
     core, mesquite laminations)
@@ -1752,7 +2115,9 @@
     page. Custom shop, long lead times likely, not an impulse buy.
 - item: bow
   image: https://static.wixstatic.com/media/dc2dca_92ed8e7d3b8e408c99e1316f0dc10962%7Emv2.png/v1/fit/w_2500,h_1330,al_c/dc2dca_92ed8e7d3b8e408c99e1316f0dc10962%7Emv2.png
-  survivors: ["Brooke Wright","Matt Wright"]
+  survivors:
+  - Brooke Wright
+  - Matt Wright
   category: hunting weapon
   product: Great Plains custom traditional longbow/recurve (Matt Wright's and Brooke
     Wright's show bows; 'Piranha Bushcrafter' and 'Osage' longbow models named)
@@ -1772,8 +2137,12 @@
     I did not find a product page named 'Piranha Bushcrafter', so the exact custom
     model could not be matched to a listing.
 - item: bow
-  survivors: ["Warrick Harvey"]
-  episodes: [{"series":"Naked and Afraid","season":14,"title":"Sibling Survival"}]
+  survivors:
+  - Warrick Harvey
+  episodes:
+  - series: Naked and Afraid
+    season: 14
+    title: Sibling Survival
   category: hunting weapon
   product: Harvey Archery handmade laminated bow (Crowned Eagle hybrid longbow is
     the listed example)
@@ -1821,7 +2190,8 @@
   notes: Includes target ammo per listing title.
 - item: bow
   image: https://m.media-amazon.com/images/I/41sg1wt6tyL._AC_SL500_.jpg
-  survivors: ["Melissa Miller"]
+  survivors:
+  - Melissa Miller
   category: hunting weapon
   product: Bear Archery Kodiak Hunter recurve bow (current production)
   brand: Bear Archery
@@ -1841,7 +2211,10 @@
     One dealer page flags the 50 lb as unorderable.
 - item: blow gun
   image: https://m.media-amazon.com/images/I/71wLC93o2OL._AC_SL500_.jpg
-  survivors: ["Angela Hammer","Matt Alexander","Tim Phillips"]
+  survivors:
+  - Angela Hammer
+  - Matt Alexander
+  - Tim Phillips
   category: hunting weapon
   product: Berserker Blowguns .40 cal MJOLNIR hunting blowgun with 20 darts
   brand: Berserker Blowguns
@@ -1875,7 +2248,8 @@
   notes: Amazon listing not found.
 - item: atlatl
   image: https://m.media-amazon.com/images/I/71UORWGqWfL._AC_SL500_.jpg
-  survivors: ["Steven Lee Hall Jr"]
+  survivors:
+  - Steven Lee Hall Jr
   category: hunting weapon
   product: Catatonk Hunter atlatl with three 6 ft fletched darts (Amazon listing title)
   brand: 'Unknown (listing title only: ''Catatonk Hunter'')'
@@ -1893,7 +2267,8 @@
   notes: Generic commercial equivalent.
 - item: spear gun
   image: https://m.media-amazon.com/images/I/61Dx0P5-naL._AC_SL500_.jpg
-  survivors: ["Jena Ocean"]
+  survivors:
+  - Jena Ocean
   category: hunting weapon
   product: Cressi Apache aluminum speargun (entry-level, closed muzzle; sizes 35-75
     cm)
@@ -1912,7 +2287,12 @@
     are restricted or illegal in some places; check local rules.
 - item: pole spear
   image: https://m.media-amazon.com/images/I/51qmxCXSkqL._AC_SL500_.jpg
-  survivors: ["Chris Fischer","Eva Rupert","Ky Furneaux","Ryan Holt","Steven Lee Hall Jr"]
+  survivors:
+  - Chris Fischer
+  - Eva Rupert
+  - Ky Furneaux
+  - Ryan Holt
+  - Steven Lee Hall Jr
   category: hunting weapon
   product: Cressi FG2 fiberglass pole spear
   brand: Cressi
@@ -1930,7 +2310,11 @@
   notes: Budget pole spear.
 - item: sling shot
   image: https://m.media-amazon.com/images/I/61oNJ9IwgDL._AC_SL500_.jpg
-  survivors: ["Brandon Snyder","Matt Alexander","Robin Hill","Steven Lee Hall Jr"]
+  survivors:
+  - Brandon Snyder
+  - Matt Alexander
+  - Robin Hill
+  - Steven Lee Hall Jr
   category: hunting weapon
   product: Daisy P51 slingshot complete kit (wrist brace, steel ammo, replacement
     band)
@@ -2116,7 +2500,9 @@
   notes: Pure generic equivalent.
 - item: snare wire
   image: https://m.media-amazon.com/images/I/51zzm66vG0L._AC_SL500_.jpg
-  survivors: ["Jake Nodar","Jeremy McCaa"]
+  survivors:
+  - Jake Nodar
+  - Jeremy McCaa
   category: hunting weapon
   product: SSBSS snare wire, 2 pack with fixing knob and hook, large size
   brand: SSBSS
@@ -2135,7 +2521,8 @@
     pre-made snares.
 - item: hawaiian sling
   image: https://m.media-amazon.com/images/I/01RmK+J4pJL._AC_SL500_.jpg
-  survivors: ["Matt Wright"]
+  survivors:
+  - Matt Wright
   category: hunting weapon
   product: Traditional Hawaiian sling shooter with 60 inch, 9/32 inch 17-4 stainless
     shaft (Amazon listing title)
@@ -2169,8 +2556,12 @@
   notes: Darts only. Amazon listing says buyer must be 18+.
 - item: swimming goggles
   image: https://m.media-amazon.com/images/I/61mNXdp+vbL._AC_SL500_.jpg
-  survivors: ["Clint Jivoin"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"Punishment in Panama"}]
+  survivors:
+  - Clint Jivoin
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: Punishment in Panama
   category: other
   product: Aqua Sphere Kaiman swim goggle
   brand: Aqua Sphere
@@ -2187,7 +2578,9 @@
     example; actual goggles unidentified.'
 - item: flash light
   image: https://m.media-amazon.com/images/I/611JUa69igL._AC_SL500_.jpg
-  survivors: ["Jeremy Upshaw","Trish Bulinsky"]
+  survivors:
+  - Jeremy Upshaw
+  - Trish Bulinsky
   category: other
   product: Maglite Mini LED Flashlight (2xAAA)
   brand: MagLite
@@ -2204,8 +2597,12 @@
   notes: Generic compact waterproof flashlight.
 - item: diving mask
   image: https://m.media-amazon.com/images/I/61nILcWoZ4L._AC_SL500_.jpg
-  survivors: ["Forrest Galante"]
-  episodes: [{"series":"Naked and Afraid","season":2,"title":"Double Jeopardy"}]
+  survivors:
+  - Forrest Galante
+  episodes:
+  - series: Naked and Afraid
+    season: 2
+    title: Double Jeopardy
   category: other
   product: Speedo Adventure Series anti-fog swim/snorkel mask with nose cover
   brand: Speedo
@@ -2233,6 +2630,7 @@
     'Yep Can Cooker', and a Season 8 XL thread names the Junior 2 gal.
   more_sources:
   - https://www.reddit.com/r/NakedandAfraidXL/comments/vvh6wx/found_the_cooking_pot_from_season_8/
+  - https://www.extremeinstinct.com/sponsors.html
   buy:
   - store: amazon
     url: https://www.amazon.com/dp/B00B22G0PO
@@ -2240,11 +2638,24 @@
   - store: cancooker.com
     url: https://www.cancooker.com/
   notes: Identified by fans, not confirmed by the production; the exact model and
-    size on screen vary. This is the standard Junior (2-gallon) size.
+    size on screen vary. This is the standard Junior (2-gallon) size. Matt Wright's
+    Extreme Instinct sponsors page says CanCooker was used on their own challenges
+    and many NAA/XL seasons; label left unchanged pending Brad.
+  survivors:
+  - Matt Wright
+  - Brooke Wright
 - item: pot
   image: https://m.media-amazon.com/images/I/61zQy+VAtIL._AC_SL500_.jpg
-  survivors: ["Kellie Nightlinger","Lindsey Leitelt"]
-  episodes: [{"series":"Naked and Afraid","season":1,"title":"Terror in Tanzania"},{"series":"Naked and Afraid","season":3,"title":"Primal Fear"}]
+  survivors:
+  - Kellie Nightlinger
+  - Lindsey Leitelt
+  episodes:
+  - series: Naked and Afraid
+    season: 1
+    title: Terror in Tanzania
+  - series: Naked and Afraid
+    season: 3
+    title: Primal Fear
   category: pot
   product: GSI Outdoors Glacier Stainless Bottle Cup / Pot
   brand: GSI Outdoors
@@ -2295,7 +2706,13 @@
   - store: cancooker.com
     url: https://www.cancooker.com/
   notes: Size actually used on the show is unconfirmed; the 2 gal Jr is the more likely
-    match.
+    match. Matt Wright's Extreme Instinct sponsors page says CanCooker was used on
+    their own challenges and many NAA/XL seasons; label left unchanged pending Brad.
+  survivors:
+  - Matt Wright
+  - Brooke Wright
+  more_sources:
+  - https://www.extremeinstinct.com/sponsors.html
 - item: pot
   image: https://m.media-amazon.com/images/I/71zm48siMNL._AC_SL500_.jpg
   category: pot
@@ -2362,8 +2779,12 @@
     product.
 - item: pot
   image: https://m.media-amazon.com/images/I/61E0HshliYS._AC_SL500_.jpg
-  survivors: ["Jennifer Cochran"]
-  episodes: [{"series":"Naked and Afraid","season":4,"title":"Fire on the Mountain"}]
+  survivors:
+  - Jennifer Cochran
+  episodes:
+  - series: Naked and Afraid
+    season: 4
+    title: Fire on the Mountain
   category: pot
   product: Open Country 10-quart aluminum covered kettle
   brand: Open Country
@@ -2381,8 +2802,16 @@
     large for the show; treat as loose equivalent).'
 - item: pot
   image: https://m.media-amazon.com/images/I/713DoUXDwnL._AC_SL500_.jpg
-  survivors: ["Corinne Kohlen","Julie Wright"]
-  episodes: [{"series":"Naked and Afraid","season":3,"title":"Playing With Fire"},{"series":"Naked and Afraid","season":1,"title":"Breaking Borneo"}]
+  survivors:
+  - Corinne Kohlen
+  - Julie Wright
+  episodes:
+  - series: Naked and Afraid
+    season: 3
+    title: Playing With Fire
+  - series: Naked and Afraid
+    season: 1
+    title: Breaking Borneo
   category: pot
   product: Open Country 4 Quart Aluminum Covered Kettle
   brand: Open Country
@@ -2403,8 +2832,13 @@
     reader comment says it looked heavier-duty than a billy can. Not a confirmed product.
 - item: pot
   image: https://m.media-amazon.com/images/I/81nt1ddK-AL._AC_SL500_.jpg
-  survivors: ["Afften DeShazer","Robin Barber"]
-  episodes: [{"series":"Naked and Afraid","season":4,"title":"Edge of Madness"}]
+  survivors:
+  - Afften DeShazer
+  - Robin Barber
+  episodes:
+  - series: Naked and Afraid
+    season: 4
+    title: Edge of Madness
   category: pot
   product: Stansport Stainless Steel Solo II Cook Pot
   brand: Stansport
@@ -2421,7 +2855,8 @@
   notes: Closest-equivalent suggested by the blog; actual brand not identified.
 - item: ''
   image: https://m.media-amazon.com/images/I/91AmaeQFzgL._AC_SL500_.jpg
-  survivors: ["Laura Zerra"]
+  survivors:
+  - Laura Zerra
   category: media
   product: A Modern Guide to Knifemaking by Laura Zerra
   brand: Quarry Books
@@ -2438,7 +2873,8 @@
     in results but no Amazon link was seen.
 - item: ''
   image: https://m.media-amazon.com/images/I/81PzU4rXsnL._AC_SL500_.jpg
-  survivors: ["Ky Furneaux"]
+  survivors:
+  - Ky Furneaux
   category: media
   product: Adventure Awaits by Ky Furneaux
   brand: Applesauce Press
@@ -2453,7 +2889,8 @@
     asin: '1400347165'
 - item: ''
   image: https://m.media-amazon.com/images/I/81aG6qOPb3L._AC_SL500_.jpg
-  survivors: ["EJ Snyder"]
+  survivors:
+  - EJ Snyder
   category: media
   product: Emergency Home Preparedness by EJ Snyder
   brand: Skyhorse Publishing
@@ -2575,7 +3012,8 @@
   notes: No retail DVD/Blu-ray sets for seasons 11+ found.
 - item: ''
   image: https://m.media-amazon.com/images/I/91x-ccrjO3L._AC_SL500_.jpg
-  survivors: ["Blair Braverman"]
+  survivors:
+  - Blair Braverman
   category: media
   product: 'Small Game: A Novel by Blair Braverman'
   brand: Ecco / HarperCollins
@@ -2592,7 +3030,8 @@
     in results.
 - item: ''
   image: https://m.media-amazon.com/images/I/81ZK0btEN7L._AC_SL500_.jpg
-  survivors: ["Ky Furneaux"]
+  survivors:
+  - Ky Furneaux
   category: media
   product: Survive by Ky Furneaux (paperback)
   brand: Cider Mill Press
@@ -2607,7 +3046,8 @@
     asin: '1646432185'
 - item: ''
   image: https://m.media-amazon.com/images/I/81Su9qdutqL._AC_SL500_.jpg
-  survivors: ["Serena Shine"]
+  survivors:
+  - Serena Shine
   category: media
   product: The Wild Twins by Amber and Serena Shine
   brand: HarperCollins
@@ -2622,7 +3062,8 @@
     asin: '1775541762'
 - item: ''
   image: https://m.media-amazon.com/images/I/713SnzsF7vL._AC_SL500_.jpg
-  survivors: ["Ky Furneaux"]
+  survivors:
+  - Ky Furneaux
   category: media
   product: When the Grid Fails by Ky Furneaux
   brand: Cider Mill Press
@@ -2650,7 +3091,8 @@
   notes: Licence status after the rename not verified. No official toys or board games
     found.
 - item: ''
-  survivors: ["Matt Wright"]
+  survivors:
+  - Matt Wright
   category: merch
   product: Extreme Instinct Savage-style hats, tees and apparel (AB Designs Co.)
   brand: Extreme Instinct
@@ -2664,7 +3106,8 @@
   notes: Cast-owned brand; not Discovery-licensed as far as seen.
 - item: ''
   image: https://www.jakenodar.com/cdn/shop/files/cw_cover_medium_fd09698c-85cb-414d-a323-4a637973c5c6.png?v=1763000382
-  survivors: ["Jake Nodar"]
+  survivors:
+  - Jake Nodar
   category: merch
   product: Jake Nodar merch
   brand: Jake Nodar
@@ -2748,3 +3191,614 @@
     url: https://www.bonfire.com/store/discovery-aba/
   notes: Page content did not render in fetch, so Naked and Afraid designs there are
     UNVERIFIED.
+- item: ''
+  survivors:
+  - Matt Wright
+  category: other
+  product: Extreme Instinct T.A.S.K. survival kit
+  brand: Extreme Instinct
+  match: similar
+  used_by: Sold by Matt Wright (cast-made kit; not stated as used on the show)
+  evidence_url: https://www.extremeinstinct.com/extreme-survival-tools.html
+  evidence: Matt Wright's Extreme Instinct shop sells the T.A.S.K. survival kit (550
+    paracord, ferro rod, hooks, foil, saw blade, mini knife, brass wire, carabiner).
+  buy:
+  - store: extremeinstinct.com
+    url: https://www.extremeinstinct.com/extreme-survival-tools.html
+  notes: Cast-made / sold by cast; match similar because it was not stated as used
+    on the show. Research id 2.
+- item: atlatl
+  survivors:
+  - Matt Wright
+  category: hunting weapon
+  product: Extreme Instinct 'The Hunter' hickory atlatl + darts + leather rock sling
+  brand: Extreme Instinct
+  match: similar
+  used_by: Sold by Matt Wright (cast-made; show use not stated; he teaches atlatl
+    at his survival school)
+  evidence_url: https://www.extremeinstinct.com/extreme-survival-tools.html
+  evidence: Extreme Instinct sells 'The Hunter' hickory atlatl, ash darts and a leather
+    pouch rock sling.
+  buy:
+  - store: extremeinstinct.com
+    url: https://www.extremeinstinct.com/extreme-survival-tools.html
+  notes: Research id 3. Existing site atlatls are other makers.
+- item: knife
+  survivors:
+  - Darrin Reay
+  category: blade
+  product: Extreme Instinct 'Naked and Afraid Bushman XL' knife
+  brand: Extreme Instinct
+  match: similar
+  used_by: Custom knife built by Matt Wright for Darrin Reay for his XL challenge;
+    actual on-show use not explicitly confirmed
+  evidence_url: https://www.extremeinstinct.com/store/p125/Naked_and_Afraid_Bushman_XL.html
+  evidence: Maker page for the Naked and Afraid Bushman XL custom knife built for
+    Darrin Reay.
+  buy:
+  - store: extremeinstinct.com
+    url: https://www.extremeinstinct.com/store/p125/Naked_and_Afraid_Bushman_XL.html
+  notes: Research id 25.
+- item: knife
+  survivors:
+  - Hakim Isler
+  category: blade
+  product: Pathseeker bushcraft knife (Hakim Isler design)
+  brand: Hakim Isler (with Tyler Holman)
+  match: similar
+  used_by: Designed by Hakim Isler and sold in his store; NOT the knife he used on
+    the show (that is the RMJ Tengu Ono, already on the site)
+  evidence_url: https://www.hakim-isler.com/product-page/pathseeker
+  evidence: Hakim Isler's shop sells the Pathseeker bushcraft knife he designed with
+    Tyler Holman.
+  buy:
+  - store: hakim-isler.com
+    url: https://www.hakim-isler.com/product-page/pathseeker
+  notes: Research id 36.
+- item: fishing kit
+  survivors:
+  - Miranda Adams
+  category: fishing tool
+  product: KTO Custom Rods 'Miranda Adams Outdoors Series' inshore rod (split grip)
+  brand: KTO Custom Rods
+  match: similar
+  used_by: Miranda Adams' signature rod (not show gear; her show item was a fishing
+    kit / knife)
+  evidence_url: https://shop.ktocustomrods.com/products/miranda-adams-outdoors-series
+  evidence: KTO Custom Rods sells the Miranda Adams Outdoors Series inshore rod; maker
+    page cites her Naked and Afraid episode.
+  more_sources:
+  - https://www.ktocustomrods.com/mirandaadams
+  buy:
+  - store: ktocustomrods.com
+    url: https://shop.ktocustomrods.com/products/miranda-adams-outdoors-series
+  notes: Research id 41.
+- item: knife
+  survivors:
+  - AK Kaye
+  category: blade
+  product: TOPS Knives A-Klub (AKLB-01/02, designed by Amanda 'AK' Kaye)
+  brand: TOPS Knives
+  match: similar
+  used_by: Designed by AK Kaye (first TOPS knife designed by a woman); not her show
+    item (she brought a fire starter / potassium permanganate)
+  evidence_url: https://www.topsknives.com/a-klub
+  evidence: TOPS Knives A-Klub product page; designed by Amanda 'AK' Kaye.
+  more_sources:
+  - https://skillsetmag.com/article/amanda-kaye-tops-a-klub/
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B0D9YTR769
+    asin: B0D9YTR769
+  - store: topsknives.com
+    url: https://www.topsknives.com/a-klub
+  notes: Research id 42. An older Amazon listing was unavailable and was not used.
+- item: knife
+  survivors:
+  - Forrest Galante
+  category: blade
+  product: Williams Knife Co x Forrest Galante Heritage Glide Folder 6.5" (Signature
+    Edition)
+  brand: Williams Knife Co
+  match: similar
+  used_by: Forrest Galante signature edition (everyday-carry folder; not used on Naked
+    and Afraid)
+  evidence_url: https://fieldgearsupply.com/products/williams-knife-co-x-forrest-galante-heritage-glide-folder-6-5-ironwood-black
+  evidence: Field Gear Supply listing for the Williams Knife Co x Forrest Galante
+    Heritage Glide Folder signature edition.
+  buy:
+  - store: fieldgearsupply.com
+    url: https://fieldgearsupply.com/products/williams-knife-co-x-forrest-galante-heritage-glide-folder-6-5-ironwood-black
+  notes: Research id 65.
+- item: knife
+  survivors:
+  - Clint Jivoin
+  category: blade
+  product: Survival Pathways 'The Lone Wolf' bushcraft knife (Clint Jivoin design)
+  brand: Survival Pathways
+  match: similar
+  used_by: Designed by Clint Jivoin after his Naked and Afraid episode (S1E4); not
+    stated as used on the show
+  evidence_url: https://www.survivalpathways.com/product/the-lone-wolf
+  evidence: Survival Pathways product page for The Lone Wolf bushcraft knife designed
+    by Clint Jivoin.
+  buy:
+  - store: survivalpathways.com
+    url: https://www.survivalpathways.com/product/the-lone-wolf
+  notes: Research id 71.
+- item: bow drill kit
+  survivors:
+  - Vincent Pinto
+  episodes:
+  - series: Naked and Afraid
+    season: 2
+    title: Meltdown in Bolivia
+  category: fire starting tool
+  product: Ravens-Way Bow-Drill fire-by-friction kit
+  brand: Ravens-Way Wild Journeys
+  match: similar
+  used_by: Made and sold by Vincent Pinto's school; he brought a bow-drill kit as
+    his item on the show (S2E7 'Meltdown in Bolivia'); school kit not stated to be
+    the same one
+  evidence_url: https://ravensnatureschool.com/tours/stone-age-fire-kits-wilderness-survival-tools/
+  evidence: Ravens-Way Wild Journeys sells a pre-tested Bow-Drill fire-by-friction
+    kit made from native plants.
+  more_sources:
+  - https://ravensnatureschool.com/filming/on-screen/
+  buy:
+  - store: ravensnatureschool.com
+    url: https://ravensnatureschool.com/tours/stone-age-fire-kits-wilderness-survival-tools/
+  notes: Research id 83. Only the Bow-Drill kit requested.
+- item: knife
+  survivors:
+  - Sam Strong
+  category: blade
+  product: Bear Forest Knives 'Way Maker' (Sam Strong design)
+  brand: Bear Forest Knives
+  match: similar
+  used_by: Designed by Sam Strong for a one-tool challenge; he brought a knife on
+    S17E4 'Surviving the Road to Recovery' but no source says it was the Way Maker
+  evidence_url: https://www.bearforestknives.com/products/way-maker
+  evidence: Bear Forest Knives Way Maker product page (Sam Strong design).
+  more_sources:
+  - https://gatdaily.com/articles/sam-strong/
+  buy:
+  - store: bearforestknives.com
+    url: https://www.bearforestknives.com/products/way-maker
+  notes: Research id 87.
+- item: knife
+  survivors:
+  - Sarah Danser
+  category: blade
+  product: SLYSTEEL Skeletek Bushcraft knife
+  brand: SLYSTEEL
+  match: confirmed
+  used_by: Sarah Danser's knife on XL All-Stars (South Africa, 40 days, 2018); she
+    was a SLYSTEEL ambassador (Blade Show 2018)
+  evidence_url: https://slysteel.com/shop/skeletek-bushcraft/
+  evidence: SLYSTEEL Skeletek Bushcraft product page; Sarah Danser Reddit AMA and
+    ambassador history.
+  more_sources:
+  - https://www.reddit.com/r/nakedandafraid/comments/is7rit/ama_sarah_danser/g563fd2/
+  buy:
+  - store: slysteel.com
+    url: https://slysteel.com/shop/skeletek-bushcraft/
+  notes: 'Research id 28. Appearance: Naked and Afraid XL S4 (South Africa, 40 days,
+    2018). Episode title not stored as a catalog episode key.'
+- item: knife
+  survivors:
+  - Lilly Jammerbund
+  category: blade
+  product: Survival Lilly APO-1 'custom survival knife'
+  brand: Survival Lilly
+  match: confirmed
+  used_by: Her one item on S15E1 'Welcome to America' (New Mexico); fans identify
+    it as the APO-1S, exact variant not confirmed
+  evidence_url: https://www.survivallilly.at/product/apo-1-survival-knife-designed-by-survival-lilly/
+  evidence: Survival Lilly APO-1 product page; Forever Dreaming transcript for S15E1.
+  more_sources:
+  - https://transcripts.foreverdreaming.org/viewtopic.php?t=247803
+  buy:
+  - store: survivallilly.at
+    url: https://www.survivallilly.at/product/apo-1-survival-knife-designed-by-survival-lilly/
+  notes: Research id 79. APO-1S satin/nylon marked discontinued on her shop.
+- item: knife
+  survivors:
+  - Nicklas Lautakoski
+  category: blade
+  product: Fällkniven NL2 Odin (Oden) Northern Lights fixed blade
+  brand: Fällkniven
+  match: confirmed
+  used_by: Nicklas Lautakoski's one item on S6E11 'Melt Down Under' (Australia, 21
+    days); model from his survival trainer's blog, and his own quote calls it 'Oden'
+  evidence_url: https://www.svt.se/nyheter/lokalt/sormland/nicklas-overlevde-21-dagar-naken-i-vildmarken
+  evidence: SVT interview with Nicklas Lautakoski; model identified as Fällkniven
+    NL2 Odin/Oden.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B004SHFFV0
+    asin: B004SHFFV0
+  notes: Research id 80. Browser-verified Nov 28 2026.
+- item: flash light
+  survivors:
+  - Laura Zerra
+  category: other
+  product: Petzl Actik headlamp
+  brand: Petzl
+  match: similar
+  used_by: Recommended by Laura Zerra (in her everyday 'Oh shit bag'; not show gear)
+  evidence_url: https://gearjunkie.com/outdoor/laura-zerra-naked-afraid-oh-shit-bag
+  evidence: 'GearJunkie: Laura Zerra''s everyday ''Oh shit bag'' includes a Petzl
+    Actik headlamp.'
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B0FHKNNLZX
+    asin: B0FHKNNLZX
+  notes: Research id 9. Mapped to item flash light as nearest existing type. Browser-verified
+    Nov 28 2026.
+- item: knife
+  survivors:
+  - Aaron Phillips
+  category: blade
+  product: ESEE-5 fixed blade
+  brand: ESEE
+  match: similar
+  used_by: Aaron Phillips' submitted item for S6E6 'All Falls Down' (Belize); production
+    chose his SOG machete instead
+  evidence_url: https://knifenewsroom.com/2017/08/aaron-phillips-wekiva-knife/
+  evidence: 'Knife Newsroom: Aaron Phillips submitted an ESEE-5 among items; production
+    chose the SOG machete.'
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B079NLST5R
+    asin: B079NLST5R
+  availability: out_of_stock
+  notes: Research id 44. Listing showed no featured offers on Nov 28.
+- item: knife
+  survivors:
+  - Sara Kunz
+  category: blade
+  product: Morakniv Companion (Sandvik stainless)
+  brand: Morakniv
+  match: similar
+  used_by: Recommended by Sara Kunz ('My Survival Gear' list in her YouTube descriptions;
+    not show items)
+  evidence_url: https://www.youtube.com/watch?v=I1iBKmguQRM
+  evidence: Sara Kunz YouTube / site gear list names this product.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B0BKR61YKK
+    asin: B0BKR61YKK
+  notes: Research id 51. ASIN from survivor's own Amazon/amzn.to link (resolved);
+    not re-checked in the Nov 28 browser pass.
+- item: ''
+  survivors:
+  - Sara Kunz
+  category: other
+  product: Sawyer SP2306 Dual Threaded MINI (Plus) water filtration system
+  brand: Sawyer
+  match: similar
+  used_by: Recommended by Sara Kunz ('My Survival Gear'; not show gear)
+  evidence_url: https://www.youtube.com/watch?v=I1iBKmguQRM
+  evidence: Sara Kunz YouTube / site gear list names this product.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B07P1DZ583
+    asin: B07P1DZ583
+  notes: Research id 52. ASIN from survivor's own Amazon/amzn.to link (resolved);
+    not re-checked in the Nov 28 browser pass.
+- item: flash light
+  survivors:
+  - Sara Kunz
+  category: other
+  product: Black Diamond Spot 350 headlamp (BD620659)
+  brand: Black Diamond
+  match: similar
+  used_by: Recommended by Sara Kunz ('My Survival Gear'; not show gear)
+  evidence_url: https://www.youtube.com/watch?v=I1iBKmguQRM
+  evidence: Sara Kunz YouTube / site gear list names this product.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B08BHKN56P
+    asin: B08BHKN56P
+  notes: Research id 54. ASIN from survivor's own Amazon/amzn.to link (resolved);
+    not re-checked in the Nov 28 browser pass.
+- item: knife
+  survivors:
+  - Sara Kunz
+  category: blade
+  product: Morakniv Garberg Carbon (leather sheath)
+  brand: Morakniv
+  match: similar
+  used_by: Recommended by Sara Kunz (the 'Mora Full Tang Knife' in her survival gift
+    combo; not show gear)
+  evidence_url: https://www.youtube.com/watch?v=pvabBEHpCig
+  evidence: Sara Kunz YouTube / site gear list names this product.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B09214DLJ6
+    asin: B09214DLJ6
+  notes: Research id 55. ASIN from survivor's own Amazon/amzn.to link (resolved);
+    not re-checked in the Nov 28 browser pass.
+- item: ''
+  survivors:
+  - Sara Kunz
+  category: other
+  product: Garmin inReach Mini 2 satellite communicator
+  brand: Garmin
+  match: similar
+  used_by: Recommended by Sara Kunz (her 'Solo Safety Essential'; not show gear)
+  evidence_url: https://www.youtube.com/watch?v=QtFQUXsdUv0
+  evidence: Sara Kunz YouTube / site gear list names this product.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B09PSKG7C3
+    asin: B09PSKG7C3
+  notes: Research id 56. ASIN from survivor's own Amazon/amzn.to link (resolved);
+    not re-checked in the Nov 28 browser pass.
+- item: ''
+  survivors:
+  - Sara Kunz
+  category: other
+  product: Katadyn BeFree water filter (Fast Flow, 6.4 oz)
+  brand: Katadyn
+  match: similar
+  used_by: Recommended by Sara Kunz (her backpacking filter; not show gear)
+  evidence_url: https://www.youtube.com/watch?v=QtFQUXsdUv0
+  evidence: Sara Kunz YouTube / site gear list names this product.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B07H3X962R
+    asin: B07H3X962R
+  notes: Research id 57. ASIN from survivor's own Amazon/amzn.to link (resolved);
+    not re-checked in the Nov 28 browser pass.
+- item: ''
+  survivors:
+  - Blair Braverman
+  category: other
+  product: TUF-FOOT liquid foot toughener, 7 oz
+  brand: TUF-FOOT
+  match: similar
+  used_by: Used by Blair Braverman to toughen her soles before her Naked and Afraid
+    XL South Africa challenge (prep product; not used on the show)
+  evidence_url: https://www.outsideonline.com/culture/books-media/naked-and-afraid-real-blair-braverman/
+  evidence: 'Outside Online: Blair Braverman used TUF-FOOT to toughen her soles before
+    the challenge.'
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B0002XI6GU
+    asin: B0002XI6GU
+  notes: Research id 59. Browser-verified Nov 28 2026.
+- item: fire starter
+  survivors:
+  - Tyler Dean Milligan
+  category: fire starting tool
+  product: Black Beard Fire Starters (Survival / Fire Plugs / Captain's Loot kit)
+  brand: Black Beard Fire Starters
+  match: similar
+  used_by: Recommended by Tyler Dean Milligan (current ambassador; not stated as used
+    on the show)
+  evidence_url: https://www.tylerdeanmilligan.com/partners
+  evidence: Tyler Dean Milligan partners page lists Black Beard Fire Starters.
+  buy:
+  - store: blackbeardfire.com
+    url: https://blackbeardfire.com/
+  notes: Research id 85. Do not publish his personal discount code.
+- item: knife
+  survivors:
+  - Tyler Dean Milligan
+  category: blade
+  product: The Survival University 'Mountainside Mettle' knives (Spirit, Courage,
+    The Gallantry, 3-knife set)
+  brand: The Survival University
+  match: similar
+  used_by: 'Plugged by Tyler Dean Milligan in a Survival University Q&A about his
+    challenge (not used on it: he had no knife, partner Holly had the machete)'
+  evidence_url: https://thesurvivaluniversity.com/product-category/tsu-knives/
+  evidence: The Survival University Mountainside Mettle knife line; plugged in a Q&A
+    about Tyler's challenge.
+  more_sources:
+  - https://www.youtube.com/watch?v=Kd9OpLxhtZI
+  buy:
+  - store: thesurvivaluniversity.com
+    url: https://thesurvivaluniversity.com/product-category/tsu-knives/
+  notes: Research id 86. Weak endorsement; one card for the series.
+- item: ''
+  survivors:
+  - Ky Furneaux
+  category: media
+  product: Essential Off-Grid Survival Projects (Cider Mill Press, Sept 2026)
+  brand: Cider Mill Press
+  match: confirmed
+  used_by: Ky Furneaux (cast member)
+  evidence_url: https://kyfurneaux.com/books/
+  evidence: Book by Naked and Afraid cast member Ky Furneaux.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/1400355486
+    asin: '1400355486'
+  notes: Research id 7.
+- item: ''
+  survivors:
+  - Wes Harper
+  category: media
+  product: Killin' it in the Kitchen with Wes Harper, The Assassin (cookbook)
+  brand: Independent
+  match: confirmed
+  used_by: Wes Harper (cast member)
+  evidence_url: https://wesharper.com/product/killin-it-in-the-kitchen-cookbook/
+  evidence: Book by Naked and Afraid cast member Wes Harper.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B0C2SMKNVS
+    asin: B0C2SMKNVS
+  notes: Research id 18.
+- item: ''
+  survivors:
+  - Hakim Isler
+  category: media
+  product: Ninja Wilderness Survival Guide (Tuttle, 2021)
+  brand: Tuttle
+  match: confirmed
+  used_by: Hakim Isler (cast member)
+  evidence_url: https://www.hakim-isler.com/shop
+  evidence: Book by Naked and Afraid cast member Hakim Isler.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/0804854084
+    asin: '0804854084'
+  notes: Research id 37.
+- item: ''
+  survivors:
+  - Hakim Isler
+  category: media
+  product: 'Team Ready: The How to Guide for Building Your Own Disaster and Emergency
+    Response Team (2021)'
+  brand: Independent
+  match: confirmed
+  used_by: Hakim Isler (cast member)
+  evidence_url: https://www.hakim-isler.com/shop
+  evidence: Book by Naked and Afraid cast member Hakim Isler.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B09JJ5LYHF
+    asin: B09JJ5LYHF
+  notes: Research id 38.
+- item: ''
+  survivors:
+  - Manu Toigo
+  category: media
+  product: Survive the Wild Unknown (The Zebra Ink, 2021)
+  brand: The Zebra Ink
+  match: confirmed
+  used_by: Manu Toigo (cast member)
+  evidence_url: https://www.manutoigo.com/aboutmanu
+  evidence: Book by Naked and Afraid cast member Manu Toigo.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/1735163821
+    asin: '1735163821'
+  notes: Research id 39.
+- item: ''
+  survivors:
+  - Steven Kelly
+  category: media
+  product: Survival Ste & Benji Go on an Adventure (children's book, 2021)
+  brand: Independent
+  match: confirmed
+  used_by: Steven Kelly (cast member)
+  evidence_url: https://www.stevenkelly.uk/book
+  evidence: Book by Naked and Afraid cast member Steven Kelly.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B09HH8RXBZ
+    asin: B09HH8RXBZ
+  notes: Research id 40.
+- item: ''
+  survivors:
+  - Chad Keel
+  category: media
+  product: 'How to Master the Art of Friction Fire: Hand and Bow Drill'
+  brand: Independent
+  match: confirmed
+  used_by: Chad Keel (cast member)
+  evidence_url: https://www.naturereconnection.org/how-to-master-the-art-of-friction-fire
+  evidence: Book by Naked and Afraid cast member Chad Keel.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/0692108408
+    asin: '0692108408'
+  notes: Research id 48.
+- item: ''
+  survivors:
+  - Blair Braverman
+  category: media
+  product: 'Welcome to the Goddamn Ice Cube: Chasing Fear and Finding Home in the
+    Great White North (paperback)'
+  brand: Ecco
+  match: confirmed
+  used_by: Blair Braverman (cast member)
+  evidence_url: https://www.publishersweekly.com/pw/authorpage/blair-braverman.html
+  evidence: Book by Naked and Afraid cast member Blair Braverman.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/0062311573
+    asin: '0062311573'
+  notes: Research id 60.
+- item: ''
+  survivors:
+  - Cassie DePecol
+  category: media
+  product: 'Expedition 196: A Personal Journal from the First Woman on Record to Travel
+    to Every Country in the World (hardcover)'
+  brand: Lioncrest
+  match: confirmed
+  used_by: Cassie DePecol (cast member)
+  evidence_url: https://cassiedepecol.com/product/expedition-196-memoir/
+  evidence: Book by Naked and Afraid cast member Cassie DePecol.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/1544511515
+    asin: '1544511515'
+  notes: Research id 64.
+- item: ''
+  survivors:
+  - Tyler Dean Milligan
+  category: media
+  product: 'State of Contempt: Ruination (first edition, Atmosphere Press)'
+  brand: Atmosphere Press
+  match: confirmed
+  used_by: Tyler Dean Milligan (cast member)
+  evidence_url: https://www.tylerdeanmilligan.com/books
+  evidence: Book by Naked and Afraid cast member Tyler Dean Milligan.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/B0CWYLKDVD
+    asin: B0CWYLKDVD
+  notes: Research id 84.
+- item: ''
+  survivors:
+  - Dragonsky Shilletha Curtis
+  category: media
+  product: 'Pack Light: A Journey to Find Myself (Andscape Books, May 2024)'
+  brand: Andscape Books
+  match: confirmed
+  used_by: Shilletha Curtis / Dragonsky (cast member)
+  evidence_url: https://www.penguinrandomhouse.com/books/739443/pack-light-by-shilletha-curtis/
+  evidence: Penguin Random House / Andscape listing for Pack Light by Shilletha Curtis.
+  buy:
+  - store: penguinrandomhouse.com
+    url: https://www.penguinrandomhouse.com/books/739443/pack-light-by-shilletha-curtis/
+  notes: Research id 67. Derived Amazon ASIN returned page not found; publisher link
+    only.
+- item: ''
+  survivors:
+  - Sara Kunz
+  category: media
+  product: 'The Comfort Crisis: Embrace Discomfort to Reclaim Your Wild, Happy, Healthy
+    Self'
+  brand: Rodale Books
+  match: similar
+  used_by: Recommended by Sara Kunz (not show gear; she is not the author)
+  evidence_url: https://www.sarakunz.com/shop-1
+  evidence: On Sara Kunz's recommended-reading list.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/0593138767
+    asin: '0593138767'
+  notes: Research id 46. Author Michael Easter.
+- item: ''
+  survivors:
+  - Sara Kunz
+  category: media
+  product: 'Endurance: Shackleton''s Incredible Voyage'
+  brand: Basic Books
+  match: similar
+  used_by: Recommended by Sara Kunz (not show gear; she is not the author)
+  evidence_url: https://www.sarakunz.com/shop-1
+  evidence: On Sara Kunz's recommended-reading list. Author Alfred Lansing.
+  buy:
+  - store: amazon
+    url: https://www.amazon.com/dp/0465062881
+    asin: '0465062881'
+  notes: Research id 47.

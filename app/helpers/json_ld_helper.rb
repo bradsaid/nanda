@@ -279,6 +279,7 @@ module JsonLdHelper
       { name: "Surviving the First 36 Hours", url: "https://www.amazon.com/dp/1646434277" },
       { name: "Fire: The Complete Guide for Home, Hearth, Camping and Wilderness Survival", url: "https://www.amazon.com/dp/1646432428" },
       { name: "Adventure Awaits: The Beginner's Guide to the Great Outdoors", url: "https://www.amazon.com/dp/1400347165" },
+      { name: "Essential Off-Grid Survival Projects", url: "https://www.amazon.com/dp/1400355486" },
       { name: "Girl's Own Survival Guide - Signed Copy", url: "https://kyfurneaux.com/product/girls-own-survival-guide-signed/" }
     ]
 
@@ -818,6 +819,7 @@ module JsonLdHelper
       { name: "Surviving the First 36 Hours", url: "https://www.amazon.com/dp/1646434277" },
       { name: "Fire: The Complete Guide for Home, Hearth, Camping and Wilderness Survival", url: "https://www.amazon.com/dp/1646432428" },
       { name: "Adventure Awaits: The Beginner's Guide to the Great Outdoors", url: "https://www.amazon.com/dp/1400347165" },
+      { name: "Essential Off-Grid Survival Projects", url: "https://www.amazon.com/dp/1400355486" },
       { name: "Girl's Own Survival Guide - Signed Copy", url: "https://kyfurneaux.com/product/girls-own-survival-guide-signed/" }
     ]
     author = { "@type" => "Person", "name" => "Ky Furneaux" }

@@ -314,6 +314,10 @@
               = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/1400347165"
           li.list-group-item.px-0
             .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+              span Essential Off-Grid Survival Projects
+              = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/1400355486"
+          li.list-group-item.px-0
+            .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
               span Girl's Own Survival Guide - Signed Copy
               = link_to "Buy on Ky's Website", "https://kyfurneaux.com/product/girls-own-survival-guide-signed/", class: "btn btn-outline-primary btn-sm", target: "_blank", rel: "noopener noreferrer"
 
@@ -485,3 +489,290 @@
             .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
               span Alison's Adventures: Your Passport to the World
               = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/Alisons-Adventures-Your-Passport-World/dp/160991337X/"
+/ Wes Harper
+- wes = Survivor.find_by(full_name: "Wes Harper")
+- if wes
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books by Wes Harper
+    p.subtitle.mb-0.text-muted
+      | Wild-game cookbook by Naked & Afraid survivalist&nbsp;
+      = link_to "Wes Harper", survivor_path(wes), class: "text-primary"
+      | .
+      = survivor_gear_link(wes, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Book
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if wes
+          .flex-shrink-0
+            = link_to survivor_path(wes) do
+              = image_tag avatar_src(wes, name: wes.full_name), class: "podcast-host-avatar shadow", alt: wes.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span Killin' it in the Kitchen with Wes Harper, The Assassin
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/B0C2SMKNVS"
+
+/ Hakim Isler
+- hakim = Survivor.find_by(full_name: "Hakim Isler")
+- if hakim
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books by Hakim Isler
+    p.subtitle.mb-0.text-muted
+      | Survival guides by Naked & Afraid survivalist&nbsp;
+      = link_to "Hakim Isler", survivor_path(hakim), class: "text-primary"
+      | .
+      = survivor_gear_link(hakim, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Books
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if hakim
+          .flex-shrink-0
+            = link_to survivor_path(hakim) do
+              = image_tag avatar_src(hakim, name: hakim.full_name), class: "podcast-host-avatar shadow", alt: hakim.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span Ninja Wilderness Survival Guide
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/0804854084"
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span Team Ready: Building Your Own Disaster and Emergency Response Team
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/B09JJ5LYHF"
+
+/ Manu Toigo
+- manu = Survivor.find_by(full_name: "Manu Toigo")
+- if manu
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books by Manu Toigo
+    p.subtitle.mb-0.text-muted
+      | Young-adult survival story by Naked & Afraid survivalist&nbsp;
+      = link_to "Manu Toigo", survivor_path(manu), class: "text-primary"
+      | .
+      = survivor_gear_link(manu, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Book
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if manu
+          .flex-shrink-0
+            = link_to survivor_path(manu) do
+              = image_tag avatar_src(manu, name: manu.full_name), class: "podcast-host-avatar shadow", alt: manu.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span Survive the Wild Unknown
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/1735163821"
+
+/ Steven Kelly
+- steven_kelly = Survivor.find_by(full_name: "Steven Kelly")
+- if steven_kelly
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books by Steven Kelly
+    p.subtitle.mb-0.text-muted
+      | Children's adventure book by Naked & Afraid survivalist&nbsp;
+      = link_to "Steven Kelly", survivor_path(steven_kelly), class: "text-primary"
+      | .
+      = survivor_gear_link(steven_kelly, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Book
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if steven_kelly
+          .flex-shrink-0
+            = link_to survivor_path(steven_kelly) do
+              = image_tag avatar_src(steven_kelly, name: steven_kelly.full_name), class: "podcast-host-avatar shadow", alt: steven_kelly.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span Survival Ste & Benji Go on an Adventure
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/B09HH8RXBZ"
+
+/ Chad Keel
+- chad = Survivor.find_by(full_name: "Chad Keel")
+- if chad
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books by Chad Keel
+    p.subtitle.mb-0.text-muted
+      | Friction-fire guide by Naked & Afraid survivalist&nbsp;
+      = link_to "Chad Keel", survivor_path(chad), class: "text-primary"
+      | .
+      = survivor_gear_link(chad, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Book
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if chad
+          .flex-shrink-0
+            = link_to survivor_path(chad) do
+              = image_tag avatar_src(chad, name: chad.full_name), class: "podcast-host-avatar shadow", alt: chad.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span How to Master the Art of Friction Fire: Hand and Bow Drill
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/0692108408"
+
+/ Blair Braverman
+- blair = Survivor.find_by(full_name: "Blair Braverman")
+- if blair
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books by Blair Braverman
+    p.subtitle.mb-0.text-muted
+      | Memoir by Naked & Afraid survivalist and musher&nbsp;
+      = link_to "Blair Braverman", survivor_path(blair), class: "text-primary"
+      | .
+      = survivor_gear_link(blair, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Book
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if blair
+          .flex-shrink-0
+            = link_to survivor_path(blair) do
+              = image_tag avatar_src(blair, name: blair.full_name), class: "podcast-host-avatar shadow", alt: blair.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span Welcome to the Goddamn Ice Cube
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/0062311573"
+
+/ Cassie DePecol
+- cassie_book = Survivor.find_by(full_name: "Cassie DePecol")
+- if cassie_book
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books by Cassie DePecol
+    p.subtitle.mb-0.text-muted
+      | Travel memoir by Naked & Afraid survivalist&nbsp;
+      = link_to "Cassie DePecol", survivor_path(cassie_book), class: "text-primary"
+      | .
+      = survivor_gear_link(cassie_book, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Book
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if cassie_book
+          .flex-shrink-0
+            = link_to survivor_path(cassie_book) do
+              = image_tag avatar_src(cassie_book, name: cassie_book.full_name), class: "podcast-host-avatar shadow", alt: cassie_book.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span Expedition 196
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/1544511515"
+
+/ Dragonsky Shilletha Curtis
+- dragonsky = Survivor.find_by(full_name: "Dragonsky Shilletha Curtis")
+- if dragonsky
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books by Dragonsky Shilletha Curtis
+    p.subtitle.mb-0.text-muted
+      | Appalachian Trail memoir by Naked & Afraid survivalist&nbsp;
+      = link_to "Dragonsky Shilletha Curtis", survivor_path(dragonsky), class: "text-primary"
+      | .
+      = survivor_gear_link(dragonsky, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Book
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if dragonsky
+          .flex-shrink-0
+            = link_to survivor_path(dragonsky) do
+              = image_tag avatar_src(dragonsky, name: dragonsky.full_name), class: "podcast-host-avatar shadow", alt: dragonsky.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span Pack Light: A Journey to Find Myself
+                = link_to "Buy at penguinrandomhouse.com", "https://www.penguinrandomhouse.com/books/739443/pack-light-by-shilletha-curtis/", class: "btn btn-outline-primary btn-sm", target: "_blank", rel: "noopener noreferrer"
+
+/ Tyler Dean Milligan
+- tyler_dean = Survivor.find_by(full_name: "Tyler Dean Milligan")
+- if tyler_dean
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books by Tyler Dean Milligan
+    p.subtitle.mb-0.text-muted
+      | Post-apocalyptic fiction by Naked & Afraid survivalist&nbsp;
+      = link_to "Tyler Dean Milligan", survivor_path(tyler_dean), class: "text-primary"
+      | .
+      = survivor_gear_link(tyler_dean, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Book
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if tyler_dean
+          .flex-shrink-0
+            = link_to survivor_path(tyler_dean) do
+              = image_tag avatar_src(tyler_dean, name: tyler_dean.full_name), class: "podcast-host-avatar shadow", alt: tyler_dean.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span State of Contempt: Ruination
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/B0CWYLKDVD"
+
+/ Sara Kunz recommended reading (not authored by her)
+- sara_kunz = Survivor.find_by(full_name: "Sara Kunz")
+- if sara_kunz
+  .pb-2.mb-3.border-bottom.site-header.site-header-faded
+    .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
+      h2.h3.mb-0.logo Books recommended by Sara Kunz
+    p.subtitle.mb-0.text-muted
+      | Reading list from Naked & Afraid survivalist&nbsp;
+      = link_to "Sara Kunz", survivor_path(sara_kunz), class: "text-primary"
+      |  (she is not the author).
+      = survivor_gear_link(sara_kunz, class: "ms-2 small text-decoration-none")
+
+  .card.shadow-sm.mb-3
+    .card-header
+      .fw-semibold Recommended Books
+    .card-body
+      .d-flex.gap-3.align-items-start
+        - if sara_kunz
+          .flex-shrink-0
+            = link_to survivor_path(sara_kunz) do
+              = image_tag avatar_src(sara_kunz, name: sara_kunz.full_name), class: "podcast-host-avatar shadow", alt: sara_kunz.full_name
+        .flex-grow-1
+          ul.list-group.list-group-flush.mb-0
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span The Comfort Crisis (Michael Easter)
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/0593138767"
+            li.list-group-item.px-0
+              .d-flex.justify-content-between.align-items-center.gap-2.flex-wrap
+                span Endurance: Shackleton's Incredible Voyage (Alfred Lansing)
+                = affiliate_link_to "Buy on Amazon", "https://www.amazon.com/dp/0465062881"
