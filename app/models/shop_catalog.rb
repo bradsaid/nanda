@@ -129,6 +129,9 @@ class ShopCatalog
   def self.available?(product) = product[:availability].blank?
   def self.availability_label(product) = AVAILABILITY_LABELS[product[:availability].to_s]
 
+  # Promoted shelves (home, item pages) only feature products with a photo.
+  def self.imaged?(product) = product[:image].to_s.strip.present?
+
   # The buy buttons to show for a product: just its Amazon listing when it has one,
   # otherwise every other store it is sold at.
   def self.buy_links(product)

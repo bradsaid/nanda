@@ -32,6 +32,7 @@
     url: https://www.behringmade.com/products/artifact-walrus-and-ox-boss-kukri
   notes: Link is to a premium collector variant (order by contact), not the exact
     standard model. No Amazon listing found. The maker's Facebook post is not linked.
+  image: https://www.behringmade.com/cdn/shop/products/IMG_0053.JPG?crop=center&height=1200&v=1571265509&width=1200
 - item: knife
   image: https://m.media-amazon.com/images/I/314PPzUZv7L._AC_SL500_.jpg
   survivors:
@@ -75,6 +76,7 @@
     and Afraid: Alone (Amazon); model not named.'
   more_sources:
   - https://kyfurneaux.com/naked-and-afraid-alone-part-3-right-at-home/
+  image: https://www.dskw.ca/resources/IMG_7517.jpg
 - item: knife
   image: https://www.extremeinstinct.com/uploads/5/8/0/1/5801928/s504521426379210152_p137_i1_w640.jpeg
   survivors:
@@ -209,6 +211,7 @@
   notes: 'One-off custom; no catalog SKU for this exact knife seen. Her Reddit post:
     https://www.reddit.com/r/nakedandafraid/comments/1sxfdl5/what_21_days_in_zambia_did_to_my_knife/.
     Fan wiki episode page: https://www.nakedandafraidfan.com/episodes/419'
+  image: https://i.ytimg.com/vi/1_QzaNYCHVs/maxresdefault.jpg
 - item: knife
   survivors:
   - EJ Snyder
@@ -232,6 +235,7 @@
   notes: No Amazon listing found. Handmade custom; maker shop showed sold out. Show's
     own knife had orange liners. KnifeJoy descriptions say the M18 'has been seen
     and endorsed' on Naked and Afraid.
+  image: https://www.knifejoy.com/cdn/shop/products/IMG_9968.jpg?v=1662732961
 - item: knife
   image: https://m.media-amazon.com/images/I/418Qvkn9BPL._AC_SL500_.jpg
   survivors:
@@ -825,6 +829,7 @@
   - store: tkellknives.com
     url: https://www.tkellknives.com/products/wharn-edc
   notes: EDC collaboration, not a show-used tool. No Amazon listing.
+  image: https://www.tkellknives.com/cdn/shop/files/WharnEDC-01.jpg?v=1767455967&width=1024
 - item: axe
   image: https://m.media-amazon.com/images/I/41tVzXssicL._AC_SL500_.jpg
   survivors:
@@ -917,6 +922,7 @@
     url: https://coghlans.com/products/travellers-mosquito-net
   notes: Round single-point-suspension net with hanging kit. Coghlan's own pages disagree
     on size, so check before linking.
+  image: https://coghlans.com/cdn/shop/files/9770_TravellersMosquitoNet_ProductDetail-1_1.png?v=1764687972
 - item: hammock
   image: https://m.media-amazon.com/images/I/71lmd8+Cy+L._AC_SL500_.jpg
   survivors:
@@ -1160,6 +1166,7 @@
     url: https://www.rei.com/product/153744/gibbon-classic-line-treewear-slackline-set
   notes: Whether he brought a full kit or just webbing is unknown; 2-inch kit with
     ratchet.
+  image: https://m.media-amazon.com/images/I/81WDxeNo7LL._AC_SL500_.jpg
 - item: climbing rope
   image: https://static.mammut.com/cdn-cgi/image/width=320,quality=85,f=auto,metadata=none/master/2010-05860-2107_main_265167.jpg
   category: cordage
@@ -1280,6 +1287,7 @@
   - store: gerbergear.com
     url: https://gerbergear.com/products/gorge-22-41578n
   notes: No Amazon listing for this shovel was seen in results.
+  image: https://gerbergear.com/cdn/shop/files/resource_gerberamericas_22-41578.jpg?v=1779344582
 - item: shovel
   image: https://m.media-amazon.com/images/I/61Dw2q7MxsL._AC_SL500_.jpg
   survivors:
@@ -2158,6 +2166,7 @@
     url: https://harveyarchery.com/product/custom-crowned-eagle/
   notes: Brand is a reasonable inference (his own company), model is not identified.
     Custom-order. Amazon listing not found.
+  image: https://harveyarchery.com/wp-content/uploads/2023/04/crowned-eagle_1.jpg
 - item: atlatl
   image: https://m.media-amazon.com/images/I/81N-DexlZ-L._AC_SL500_.jpg
   category: hunting weapon
@@ -2687,6 +2696,7 @@
     url: https://www.homedepot.com/p/Bruntmor-10-qt-Cast-Iron-Pre-Seasoned-Potjie-African-Pot-with-Lid-Size-4-SC634/317951802
   notes: Style match (potjie), not a brand identification. Amazon listing for Bruntmor
     not found.
+  image: https://m.media-amazon.com/images/I/71I7WWMlpqL._AC_SL500_.jpg
 - item: pot
   image: https://m.media-amazon.com/images/I/51DFKtXC-hL._AC_SL500_.jpg
   category: pot
@@ -2945,6 +2955,7 @@
     url: https://www.amazon.com/dp/B0D3DTF49W
     asin: B0D3DTF49W
   notes: XL seasons 6-8 pages not retrieved.
+  image: https://m.media-amazon.com/images/S/pv-target-images/a31544c9f4638e6589760374eb7846751e33186dcdfa81a41c9a20aa75ebb738.jpg
 - item: ''
   category: media
   product: Naked and Afraid XL, Season 9 (Prime Video)
@@ -2957,6 +2968,7 @@
   - store: amazon
     url: https://www.amazon.com/dp/B0DPLQNGKC
     asin: B0DPLQNGKC
+  image: https://m.media-amazon.com/images/S/pv-target-images/a40cc1e1ee605d3cd156c4008aeca8476a17d39fdf0b2eb84d1b42673985dc3f.jpg
 - item: ''
   image: https://m.media-amazon.com/images/I/51XzJ86yT2L._AC_SL500_.jpg
   category: media
@@ -2983,6 +2995,7 @@
   - store: amazon
     url: https://www.amazon.com/dp/B0GLV8K4K3
     asin: B0GLV8K4K3
+  image: https://m.media-amazon.com/images/S/pv-target-images/7038dadd2bb312722f11758c51af9c416dca9bedf006e005077b8b9f2f9b4779.jpg
 - item: ''
   category: media
   product: 'Naked and Afraid: Global Showdown, Season 1 (Prime Video)'
@@ -2995,6 +3008,7 @@
   - store: amazon
     url: https://www.amazon.com/dp/B0GZKJ9CXT
     asin: B0GZKJ9CXT
+  image: https://m.media-amazon.com/images/S/pv-target-images/450797e96b848555ed617840147efba3fbd694f8c48b91498af72e7cc1b51c30.jpg
 - item: ''
   image: https://m.media-amazon.com/images/I/91itRChlqOL._AC_SL500_.jpg
   category: media
@@ -3104,6 +3118,7 @@
   - store: abdesignsco.com
     url: https://abdesignsco.com/pages/extreme-instinct
   notes: Cast-owned brand; not Discovery-licensed as far as seen.
+  image: https://cdn.shopify.com/s/files/1/0033/3896/0942/files/DSC_0363.jpg?v=1723471927
 - item: ''
   image: https://www.jakenodar.com/cdn/shop/files/cw_cover_medium_fd09698c-85cb-414d-a323-4a637973c5c6.png?v=1763000382
   survivors:
@@ -3207,6 +3222,7 @@
     url: https://www.extremeinstinct.com/extreme-survival-tools.html
   notes: Cast-made / sold by cast; match similar because it was not stated as used
     on the show. Research id 2.
+  image: https://www.extremeinstinct.com/uploads/5/8/0/1/5801928/s504521426379210152_p190_i18_w862.png?width=320
 - item: atlatl
   survivors:
   - Matt Wright
@@ -3223,6 +3239,7 @@
   - store: extremeinstinct.com
     url: https://www.extremeinstinct.com/extreme-survival-tools.html
   notes: Research id 3. Existing site atlatls are other makers.
+  image: https://www.extremeinstinct.com/uploads/5/8/0/1/5801928/s504521426379210152_p190_i18_w862.png?width=320
 - item: knife
   survivors:
   - Darrin Reay
@@ -3239,6 +3256,7 @@
   - store: extremeinstinct.com
     url: https://www.extremeinstinct.com/store/p125/Naked_and_Afraid_Bushman_XL.html
   notes: Research id 25.
+  image: http://www.extremeinstinct.com/uploads/5/8/0/1/5801928/s504521426379210152_p125_i1_w640.jpeg
 - item: knife
   survivors:
   - Hakim Isler
@@ -3255,6 +3273,7 @@
   - store: hakim-isler.com
     url: https://www.hakim-isler.com/product-page/pathseeker
   notes: Research id 36.
+  image: https://static.wixstatic.com/media/2ebb64_e2d3347438be4ac58f8d04e934f9899e~mv2_d_3014_1908_s_2.jpg/v1/fit/w_500,h_500,q_90/file.jpg
 - item: fishing kit
   survivors:
   - Miranda Adams
@@ -3273,6 +3292,7 @@
   - store: ktocustomrods.com
     url: https://shop.ktocustomrods.com/products/miranda-adams-outdoors-series
   notes: Research id 41.
+  image: https://shop.ktocustomrods.com/cdn/shop/files/Rod4_Wide_00105c65-e32a-423f-ac0f-ba53bd94d6ff.jpg?v=1722961533&width=2048
 - item: knife
   survivors:
   - AK Kaye
@@ -3293,6 +3313,7 @@
   - store: topsknives.com
     url: https://www.topsknives.com/a-klub
   notes: Research id 42. An older Amazon listing was unavailable and was not used.
+  image: https://m.media-amazon.com/images/I/71IspiQ6dHL._AC_SL500_.jpg
 - item: knife
   survivors:
   - Forrest Galante
@@ -3310,6 +3331,7 @@
   - store: fieldgearsupply.com
     url: https://fieldgearsupply.com/products/williams-knife-co-x-forrest-galante-heritage-glide-folder-6-5-ironwood-black
   notes: Research id 65.
+  image: https://fieldgearsupply.com/cdn/shop/files/13_460cfae1-512c-4c2c-8c0b-fe41f7247436.png?v=1793644475
 - item: knife
   survivors:
   - Clint Jivoin
@@ -3326,6 +3348,7 @@
   - store: survivalpathways.com
     url: https://www.survivalpathways.com/product/the-lone-wolf
   notes: Research id 71.
+  image: https://assets.bigcartel.com/product_images/266542283/lonewolf003.jpg?auto=format&fit=max&h=1200&w=1200
 - item: bow drill kit
   survivors:
   - Vincent Pinto
@@ -3349,6 +3372,7 @@
   - store: ravensnatureschool.com
     url: https://ravensnatureschool.com/tours/stone-age-fire-kits-wilderness-survival-tools/
   notes: Research id 83. Only the Bow-Drill kit requested.
+  image: https://ravensnatureschool.com/wp/wp-content/uploads/images.jpeg
 - item: knife
   survivors:
   - Sam Strong
@@ -3366,6 +3390,7 @@
   - store: bearforestknives.com
     url: https://www.bearforestknives.com/products/way-maker
   notes: Research id 87.
+  image: https://www.bearforestknives.com/cdn/shop/files/IMG_4170_1_1200x1200.jpg?v=1767334834
 - item: knife
   survivors:
   - Sarah Danser
@@ -3385,6 +3410,7 @@
     url: https://slysteel.com/shop/skeletek-bushcraft/
   notes: 'Research id 28. Appearance: Naked and Afraid XL S4 (South Africa, 40 days,
     2018). Episode title not stored as a catalog episode key.'
+  image: https://slysteel.com/wp-content/uploads/2017/04/Skeletek-Bushcraft-Clear-Cerakote-Knife-for-Survival-Hunting-and-Camping-SLYSTEEL.jpg
 - item: knife
   survivors:
   - Lilly Jammerbund
@@ -3402,6 +3428,7 @@
   - store: survivallilly.at
     url: https://www.survivallilly.at/product/apo-1-survival-knife-designed-by-survival-lilly/
   notes: Research id 79. APO-1S satin/nylon marked discontinued on her shop.
+  image: https://www.survivallilly.at/wp-content/uploads/2020/11/APO-1-S-Satin-AUS--1024x694.jpg
 - item: knife
   survivors:
   - Nicklas Lautakoski
@@ -3419,6 +3446,7 @@
     url: https://www.amazon.com/dp/B004SHFFV0
     asin: B004SHFFV0
   notes: Research id 80. Browser-verified Nov 28 2026.
+  image: https://m.media-amazon.com/images/I/31xm+XCMHpL._AC_SL500_.jpg
 - item: flash light
   survivors:
   - Laura Zerra
@@ -3436,6 +3464,7 @@
     asin: B0FHKNNLZX
   notes: Research id 9. Mapped to item flash light as nearest existing type. Browser-verified
     Nov 28 2026.
+  image: https://m.media-amazon.com/images/I/61T07YUVUvL._AC_SL500_.jpg
 - item: knife
   survivors:
   - Aaron Phillips
@@ -3454,6 +3483,7 @@
     asin: B079NLST5R
   availability: out_of_stock
   notes: Research id 44. Listing showed no featured offers on Nov 28.
+  image: https://m.media-amazon.com/images/I/61b0Dw5EgyL._AC_SL500_.jpg
 - item: knife
   survivors:
   - Sara Kunz
@@ -3471,6 +3501,7 @@
     asin: B0BKR61YKK
   notes: Research id 51. ASIN from survivor's own Amazon/amzn.to link (resolved);
     not re-checked in the Nov 28 browser pass.
+  image: https://m.media-amazon.com/images/I/51IiQST2wOL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Sara Kunz
@@ -3487,6 +3518,7 @@
     asin: B07P1DZ583
   notes: Research id 52. ASIN from survivor's own Amazon/amzn.to link (resolved);
     not re-checked in the Nov 28 browser pass.
+  image: https://m.media-amazon.com/images/I/712hGweMi4L._AC_SL500_.jpg
 - item: flash light
   survivors:
   - Sara Kunz
@@ -3503,6 +3535,7 @@
     asin: B08BHKN56P
   notes: Research id 54. ASIN from survivor's own Amazon/amzn.to link (resolved);
     not re-checked in the Nov 28 browser pass.
+  image: https://m.media-amazon.com/images/I/71je+H2WrgL._AC_SL500_.jpg
 - item: knife
   survivors:
   - Sara Kunz
@@ -3520,6 +3553,7 @@
     asin: B09214DLJ6
   notes: Research id 55. ASIN from survivor's own Amazon/amzn.to link (resolved);
     not re-checked in the Nov 28 browser pass.
+  image: https://m.media-amazon.com/images/I/51N0scaOznL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Sara Kunz
@@ -3536,6 +3570,7 @@
     asin: B09PSKG7C3
   notes: Research id 56. ASIN from survivor's own Amazon/amzn.to link (resolved);
     not re-checked in the Nov 28 browser pass.
+  image: https://m.media-amazon.com/images/I/51yVqDGXt4L._AC_SL500_.jpg
 - item: ''
   survivors:
   - Sara Kunz
@@ -3552,6 +3587,7 @@
     asin: B07H3X962R
   notes: Research id 57. ASIN from survivor's own Amazon/amzn.to link (resolved);
     not re-checked in the Nov 28 browser pass.
+  image: https://m.media-amazon.com/images/I/61jW77-auxL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Blair Braverman
@@ -3569,6 +3605,7 @@
     url: https://www.amazon.com/dp/B0002XI6GU
     asin: B0002XI6GU
   notes: Research id 59. Browser-verified Nov 28 2026.
+  image: https://m.media-amazon.com/images/I/51UsOfS2gcL._AC_SL500_.jpg
 - item: fire starter
   survivors:
   - Tyler Dean Milligan
@@ -3584,6 +3621,7 @@
   - store: blackbeardfire.com
     url: https://blackbeardfire.com/
   notes: Research id 85. Do not publish his personal discount code.
+  image: https://m.media-amazon.com/images/I/61jI0avmAiL._AC_SL500_.jpg
 - item: knife
   survivors:
   - Tyler Dean Milligan
@@ -3603,6 +3641,7 @@
   - store: thesurvivaluniversity.com
     url: https://thesurvivaluniversity.com/product-category/tsu-knives/
   notes: Research id 86. Weak endorsement; one card for the series.
+  image: https://thesurvivaluniversity.com/wp-content/uploads/2025/02/TSU-Knives.jpg
 - item: ''
   survivors:
   - Ky Furneaux
@@ -3618,6 +3657,7 @@
     url: https://www.amazon.com/dp/1400355486
     asin: '1400355486'
   notes: Research id 7.
+  image: https://m.media-amazon.com/images/I/71BcORqFiyL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Wes Harper
@@ -3633,6 +3673,7 @@
     url: https://www.amazon.com/dp/B0C2SMKNVS
     asin: B0C2SMKNVS
   notes: Research id 18.
+  image: https://m.media-amazon.com/images/I/61ZQN9WPz5L._AC_SL500_.jpg
 - item: ''
   survivors:
   - Hakim Isler
@@ -3648,6 +3689,7 @@
     url: https://www.amazon.com/dp/0804854084
     asin: '0804854084'
   notes: Research id 37.
+  image: https://m.media-amazon.com/images/I/71W2bIoTTFL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Hakim Isler
@@ -3664,6 +3706,7 @@
     url: https://www.amazon.com/dp/B09JJ5LYHF
     asin: B09JJ5LYHF
   notes: Research id 38.
+  image: https://m.media-amazon.com/images/I/71E+WBscj5L._AC_SL500_.jpg
 - item: ''
   survivors:
   - Manu Toigo
@@ -3679,6 +3722,7 @@
     url: https://www.amazon.com/dp/1735163821
     asin: '1735163821'
   notes: Research id 39.
+  image: https://m.media-amazon.com/images/I/61rKX4IgM8S._AC_SL500_.jpg
 - item: ''
   survivors:
   - Steven Kelly
@@ -3694,6 +3738,7 @@
     url: https://www.amazon.com/dp/B09HH8RXBZ
     asin: B09HH8RXBZ
   notes: Research id 40.
+  image: https://m.media-amazon.com/images/I/61tOsRMHpxL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Chad Keel
@@ -3709,6 +3754,7 @@
     url: https://www.amazon.com/dp/0692108408
     asin: '0692108408'
   notes: Research id 48.
+  image: https://m.media-amazon.com/images/I/61vYJ43ONRL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Blair Braverman
@@ -3725,6 +3771,7 @@
     url: https://www.amazon.com/dp/0062311573
     asin: '0062311573'
   notes: Research id 60.
+  image: https://m.media-amazon.com/images/I/81HIB+kPPOL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Cassie DePecol
@@ -3741,6 +3788,7 @@
     url: https://www.amazon.com/dp/1544511515
     asin: '1544511515'
   notes: Research id 64.
+  image: https://m.media-amazon.com/images/I/81g72UF1AtL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Tyler Dean Milligan
@@ -3756,6 +3804,7 @@
     url: https://www.amazon.com/dp/B0CWYLKDVD
     asin: B0CWYLKDVD
   notes: Research id 84.
+  image: https://m.media-amazon.com/images/I/71d88jB-2TL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Dragonsky Shilletha Curtis
@@ -3771,6 +3820,7 @@
     url: https://www.penguinrandomhouse.com/books/739443/pack-light-by-shilletha-curtis/
   notes: Research id 67. Derived Amazon ASIN returned page not found; publisher link
     only.
+  image: https://images1.penguinrandomhouse.com/smedia/9781368094696
 - item: ''
   survivors:
   - Sara Kunz
@@ -3787,6 +3837,7 @@
     url: https://www.amazon.com/dp/0593138767
     asin: '0593138767'
   notes: Research id 46. Author Michael Easter.
+  image: https://m.media-amazon.com/images/I/71xy9YsxTcL._AC_SL500_.jpg
 - item: ''
   survivors:
   - Sara Kunz
@@ -3802,3 +3853,4 @@
     url: https://www.amazon.com/dp/0465062881
     asin: '0465062881'
   notes: Research id 47.
+  image: https://m.media-amazon.com/images/I/91hND+Mxz4L._AC_SL500_.jpg

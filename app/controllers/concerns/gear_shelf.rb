@@ -19,7 +19,7 @@ module GearShelf
   # team-given item once per TEAM (one pot handed to each of two teams is two pots, not
   # four holders; capped at the survivors who carry it; once per continuous season there)
   # and everything else once per survivor.
-  def build_gear_shelf(label:, episodes: [], max_groups: 8, limit: 3, matches: nil, amazon_only: false, available_only: false)
+  def build_gear_shelf(label:, episodes: [], max_groups: 8, limit: 3, matches: nil, amazon_only: false, available_only: false, image_only: false)
     scope = AppearanceItem.where(source: %w[brought given])
                           .joins(:item, appearance: [:survivor, { episode: :location }])
     rows = yield(scope).distinct.pluck(:item_id, "survivors.full_name", "appearance_items.given_scope",
@@ -39,7 +39,8 @@ module GearShelf
     end
 
     @shop_shelf = ShopShelf.build(holders: holders, episodes: episodes, episode_label: label,
-                                  rank: rank, max_groups: max_groups, limit: limit, matches: matches, amazon_only: amazon_only, available_only: available_only)
+                                  rank: rank, max_groups: max_groups, limit: limit, matches: matches,
+                                  amazon_only: amazon_only, available_only: available_only, image_only: image_only)
     @shop_links = ShopLinks.build(@shop_shelf.products)
   end
 end

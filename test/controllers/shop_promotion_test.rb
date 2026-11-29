@@ -4,15 +4,16 @@ require "minitest/mock"
 # Where the Shop is promoted around the site: season, item-type, items-index and search,
 # home, survivor, episode, podcasts, forum, and the gear guides.
 class ShopPromotionTest < ActionDispatch::IntegrationTest
+  IMG = "https://m.media-amazon.com/images/I/test._AC_SL500_.jpg"
   PRODUCTS = [
     { item: "pot", category: "pot", product: "Named Pot", brand: "B", match: "confirmed", evidence_url: "https://e.com/n",
-      survivors: ["Test Survivor A"], buy: [{ store: "amazon.com", url: "https://www.amazon.com/dp/B000000001" }] },
+      image: IMG, survivors: ["Test Survivor A"], buy: [{ store: "amazon.com", url: "https://www.amazon.com/dp/B000000001" }] },
     { item: "pot", category: "pot", product: "Generic Pot", brand: "B", match: "similar", evidence_url: "https://e.com/g",
-      buy: [{ store: "x.com", url: "https://x.com/g" }] },
+      image: IMG, buy: [{ store: "x.com", url: "https://x.com/g" }] },
     { item: "pot", category: "pot", product: "Third Pot", brand: "B", match: "similar", evidence_url: "https://e.com/t",
-      buy: [{ store: "x.com", url: "https://x.com/t" }] },
+      image: IMG, buy: [{ store: "x.com", url: "https://x.com/t" }] },
     { item: "knife", category: "blade", product: "Plain Knife", brand: "B", match: "likely", evidence_url: "https://e.com/k",
-      buy: [{ store: "x.com", url: "https://x.com/k" }] }
+      image: IMG, buy: [{ store: "x.com", url: "https://x.com/k" }] }
   ].map(&:with_indifferent_access).freeze
 
   setup do
@@ -61,13 +62,26 @@ class ShopPromotionTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "searching items shows the matching items' products" do
+  test "searching items shows the matching items' confirmed products with images" do
     with_products do
       get items_path(q: "pot")
       assert_response :success
       assert_select ".shop-shelf h2", text: 'Shop "pot"'
       assert_select ".shop-shelf li.shop-product", text: /Named Pot/
+      assert_select ".shop-shelf li.shop-product", text: /Generic Pot|Third Pot/, count: 0
       assert_select ".shop-shelf li.shop-product", text: /Plain Knife/, count: 0
+    end
+  end
+
+  test "the items index shelf skips similar and imageless products" do
+    no_photo = { item: "pot", category: "pot", product: "Confirmed No Photo Pot", brand: "B", match: "confirmed",
+                 evidence_url: "https://e.com/np2",
+                 buy: [{ store: "amazon.com", url: "https://www.amazon.com/dp/B0NOPHOTO2" }] }.with_indifferent_access
+    ShopCatalog.stub(:products, PRODUCTS + [no_photo]) do
+      get items_path
+      assert_response :success
+      assert_select ".shop-shelf li.shop-product", text: /Named Pot/
+      assert_no_match(/Generic Pot|Third Pot|Plain Knife|Confirmed No Photo Pot/, response.body)
     end
   end
 
@@ -102,9 +116,25 @@ class ShopPromotionTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "the home page features only products that have images" do
+    no_photo = { item: "pot", category: "pot", product: "Confirmed No Photo Pot", brand: "B", match: "confirmed",
+                 evidence_url: "https://e.com/np",
+                 buy: [{ store: "amazon.com", url: "https://www.amazon.com/dp/B0NOPHOTO1" }] }.with_indifferent_access
+    ShopCatalog.stub(:products, [no_photo]) do
+      get root_path
+      assert_select ".shop-shelf", 0
+    end
+    ShopCatalog.stub(:products, PRODUCTS + [no_photo]) do
+      get root_path
+      assert_select ".shop-shelf li.shop-product", 1
+      assert_select ".shop-shelf li.shop-product", text: /Named Pot/
+      assert_no_match(/Confirmed No Photo Pot/, response.body)
+    end
+  end
+
   test "the home page features only products that are on Amazon" do
     elsewhere = { item: "pot", category: "pot", product: "Confirmed Elsewhere Pot", brand: "B", match: "confirmed",
-                  evidence_url: "https://e.com/ce", buy: [{ store: "x.com", url: "https://x.com/ce" }] }.with_indifferent_access
+                  image: IMG, evidence_url: "https://e.com/ce", buy: [{ store: "x.com", url: "https://x.com/ce" }] }.with_indifferent_access
     ShopCatalog.stub(:products, PRODUCTS + [elsewhere]) do
       get root_path
       assert_select ".shop-shelf li.shop-product", 1
@@ -122,7 +152,7 @@ class ShopPromotionTest < ActionDispatch::IntegrationTest
   test "the home page hides products that are out of stock or discontinued" do
     gone = ->(name, status) {
       { item: "pot", category: "pot", product: name, brand: "B", match: "confirmed", availability: status,
-        evidence_url: "https://e.com/#{name.parameterize}",
+        image: IMG, evidence_url: "https://e.com/#{name.parameterize}",
         buy: [{ store: "amazon.com", url: "https://www.amazon.com/dp/B0#{name.length}" }] }.with_indifferent_access
     }
     products = PRODUCTS + [gone.("Sold Out Pot", "out_of_stock"), gone.("Retired Pot", "discontinued")]
@@ -140,7 +170,7 @@ class ShopPromotionTest < ActionDispatch::IntegrationTest
 
   test "elsewhere on the site an unavailable product still shows, with a badge" do
     sold_out = { item: "pot", category: "pot", product: "Sold Out Pot", brand: "B", match: "confirmed", availability: "out_of_stock",
-                 evidence_url: "https://e.com/so", buy: [{ store: "amazon.com", url: "https://www.amazon.com/dp/B0SOLD" }] }.with_indifferent_access
+                 image: IMG, evidence_url: "https://e.com/so", buy: [{ store: "amazon.com", url: "https://www.amazon.com/dp/B0SOLD" }] }.with_indifferent_access
     retired = sold_out.merge(product: "Retired Pot", availability: "discontinued", evidence_url: "https://e.com/rt")
     ShopCatalog.stub(:products, PRODUCTS + [sold_out, retired]) do
       get shop_path

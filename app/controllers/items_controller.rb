@@ -162,7 +162,10 @@ class ItemsController < ApplicationController
       candidates = ids.filter_map { |id| by_id[id] }
       rank = candidates.each_with_index.to_h { |item, i| [item, candidates.size - i] }
     end
-    @shop_shelf = ShopShelf.build(holders: candidates.index_with { [] }, rank: rank, max_groups: @q.present? ? 6 : 4, limit: @q.present? ? 3 : 2)
+    # Promoted cards: confirmed products with photos only (full catalog lives on /shop).
+    @shop_shelf = ShopShelf.build(holders: candidates.index_with { [] }, rank: rank,
+                                  max_groups: @q.present? ? 6 : 4, limit: @q.present? ? 3 : 2,
+                                  matches: %w[confirmed], image_only: true)
     @shop_links = ShopLinks.build(@shop_shelf.products)
   end
 
@@ -195,7 +198,8 @@ class ItemsController < ApplicationController
     @brought_keys = challenge_keys(@brought_ai)
     @brought_challenges = @brought_keys.size
     @given_challenges   = @given_keys.size
-    @shop_products = ShopCatalog.for_item(@item.name)
+    # Same bar as the home / items shelves: confirmed + photographed.
+    @shop_products = ShopCatalog.for_item(@item.name).select { |p| p[:match] == "confirmed" && ShopCatalog.imaged?(p) }
     @shop_links    = ShopLinks.build(@shop_products) if @shop_products.any?
 
     # ---------- By country (adjusted totals) ----------
