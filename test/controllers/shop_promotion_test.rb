@@ -38,6 +38,25 @@ class ShopPromotionTest < ActionDispatch::IntegrationTest
     end
   end
 
+  test "/seasons/:id shows confirmed products with images for gear used that season" do
+    with_products do
+      get season_path(episodes(:one).season)
+      assert_response :success
+      assert_select ".shop-shelf#season-shop h2", text: "Shop the Gear From This Season"
+      assert_select ".shop-shelf li.shop-product", text: /Named Pot/
+      assert_no_match(/Generic Pot|Third Pot|Plain Knife/, response.body)
+      assert_select ".shop-shelf .shop-disclosure", /Amazon Associate/
+    end
+  end
+
+  test "/seasons/:id hides the shelf when nothing is confirmed with an image" do
+    ShopCatalog.stub(:products, PRODUCTS.reject { |p| p[:match] == "confirmed" }) do
+      get season_path(episodes(:one).season)
+      assert_response :success
+      assert_select ".shop-shelf", 0
+    end
+  end
+
   # --- 2. item-type pages ---------------------------------------------------
 
   test "an item-type page shows shop cards for that type only" do

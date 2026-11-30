@@ -3,12 +3,16 @@
 // based on a range slider so dragging is instant. Also overlays a linear-
 // regression trend line on the Views series.
 
-// Chart.js (vendor/javascript/chart.umd.js) is loaded via a plain <script>
-// tag on the admin dashboard so it exposes window.Chart globally. We read
-// from window instead of using an ES-module import.
+// Chart.js is loaded once into <head> (not via a body <script> tag). Turbo
+// re-executes body scripts on every visit to /admin, which replaced
+// window.Chart with a fresh UMD build and wiped the chart registry — so the
+// canvas went blank after sign-in or any in-app navigation back to the
+// dashboard. A head script survives body swaps and is only injected once.
 
 let chartInstance = null;
 let fullPayload = null;
+let chartLoader = null;
+let sliderBound = false;
 
 function linearTrend(values) {
   const n = values.length;
@@ -85,7 +89,9 @@ function buildChart(canvas, sliced) {
         tooltip: {
           callbacks: {
             label: function(ctx) {
-              return `${ctx.dataset.label}: ${ctx.parsed.y.toLocaleString()}`;
+              const y = ctx.parsed.y;
+              if (y == null) return `${ctx.dataset.label}: —`;
+              return `${ctx.dataset.label}: ${y.toLocaleString()}`;
             }
           }
         }
@@ -112,8 +118,6 @@ function refresh(days) {
   if (label) label.textContent = `Last ${days} ${days === 1 ? "day" : "days"}`;
 }
 
-let waitTimer = null;
-
 function showError(canvas, message) {
   const holder = canvas.parentElement;
   if (holder && !holder.querySelector(".admin-views-chart-error")) {
@@ -124,32 +128,53 @@ function showError(canvas, message) {
   }
 }
 
-function init(attempt = 0) {
-  const canvas = document.getElementById("admin-views-chart");
-  const dataEl = document.getElementById("admin-views-chart-data");
-  if (!canvas || !dataEl) return;
+function ensureChart(src) {
+  if (typeof window.Chart === "function") return Promise.resolve();
+  if (chartLoader) return chartLoader;
 
-  clearTimeout(waitTimer);
-
-  // On Turbo visits (e.g. right after signing in) the Chart.js <script> is
-  // inserted asynchronously, so turbo:load can fire before window.Chart
-  // exists. Poll briefly instead of giving up.
-  if (typeof window.Chart !== "function") {
-    if (attempt < 50) {
-      waitTimer = setTimeout(() => init(attempt + 1), 100);
-    } else {
-      console.error("[admin_views_chart] Chart.js global not present after 5s");
-      showError(canvas, "Chart library failed to load. Try reloading the page.");
-    }
-    return;
+  const existing = document.querySelector("script[data-admin-chart-umd]");
+  if (existing) {
+    chartLoader = new Promise((resolve, reject) => {
+      let tries = 0;
+      const poll = () => {
+        if (typeof window.Chart === "function") return resolve();
+        if (tries++ > 50) return reject(new Error("Chart.js global not present after 5s"));
+        setTimeout(poll, 100);
+      };
+      poll();
+    });
+    return chartLoader;
   }
 
-  // Re-init on Turbo navigation: destroy any previous chart bound to this canvas.
+  if (!src) return Promise.reject(new Error("missing Chart.js asset path"));
+
+  chartLoader = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = src;
+    script.dataset.adminChartUmd = "true";
+    script.onload = () => resolve();
+    script.onerror = () => reject(new Error("Chart.js failed to load"));
+    // Head survives Turbo body swaps, so the UMD bundle is not re-executed
+    // (and window.Chart is not replaced) on later visits to /admin.
+    document.head.appendChild(script);
+  });
+  return chartLoader;
+}
+
+function destroyChart(canvas) {
+  if (typeof window.Chart === "function" && canvas) {
+    const bound = window.Chart.getChart(canvas);
+    if (bound) {
+      try { bound.destroy(); } catch (_) { /* noop */ }
+    }
+  }
   if (chartInstance) {
     try { chartInstance.destroy(); } catch (_) { /* noop */ }
     chartInstance = null;
   }
+}
 
+function renderChart(canvas, dataEl) {
   try { fullPayload = JSON.parse(dataEl.textContent); } catch (e) {
     console.error("[admin_views_chart] payload parse error:", e);
     return;
@@ -159,15 +184,31 @@ function init(attempt = 0) {
     return;
   }
 
+  destroyChart(canvas);
+
   const slider = document.getElementById("admin-views-chart-range");
   const initialDays = slider ? Number(slider.value) : Math.min(30, fullPayload.labels.length);
   chartInstance = buildChart(canvas, sliceWindow(fullPayload, initialDays));
 
-  if (slider) {
+  if (slider && !sliderBound) {
     slider.addEventListener("input", (e) => {
       refresh(Number(e.target.value));
     });
+    sliderBound = true;
   }
+}
+
+function init() {
+  const canvas = document.getElementById("admin-views-chart");
+  const dataEl = document.getElementById("admin-views-chart-data");
+  if (!canvas || !dataEl) return;
+
+  ensureChart(canvas.dataset.chartSrc)
+    .then(() => renderChart(canvas, dataEl))
+    .catch((err) => {
+      console.error("[admin_views_chart]", err);
+      showError(canvas, "Chart library failed to load. Try reloading the page.");
+    });
 }
 
 // ES modules execute deferred, so DOMContentLoaded may have already fired by

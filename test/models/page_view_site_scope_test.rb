@@ -23,4 +23,18 @@ class PageViewSiteScopeTest < ActiveSupport::TestCase
     assert_equal ["/a"], PageView.site.avg_duration_by_page(10).map(&:path)
     assert_equal ["/a"], PageView.site.recent(10).map(&:path)
   end
+
+  test "daily_counts covers complete Chicago calendar days ending yesterday" do
+    zone = PageView::CST_ZONE
+    yesterday = zone.now.to_date - 1
+    PageView.create!(path: "/y", controller_name: "x", action_name: "y", method: "GET",
+                     forum: false, created_at: zone.local(yesterday.year, yesterday.month, yesterday.day, 15))
+    PageView.create!(path: "/t", controller_name: "x", action_name: "y", method: "GET",
+                     forum: false, created_at: zone.now)
+
+    counts = PageView.site.daily_counts(3)
+    assert_includes counts.keys, yesterday
+    assert_not_includes counts.keys, zone.now.to_date
+    assert_equal 1, counts[yesterday]
+  end
 end

@@ -1,5 +1,11 @@
 # app/controllers/seasons_controller.rb
 class SeasonsController < ApplicationController
+  include GearShelf
+
+  # Promotional shelf on /seasons/:id: confirmed products with photos only (same bar as
+  # home / item pages). The episodes?season_id= overview still shows the full mix.
+  SEASON_SHOP_MATCHES = %w[confirmed].freeze
+
   def show
     @season   = Season.includes(:series).find(params[:id])
     @episodes = @season.episodes
@@ -25,6 +31,11 @@ class SeasonsController < ApplicationController
     siblings = Season.where(series_id: @season.series_id)
     @prev_season = siblings.where("number < ?", @season.number).order(number: :desc).first if @season.number
     @next_season = siblings.where("number > ?", @season.number).order(:number).first if @season.number
+
+    build_gear_shelf(label: "Seen this season", episodes: @episodes, max_groups: 6, limit: 2,
+                     matches: SEASON_SHOP_MATCHES, image_only: true) do |scope|
+      scope.where(episodes: { season_id: @season.id })
+    end
   end
 
   def index

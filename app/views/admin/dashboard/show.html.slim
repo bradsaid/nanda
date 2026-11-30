@@ -151,17 +151,20 @@
           small.text-muted Avg Time on Page
 
   / ===== Views Trend Chart =====
-  - earliest_date  = (Date.current - (@chart_total_days - 1))
-  - chart_dates    = (earliest_date..Date.current).to_a
+  / Match PageView.daily_counts: N complete calendar days ending yesterday
+  / (today's partial bucket is intentionally excluded).
+  - chart_end_date = Date.current - 1
+  - earliest_date  = chart_end_date - (@chart_total_days - 1)
+  - chart_dates    = (earliest_date..chart_end_date).to_a
   - chart_labels   = chart_dates.map { |d| d.strftime("%-m/%-d") }
   - chart_views    = chart_dates.map { |d| (@chart_counts[d] || 0).to_i }
   - chart_uniques  = chart_dates.map { |d| (@chart_uniques[d] || 0).to_i }
   - chart_payload  = { labels: chart_labels, views: chart_views, uniques: chart_uniques }.to_json
   - default_window = [30, @chart_total_days].min
   - slider_min     = [7, @chart_total_days].min
-  / Self-contained UMD bundle, served from our own origin (vendor/javascript)
-  / so the chart doesn't depend on a third-party CDN being reachable.
-  = javascript_include_tag "chart.umd", nonce: true
+  / Chart.js UMD is injected once into <head> by admin_views_chart.js (see that
+  / file). Do not javascript_include_tag it here — Turbo re-executes body
+  / scripts and was wiping window.Chart on every visit to /admin.
   = javascript_import_module_tag "admin_views_chart"
   .card.shadow-sm.mb-4
     .card-header.d-flex.flex-wrap.align-items-center.justify-content-between.gap-2
@@ -172,7 +175,7 @@
       script type="application/json" id="admin-views-chart-data"
         == chart_payload
       .position-relative(style="height:260px;")
-        canvas#admin-views-chart
+        canvas#admin-views-chart data-chart-src=asset_path("chart.umd.js")
       .mt-3.d-flex.align-items-center.gap-3
         label.small.text-muted.mb-0(for="admin-views-chart-range") Window
         input#admin-views-chart-range.form-range.flex-grow-1 type="range" min=slider_min max=@chart_total_days value=default_window step="1"

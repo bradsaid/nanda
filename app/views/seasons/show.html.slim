@@ -126,6 +126,9 @@
   / ===== Highlights: only the statistics the data supports =====
   = render "shared/overview_highlights", ov: ov, name: season_name, id: "season-highlights-heading"
 
+  - if @shop_shelf && !@shop_shelf.empty?
+    = render "shop/shelf", shelf: @shop_shelf, links: @shop_links, heading: "Shop the Gear From This Season", dom_id: "season-shop"
+
   - if @episodes.empty?
     p.text-muted.mb-0 No episodes in this season yet.
   - else
