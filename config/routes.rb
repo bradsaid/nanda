@@ -14,6 +14,10 @@ Rails.application.routes.draw do
   get "/sitemap.xml",  to: "sitemaps#show", defaults: { format: "xml" }
   get "/sitemap1.xml", to: redirect("/sitemap.xml", status: 301) # the old generated child file
 
+  # Raptive ads.txt: must NOT exist under public/ (static file server would win).
+  # Bare-domain requests 301 to www first (CanonicalHostRedirect), then this fires.
+  get "/ads.txt", to: redirect("https://ads.adthrive.com/sites/6aea11703b95dc19aff76ad0/ads.txt", status: 301)
+
   # Counted redirect for affiliate buy buttons. The destination always comes from
   # ShopCatalog (looked up by anchor), never from the request.
   get "/go/:slug", to: "affiliate_redirects#show", as: :go, constraints: { slug: /[a-z0-9-]+/ }

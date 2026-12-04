@@ -7,21 +7,20 @@ class ApplicationController < ActionController::Base
   helper_method :current_user, :logged_in?, :admin_signed_in?, :forum_enabled?, :should_show_ads?,
                 :forum_preview_access?, :show_forum_promo?
 
-  # Gate AdSense (meta tag, Funding Choices loader, and any ad slots) off
-  # any page where user-generated content or empty-content routes could
-  # trip AdSense policy. See project_adsense_exclude_forum_on_reapply.md
-  # for the reasoning — most important on the forum surface.
+  # Gate Raptive (and any other ad tags) off admin, forum, auth, error pages,
+  # and UGC-adjacent surfaces. Forum exclusion matters most for ad-network
+  # policy; admin never carries ads.
   AD_EXCLUDED_CONTROLLERS = %w[
     forum forum/base forum/categories forum/topics forum/posts
     forum/subscriptions forum/reports forum/profiles
-    admin/forum/categories admin/forum/reports
     sessions registrations passwords email_verifications
     survivor_submissions
     errors
   ].freeze
 
   def should_show_ads?
-    return false if controller_path.start_with?("forum/") || controller_path.start_with?("admin/forum/")
+    return false if controller_path.start_with?("admin")
+    return false if controller_path.start_with?("forum")
     return false if AD_EXCLUDED_CONTROLLERS.include?(controller_path)
     true
   end

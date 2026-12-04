@@ -40,6 +40,9 @@ class ErrorPagesTest < ActionDispatch::IntegrationTest
     assert_equal "noindex, nofollow", response.headers["X-Robots-Tag"]
     assert_empty css_select("link[rel=canonical]"), "error pages must not declare a canonical URL"
     assert_empty css_select("meta[name=google-adsense-account]"), "no ads on error pages"
+    assert_no_match(/w\.adthrive\.host/, response.body, "no Raptive head tag on error pages")
+    assert_no_match(/detectEmails/, response.body, "no Raptive email Link ID on error pages")
+
   end
 
   test "an unknown URL renders the branded 404 with the 404 status" do

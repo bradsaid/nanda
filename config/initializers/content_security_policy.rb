@@ -1,14 +1,17 @@
 # config/initializers/content_security_policy.rb
 #
 # script-src carries a per-request nonce (see the nonce settings at the bottom). The layout
-# nonces the gtag.js loader, its inline config, the Funding Choices tags and the importmap
+# nonces the gtag.js loader, its inline config, the Raptive head/email tags and the importmap
 # scripts, so those run even without a host entry; the host entries below document what
-# Google needs.
+# Google and Raptive/AdThrive need.
 #
-# `:https` is deliberately still in script-src/connect-src/img-src/style-src/font-src: the
-# consent (Funding Choices) and ad scripts load further scripts from a changing set of
-# Google hosts at runtime, and the nonce alone does not cover them (no 'strict-dynamic').
-# Dropping `:https` from script-src needs a Report-Only run on production traffic first.
+# `:https` is deliberately still in script-src/connect-src/img-src/style-src/font-src: ad
+# scripts load further scripts from a changing set of Google / bidder hosts at runtime, and
+# the nonce alone does not cover them (no 'strict-dynamic'). Dropping `:https` from
+# script-src needs a Report-Only run on production traffic first.
+#
+# frame-src does NOT include `:https` — list every iframe host explicitly. Raptive needs its
+# AdThrive / rapt-c hosts here or creatives and sync pixels in iframes are blocked.
 Rails.application.configure do
   config.content_security_policy do |p|
     p.default_src :self
@@ -18,17 +21,29 @@ Rails.application.configure do
                   'https://analytics.google.com',
                   'https://fundingchoicesmessages.google.com',
                   'https://pagead2.googlesyndication.com',
-                  'https://googleads.g.doubleclick.net'
+                  'https://googleads.g.doubleclick.net',
+                  'https://securepubads.g.doubleclick.net',
+                  'https://ads.adthrive.com',
+                  'https://ads.rapt-c-0.net',
+                  'https://ads.rapt-c-1.net'
     p.style_src   :self, :https, :unsafe_inline
     p.img_src     :self, :https, :data,
                   'https://www.google-analytics.com',
                   'https://www.googletagmanager.com',
-                  'https://www.google.com'
+                  'https://www.google.com',
+                  'https://ads.adthrive.com',
+                  'https://ads.rapt-c-0.net',
+                  'https://ads.rapt-c-1.net'
     p.frame_src   :self,
                   'https://www.googletagmanager.com',
                   'https://fundingchoicesmessages.google.com',
                   'https://googleads.g.doubleclick.net',
-                  'https://www.google.com'
+                  'https://securepubads.g.doubleclick.net',
+                  'https://www.google.com',
+                  'https://ads.adthrive.com',
+                  'https://ads.rapt-c-0.net',
+                  'https://ads.rapt-c-1.net',
+                  'https://track.adthrive.com'
     p.font_src    :self, :https, :data
     p.connect_src :self, :https,
                   'https://www.googletagmanager.com',
@@ -39,7 +54,11 @@ Rails.application.configure do
                   'https://www.google.com',
                   'https://stats.g.doubleclick.net',
                   'https://fundingchoicesmessages.google.com',
-                  'https://pagead2.googlesyndication.com'
+                  'https://pagead2.googlesyndication.com',
+                  'https://securepubads.g.doubleclick.net',
+                  'https://ads.adthrive.com',
+                  'https://ads.rapt-c-0.net',
+                  'https://ads.rapt-c-1.net'
 
   end
 end
