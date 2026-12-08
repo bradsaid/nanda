@@ -56,6 +56,12 @@ class Episode < ApplicationRecord
 
   scope :without_synopsis, -> { where(BLANK_SYNOPSIS_SQL) }
   scope :with_synopsis,    -> { where.not(BLANK_SYNOPSIS_SQL) }
+
+  # Case-insensitive partial match on the episode title. LIKE metacharacters in
+  # the query are escaped, so a search for "100%" matches that title and not every row.
+  scope :matching_title, ->(query) {
+    where("episodes.title ILIKE ?", "%#{ActiveRecord::Base.sanitize_sql_like(query.to_s)}%")
+  }
   # The episodes SitemapUrls lists: every episode, or only those with a synopsis while
   # ThinContent says episodes without one are noindexed.
   scope :indexable, -> { ThinContent.noindex_episodes_without_synopsis? ? with_synopsis : all }

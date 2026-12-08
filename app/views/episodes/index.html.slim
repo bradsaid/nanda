@@ -1,4 +1,6 @@
 / ===== SEO + JSON-LD: Episodes Index =====
+/ Name search is an internal lookup, same as /survivors?q= and /items?q=: keep it out of the index.
+- content_for :robots, "noindex, follow" if @q.present?
 - if @location
   - loc_parts = [@location.site, @location.region, @location.country].compact_blank
   - loc_name  = loc_parts.join(", ").presence || "Unknown Location"
@@ -22,6 +24,14 @@
   - content_for :canonical_url, canonical_request_url
   - content_for :og_title, "#{title_txt} – Episodes"
   - content_for :og_description, "Full episode list for #{title_txt}."
+
+- elsif @q.present?
+  - content_for :title, paginated_title("Search Episodes", @page_number)
+  - content_for :meta_description, paginated_description("Search Naked and Afraid episodes by name.", @page_number)
+  - content_for :keywords, "Naked and Afraid episodes, episode search, episode guide"
+  - content_for :canonical_url, canonical_request_url
+  - content_for :og_title, "Search Episodes"
+  - content_for :og_description, "Find Naked and Afraid episodes by title."
 
 - else
   - ep_counts   = (@episode_counts || {})
@@ -55,6 +65,8 @@
           p.subtitle.mb-0 = [@location.site, @location.region, @location.country].compact_blank.join(", ")
       = link_to "All locations", locations_path, class: "btn btn-outline-secondary btn-sm"
 
+  = render "name_search", location: @location
+
   - if @location.latitude.present? && @location.longitude.present?
     - content_for :needs_map, "1"
     .card.shadow-sm.mb-3
@@ -67,7 +79,7 @@
   - if @shop_shelf && !@shop_shelf.empty?
     = render "shop/shelf", shelf: @shop_shelf, links: @shop_links, heading: "Shop the Gear Used at This Location"
 
-  .card.shadow-sm
+  #episode-results.card.shadow-sm
     .card-header Episodes
     .table-responsive
       table.table.table-striped.table-hover.mb-0
@@ -81,7 +93,11 @@
         tbody
           - if @episodes.blank?
             tr
-              td(colspan="5" class="text-muted text-center py-4") No episodes found for this location.
+              td(colspan="5" class="text-muted text-center py-4")
+                - if @q.present?
+                  | No episodes match "#{@q}".
+                - else
+                  | No episodes found for this location.
           - else
             / A continuous-story season is one challenge, so when it has 2+
             / episodes here it collapses into a single expandable row (placed
@@ -149,6 +165,8 @@
       = link_to "All seasons", episodes_path, class: "btn btn-outline-secondary btn-sm"
     p.subtitle.mb-0 = "All #{@episodes.size} episode(s) in this season"
 
+  = render "name_search", season: @season
+
   - if is_continuous && season_cast.any?
     .card.shadow-sm.mb-3
       .card-header.d-flex.align-items-center.gap-2
@@ -160,7 +178,7 @@
   - if @shop_shelf && !@shop_shelf.empty?
     = render "shop/shelf", shelf: @shop_shelf, links: @shop_links, heading: "Shop the Gear From This Season"
 
-  .card.shadow-sm
+  #episode-results.card.shadow-sm
     .table-responsive
       table.table.table-striped.table-hover.mb-0
         thead.table-light
@@ -173,7 +191,11 @@
         tbody
           - if @episodes.blank?
             tr
-              td(colspan="#{is_continuous ? 3 : 4}" class="text-muted text-center py-4") No episodes found for this season.
+              td(colspan="#{is_continuous ? 3 : 4}" class="text-muted text-center py-4")
+                - if @q.present?
+                  | No episodes match "#{@q}".
+                - else
+                  | No episodes found for this season.
           - else
             - @episodes.each do |ep|
               tr
@@ -183,6 +205,40 @@
                 - unless is_continuous
                   td
                     = survivor_chips(ep.survivors, size: 40)
+
+- elsif @q.present?
+  / === Name search: a flat list of matching titles (season and location filters keep their own tables) ===
+  .pb-2.mb-3.border-bottom.site-header
+    h1.h3.mb-0.logo Episodes
+    p.subtitle.mb-0 = "Titles matching “#{@q}”"
+  = render "name_search"
+  - count = @episodes.total_count
+  - unless @episodes.blank?
+    - first_shown = @episodes.offset_value + 1
+    p.small.text-muted.mb-2 = "Showing #{first_shown}–#{first_shown + @episodes.size - 1} of #{count} #{'episode'.pluralize(count)}"
+  #episode-results.card.shadow-sm
+    .table-responsive
+      table.table.table-striped.table-hover.mb-0
+        thead.table-light
+          tr
+            th(scope="col") Episode
+            th(scope="col") Season
+            th(scope="col") Air Date
+            th(scope="col") Location
+            th(scope="col") Survivors
+        tbody
+          - if @episodes.blank?
+            tr
+              td(colspan="5" class="text-muted text-center py-4") No episodes match "#{@q}".
+          - else
+            - @episodes.each do |ep|
+              tr
+                td = link_to "#{ep.title.presence || "Episode"} ##{ep.number_in_season || ep.id}", episode_path(ep)
+                td = "S#{ep.season&.number} • #{ep.season&.series&.name}"
+                td = ep.air_date ? ep.air_date.strftime("%b %-d, %Y") : "—"
+                td = [ep.location&.country, ep.location&.region, ep.location&.site].compact_blank.join(", ").presence || "—"
+                td = survivor_chips(ep.survivors, size: 40)
+  = paginate @episodes, window: 2, params: { anchor: "episode-results" }
 
 - else
   / === Overview (cards per season, with 'View all' link) ===
@@ -228,6 +284,8 @@
         option value="airdate" Sort by Oldest Airdate
         option value="newest" Sort by Newest Airdate
       label for="season-sort" Sort seasons
+
+    = render "name_search"
 
   - @seasons.each do |season|
     .card.shadow-sm.mb-3(id="season-#{season.id}")

@@ -1,0 +1,13 @@
+/ Name search for the episodes index. Pass `location:` or `season:` so a filtered
+/ listing keeps that filter when the form is submitted. GET, like the survivors
+/ and locations search boxes (`local: true` so it is a normal navigation).
+- reset = {}
+- reset[:location_id] = location.id if local_assigns[:location]
+- reset[:season_id] = season.id if local_assigns[:season]
+= form_with url: episodes_path(anchor: "episode-results"), method: :get, local: true, class: "d-flex flex-wrap gap-2 align-items-center mb-3", html: { role: "search" } do
+  = hidden_field_tag :location_id, location.id if local_assigns[:location]
+  = hidden_field_tag :season_id, season.id if local_assigns[:season]
+  = text_field_tag :q, @q, placeholder: "Search episode name…", class: "form-control form-control-sm", aria: { label: "Search episodes by name" }, style: "max-width: 280px;"
+  = submit_tag "Search", class: "btn btn-sm btn-outline-secondary"
+  - if @q.present?
+    = link_to "Reset", episodes_path(reset.merge(anchor: "episode-results")), class: "btn btn-sm btn-link"

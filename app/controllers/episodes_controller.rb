@@ -9,8 +9,14 @@ class EpisodesController < ApplicationController
   # pages paginate their cards (one per episode, or per continuous-story season).
   SEASONS_PER_PAGE        = 8
   COUNTRY_BLOCKS_PER_PAGE = 12
+  # Name search on /episodes. A short query can still match a large share of the
+  # catalog, so the unfiltered results are paged like the other public lists.
+  SEARCH_PER_PAGE         = 24
 
   def index
+    # Same param as /survivors, /items, and /locations. Blank is no search;
+    # longer than 100 characters is cut, same as those pages.
+    @q = params[:q].to_s.strip.first(100)
     @country = params[:country].to_s.strip
     # /episodes?country=X has no layout of its own in index.html.slim (with
     # @location/@season nil it fell through to the season-overview layout with
@@ -31,8 +37,9 @@ class EpisodesController < ApplicationController
       @episodes = Episode.where(location_id: @location.id)
                          .includes(:location, season: :series, appearances: [{ survivor: { avatar_attachment: :blob } }, { appearance_items: :item }])
                          .order(Arel.sql("air_date IS NULL, air_date DESC, number_in_season ASC"))
+      @episodes = @episodes.matching_title(@q) if @q.present?
       @seasons = []; @episodes_by_season = {}; @episode_counts = {}
-      build_gear_shelf(label: "Seen at this location", episodes: @episodes.to_a) { |scope| scope.where(episodes: { location_id: @location.id }) }
+      build_listing_gear_shelf(label: "Seen at this location", episodes: @episodes) { |scope| scope.where(episodes: { location_id: @location.id }) }
 
     elsif params[:season_id].present? || (params[:series_id].present? && params[:season].present?)
       @season =
@@ -46,95 +53,20 @@ class EpisodesController < ApplicationController
       @episodes = Episode.where(season_id: @season.id)
                          .includes(:location, season: :series, appearances: [{ survivor: { avatar_attachment: :blob } }, { appearance_items: :item }])
                          .order("number_in_season ASC")
+      @episodes = @episodes.matching_title(@q) if @q.present?
       @seasons = []; @episodes_by_season = {}; @episode_counts = {}
-      build_gear_shelf(label: "Seen this season", episodes: @episodes.to_a) { |scope| scope.where(episodes: { season_id: @season.id }) }
+      build_listing_gear_shelf(label: "Seen this season", episodes: @episodes) { |scope| scope.where(episodes: { season_id: @season.id }) }
 
     else
       @sort = params[:sort].to_s
       page  = requested_page or return
 
-      # Subquery for earliest valid airdate
-      sub = Episode
-              .where.not(air_date: nil)
-              .select("season_id, MIN(air_date) AS first_air_date, MAX(air_date) AS last_air_date")
-              .group("season_id")
-      with_dates = "LEFT JOIN (#{sub.to_sql}) epdates ON epdates.season_id = seasons.id"
-      dated_cols = "seasons.*, epdates.first_air_date, epdates.last_air_date, series.name AS series_name"
-
-      # `ordered` fixes the order of ALL seasons (every order ends in seasons.id, so page
-      # boundaries are stable); the page is a limit/offset slice of it.
-      ordered, columns =
-        case @sort
-        when "airdate" # oldest first
-          [Season.joins(:series).joins(with_dates)
-                 .order(Arel.sql("COALESCE(epdates.first_air_date, DATE '9999-12-31') ASC, series.name ASC, seasons.number ASC, seasons.id ASC")),
-           dated_cols]
-        when "newest" # newest first
-          [Season.joins(:series).joins(with_dates)
-                 .order(Arel.sql("COALESCE(epdates.last_air_date, DATE '1900-01-01') DESC, series.name ASC, seasons.number ASC, seasons.id ASC")),
-           dated_cols]
-        else
-          [Season.joins(:series).order(Arel.sql("seasons.series_id ASC, seasons.number ASC, seasons.id ASC")), nil]
-        end
-
-      # (id, series name, number) of every season in order: feeds the "Jump to a season"
-      # menu, whose entries for seasons on other pages link to the page they are on.
-      all_seasons = ordered.pluck("seasons.id", "series.name", "seasons.number")
-      ensure_page_in_range!(page, total_pages_for(all_seasons.size, SEASONS_PER_PAGE))
-      limit, offset = page_window(page, SEASONS_PER_PAGE)
-
-      page_scope = ordered.includes(:series).limit(limit).offset(offset)
-      page_scope = page_scope.select(columns) if columns
-      @seasons = page_scope.to_a
-      @seasons_page = Kaminari.paginate_array(@seasons, total_count: all_seasons.size).page(page).per(SEASONS_PER_PAGE)
-      @season_jump = all_seasons.each_with_index.map do |(id, series_name, number), i|
-        { id: id, label: "#{series_name} • S#{number}", page: i / SEASONS_PER_PAGE + 1 }
-      end
-
-      season_ids = @seasons.map(&:id)
-
-      # One batched load of every episode for the visible seasons, ordered so
-      # the first 3 per season are the ones we want to preview. Preload the
-      # `survivors` through-association directly (not via :appearances) so
-      # the view's per-episode `ep.survivors` chip render doesn't N+1.
-      # `season: :series` is here for the JSON-LD helper which reads them.
-      @all_episodes_by_season = Episode
-        .where(season_id: season_ids)
-        .includes(:location, season: :series, survivors: { avatar_attachment: :blob })
-        .order(Arel.sql("number_in_season ASC NULLS LAST, id ASC"))
-        .group_by(&:season_id)
-
-      @episodes_by_season = @seasons.index_with { |s| (@all_episodes_by_season[s.id] || []).first(3) }
-      @episode_counts     = @all_episodes_by_season.transform_values(&:size)
-
-      @survivor_counts_by_season = Appearance.joins(:episode)
-                                              .where(episodes: { season_id: season_ids })
-                                              .distinct
-                                              .group("episodes.season_id")
-                                              .count(:survivor_id)
-
-      # @episodes was previously loaded here with a huge eager query, but the
-      # season-grid view + JSON-LD helper both read from @episodes_by_season
-      # in the no-filter branch. Skip it.
-      @episodes = []
-
-      # For continuous-story seasons we want to render a single "Cast" row
-      # at the top of the season card instead of repeating the same chips on
-      # every episode row. Pre-compute the unique survivor list per such
-      # season — one query for the (season_id, survivor_id) pairs, one for
-      # the survivors+avatars themselves.
-      continuous_season_ids = @seasons.select { |s| s.respond_to?(:continuous_story_effective?) && s.continuous_story_effective? }.map(&:id)
-      if continuous_season_ids.any?
-        pairs = Appearance.joins(:episode)
-                          .where(episodes: { season_id: continuous_season_ids })
-                          .distinct
-                          .pluck(Arel.sql("episodes.season_id"), Arel.sql("appearances.survivor_id"))
-        survivors_by_id = Survivor.where(id: pairs.map(&:last).uniq).with_attached_avatar.index_by(&:id)
-        @season_cast_by_id = pairs.group_by(&:first).transform_values { |arr|
-          arr.map { |_, sid| survivors_by_id[sid] }.compact.sort_by { |s| s.full_name.to_s.downcase }
-        }
+      # A name search replaces the season grid with a flat list of matching
+      # titles. Season sort does not apply to that list.
+      if @q.present?
+        load_episode_name_search(page)
       else
-        @season_cast_by_id = {}
+        load_season_overview(page)
       end
     end
   end
@@ -244,6 +176,124 @@ class EpisodesController < ApplicationController
   end
 
   private
+
+  # The unfiltered /episodes grid: one page of seasons, three episode previews
+  # each, plus the jump menu. Extracted so name search can skip it.
+  def load_season_overview(page)
+    sub = Episode
+            .where.not(air_date: nil)
+            .select("season_id, MIN(air_date) AS first_air_date, MAX(air_date) AS last_air_date")
+            .group("season_id")
+    with_dates = "LEFT JOIN (#{sub.to_sql}) epdates ON epdates.season_id = seasons.id"
+    dated_cols = "seasons.*, epdates.first_air_date, epdates.last_air_date, series.name AS series_name"
+
+    # `ordered` fixes the order of ALL seasons (every order ends in seasons.id, so page
+    # boundaries are stable); the page is a limit/offset slice of it.
+    ordered, columns =
+      case @sort
+      when "airdate" # oldest first
+        [Season.joins(:series).joins(with_dates)
+               .order(Arel.sql("COALESCE(epdates.first_air_date, DATE '9999-12-31') ASC, series.name ASC, seasons.number ASC, seasons.id ASC")),
+         dated_cols]
+      when "newest" # newest first
+        [Season.joins(:series).joins(with_dates)
+               .order(Arel.sql("COALESCE(epdates.last_air_date, DATE '1900-01-01') DESC, series.name ASC, seasons.number ASC, seasons.id ASC")),
+         dated_cols]
+      else
+        [Season.joins(:series).order(Arel.sql("seasons.series_id ASC, seasons.number ASC, seasons.id ASC")), nil]
+      end
+
+    # (id, series name, number) of every season in order: feeds the "Jump to a season"
+    # menu, whose entries for seasons on other pages link to the page they are on.
+    all_seasons = ordered.pluck("seasons.id", "series.name", "seasons.number")
+    ensure_page_in_range!(page, total_pages_for(all_seasons.size, SEASONS_PER_PAGE))
+    limit, offset = page_window(page, SEASONS_PER_PAGE)
+
+    page_scope = ordered.includes(:series).limit(limit).offset(offset)
+    page_scope = page_scope.select(columns) if columns
+    @seasons = page_scope.to_a
+    @seasons_page = Kaminari.paginate_array(@seasons, total_count: all_seasons.size).page(page).per(SEASONS_PER_PAGE)
+    @season_jump = all_seasons.each_with_index.map do |(id, series_name, number), i|
+      { id: id, label: "#{series_name} • S#{number}", page: i / SEASONS_PER_PAGE + 1 }
+    end
+
+    season_ids = @seasons.map(&:id)
+
+    # One batched load of every episode for the visible seasons, ordered so
+    # the first 3 per season are the ones we want to preview. Preload the
+    # `survivors` through-association directly (not via :appearances) so
+    # the view's per-episode `ep.survivors` chip render doesn't N+1.
+    # `season: :series` is here for the JSON-LD helper which reads them.
+    @all_episodes_by_season = Episode
+      .where(season_id: season_ids)
+      .includes(:location, season: :series, survivors: { avatar_attachment: :blob })
+      .order(Arel.sql("number_in_season ASC NULLS LAST, id ASC"))
+      .group_by(&:season_id)
+
+    @episodes_by_season = @seasons.index_with { |s| (@all_episodes_by_season[s.id] || []).first(3) }
+    @episode_counts     = @all_episodes_by_season.transform_values(&:size)
+
+    @survivor_counts_by_season = Appearance.joins(:episode)
+                                            .where(episodes: { season_id: season_ids })
+                                            .distinct
+                                            .group("episodes.season_id")
+                                            .count(:survivor_id)
+
+    # @episodes was previously loaded here with a huge eager query, but the
+    # season-grid view + JSON-LD helper both read from @episodes_by_season
+    # in the no-filter branch. Skip it.
+    @episodes = []
+
+    # For continuous-story seasons we want to render a single "Cast" row
+    # at the top of the season card instead of repeating the same chips on
+    # every episode row. Pre-compute the unique survivor list per such
+    # season — one query for the (season_id, survivor_id) pairs, one for
+    # the survivors+avatars themselves.
+    continuous_season_ids = @seasons.select { |s| s.respond_to?(:continuous_story_effective?) && s.continuous_story_effective? }.map(&:id)
+    if continuous_season_ids.any?
+      pairs = Appearance.joins(:episode)
+                        .where(episodes: { season_id: continuous_season_ids })
+                        .distinct
+                        .pluck(Arel.sql("episodes.season_id"), Arel.sql("appearances.survivor_id"))
+      survivors_by_id = Survivor.where(id: pairs.map(&:last).uniq).with_attached_avatar.index_by(&:id)
+      @season_cast_by_id = pairs.group_by(&:first).transform_values { |arr|
+        arr.map { |_, sid| survivors_by_id[sid] }.compact.sort_by { |s| s.full_name.to_s.downcase }
+      }
+    else
+      @season_cast_by_id = {}
+    end
+  end
+
+
+  # Flat, title-ordered page of episodes whose names match @q. Stable on id so
+  # page boundaries do not move between requests.
+  def load_episode_name_search(page)
+    matching = Episode.matching_title(@q)
+    total    = matching.count
+    ensure_page_in_range!(page, total_pages_for(total, SEARCH_PER_PAGE))
+    limit, offset = page_window(page, SEARCH_PER_PAGE)
+    rows = matching
+             .includes(:location, season: :series, survivors: { avatar_attachment: :blob })
+             .order(Arel.sql("LOWER(episodes.title) ASC, episodes.id ASC"))
+             .limit(limit)
+             .offset(offset)
+             .to_a
+    @episodes = Kaminari.paginate_array(rows, total_count: total).page(page).per(SEARCH_PER_PAGE)
+    @seasons = []
+    @episodes_by_season = {}
+    @episode_counts = {}
+  end
+
+  # Same shelf as before when there is no name query. With a query, the shelf
+  # is limited to the episodes still on the page so it matches the table.
+  def build_listing_gear_shelf(label:, episodes:)
+    rows = episodes.to_a
+    build_gear_shelf(label: label, episodes: rows) do |scope|
+      scope = yield(scope)
+      scope = scope.where(episodes: { id: rows.map(&:id) }) if @q.present?
+      scope
+    end
+  end
 
   def country_blocks(episodes)
     blocks = []
