@@ -1,7 +1,7 @@
 # Modules are pinned here but only *preloaded* (<link rel="modulepreload">) when
 # they are needed on every page. Everything marked `preload: false` is still
-# resolvable through the import map; it is just not fetched until a page that
-# needs it imports it (see javascript_import_module_tag in the layout/views).
+# resolvable through the import map; it is just not fetched until something
+# imports it (app.js dynamic import() on turbo:load, or javascript_import_module_tag).
 pin "application", to: "app.js", preload: true
 
 pin "@hotwired/turbo-rails",       to: "turbo.min.js"

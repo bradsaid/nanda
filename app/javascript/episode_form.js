@@ -107,11 +107,115 @@ function populateBuilderCheckboxes(container, survivors, namePrefix, idPrefix, f
   container.innerHTML = html;
 }
 
+// WeakSet (not a data-* flag): Turbo page-cache snapshots would keep a data flag
+// and skip re-binding after restore. Document-level listeners are registered once.
+var initialisedForms = new WeakSet();
+var documentListenersBound = false;
+
+function bindDocumentListeners() {
+  if (documentListenersBound) return;
+  documentListenersBound = true;
+
+  // Toggle all recipients / given-scope / arrangement / survivor changes
+  document.addEventListener("change", function(e) {
+    if (e.target.id === "bulk-given-all") {
+      var checked = e.target.checked;
+      document.querySelectorAll(".bulk-given-recipient").forEach(function(cb) { cb.checked = checked; });
+    }
+    // The number of teams follows the Participant arrangement
+    if (e.target.id === "episode_participant_arrangement") refreshTeamCountNotes();
+    // Show the Team / Each person choice only for "given" items
+    if (e.target.classList && e.target.classList.contains("item-source")) {
+      var itemEntry = e.target.closest(".item-entry");
+      if (itemEntry) syncGivenScope(itemEntry);
+    }
+    // Refresh recipient list when a participant's survivor changes
+    if (e.target.matches("select[name*='[survivor_id]']")) {
+      updateBulkGivenRecipients();
+    }
+    // Toggle trap dropdown on food source method change
+    if (e.target.classList && e.target.classList.contains("food-source-method")) {
+      var row = e.target.closest("tr.food-source-row");
+      if (!row) return;
+      var trapSelect = row.querySelector(".trap-select");
+      if (trapSelect) {
+        trapSelect.style.display = (e.target.value === "trapped") ? "" : "none";
+        if (e.target.value !== "trapped") trapSelect.value = "";
+      }
+    }
+  });
+
+  // Add/remove item, participant, and generic rows (delegation survives Turbo body swaps)
+  document.addEventListener("click", function(e) {
+    // Add item to a participant
+    var addItemBtn = e.target.closest(".add-item-btn");
+    if (addItemBtn) {
+      var appIdx = addItemBtn.getAttribute("data-appearance-idx");
+      var container = addItemBtn.parentElement.querySelector(".items-container");
+      if (!container) return;
+      var tmpl = document.getElementById("item-template");
+      var itemIdx = Date.now();
+      var html = tmpl.innerHTML.replace(/APP_IDX/g, appIdx).replace(/ITEM_IDX/g, itemIdx);
+      container.insertAdjacentHTML("beforeend", html);
+      return;
+    }
+
+    // Remove item
+    var removeItemBtn = e.target.closest(".remove-item-btn");
+    if (removeItemBtn) {
+      var entry = removeItemBtn.closest(".item-entry");
+      if (!entry) return;
+      var destroyField = entry.querySelector("input[name*='_destroy']");
+      var idField = entry.querySelector("input[name*='[id]']");
+      if (destroyField && idField) {
+        destroyField.value = "1";
+        entry.style.display = "none";
+      } else {
+        entry.remove();
+      }
+      return;
+    }
+
+    // Remove participant
+    var removePartBtn = e.target.closest(".remove-participant-btn");
+    if (removePartBtn) {
+      var row = removePartBtn.closest("tr.participant-row");
+      if (!row) return;
+      var itemsRow = row.nextElementSibling;
+      var destroyField = row.querySelector("input[name*='_destroy']");
+      if (destroyField && row.querySelector("input[name*='[id]']")) {
+        destroyField.value = "1";
+        row.style.display = "none";
+        if (itemsRow && itemsRow.classList.contains("items-row")) itemsRow.style.display = "none";
+      } else {
+        if (itemsRow && itemsRow.classList.contains("items-row")) itemsRow.remove();
+        row.remove();
+      }
+      updateBulkGivenRecipients();
+      return;
+    }
+
+    // Remove food source, trap, or shelter row
+    var removeRowBtn = e.target.closest(".remove-row-btn");
+    if (removeRowBtn) {
+      var row = removeRowBtn.closest("tr");
+      var destroyField = row.querySelector("input[name*='_destroy']");
+      if (destroyField && row.querySelector("input[name*='[id]']")) {
+        destroyField.value = "1";
+        row.style.display = "none";
+      } else {
+        row.remove();
+      }
+      return;
+    }
+  });
+}
+
 function initEpisodeForm() {
   var form = document.querySelector("#participants-table");
   if (!form) return;
-  if (form.dataset.epFormInit === "1") return;
-  form.dataset.epFormInit = "1";
+  if (initialisedForms.has(form)) return;
+  initialisedForms.add(form);
 
   // ===== No-Traps toggle =====
   var noTrapsCb   = document.getElementById("episode_no_traps");
@@ -364,25 +468,6 @@ function initEpisodeForm() {
     itemSelect.value = "";
   });
 
-  // Toggle all recipients
-  document.addEventListener("change", function(e) {
-    if (e.target.id === "bulk-given-all") {
-      var checked = e.target.checked;
-      document.querySelectorAll(".bulk-given-recipient").forEach(function(cb) { cb.checked = checked; });
-    }
-    // The number of teams follows the Participant arrangement
-    if (e.target.id === "episode_participant_arrangement") refreshTeamCountNotes();
-    // Show the Team / Each person choice only for "given" items
-    if (e.target.classList && e.target.classList.contains("item-source")) {
-      var itemEntry = e.target.closest(".item-entry");
-      if (itemEntry) syncGivenScope(itemEntry);
-    }
-    // Refresh recipient list when a participant's survivor changes
-    if (e.target.matches("select[name*='[survivor_id]']")) {
-      updateBulkGivenRecipients();
-    }
-  });
-
   // ===== Add Food Source =====
   document.getElementById("add-food-source")?.addEventListener("click", function() {
     var tbody = document.querySelector("#food-sources-table tbody");
@@ -481,88 +566,11 @@ function initEpisodeForm() {
       );
     }
   });
-
-  // ===== Toggle trap dropdown on food source method change =====
-  document.addEventListener("change", function(e) {
-    if (e.target.classList.contains("food-source-method")) {
-      var row = e.target.closest("tr.food-source-row");
-      if (!row) return;
-      var trapSelect = row.querySelector(".trap-select");
-      if (trapSelect) {
-        trapSelect.style.display = (e.target.value === "trapped") ? "" : "none";
-        if (e.target.value !== "trapped") trapSelect.value = "";
-      }
-    }
-  });
-
-  // ===== Event delegation for the whole form area =====
-  document.addEventListener("click", function(e) {
-    // Add item to a participant
-    var addItemBtn = e.target.closest(".add-item-btn");
-    if (addItemBtn) {
-      var appIdx = addItemBtn.getAttribute("data-appearance-idx");
-      var container = addItemBtn.parentElement.querySelector(".items-container");
-      if (!container) return;
-      var tmpl = document.getElementById("item-template");
-      var itemIdx = Date.now();
-      var html = tmpl.innerHTML.replace(/APP_IDX/g, appIdx).replace(/ITEM_IDX/g, itemIdx);
-      container.insertAdjacentHTML("beforeend", html);
-      return;
-    }
-
-    // Remove item
-    var removeItemBtn = e.target.closest(".remove-item-btn");
-    if (removeItemBtn) {
-      var entry = removeItemBtn.closest(".item-entry");
-      if (!entry) return;
-      var destroyField = entry.querySelector("input[name*='_destroy']");
-      var idField = entry.querySelector("input[name*='[id]']");
-      if (destroyField && idField) {
-        destroyField.value = "1";
-        entry.style.display = "none";
-      } else {
-        entry.remove();
-      }
-      return;
-    }
-
-    // Remove participant
-    var removePartBtn = e.target.closest(".remove-participant-btn");
-    if (removePartBtn) {
-      var row = removePartBtn.closest("tr.participant-row");
-      if (!row) return;
-      var itemsRow = row.nextElementSibling;
-      var destroyField = row.querySelector("input[name*='_destroy']");
-      if (destroyField && row.querySelector("input[name*='[id]']")) {
-        destroyField.value = "1";
-        row.style.display = "none";
-        if (itemsRow && itemsRow.classList.contains("items-row")) itemsRow.style.display = "none";
-      } else {
-        if (itemsRow && itemsRow.classList.contains("items-row")) itemsRow.remove();
-        row.remove();
-      }
-      updateBulkGivenRecipients();
-      return;
-    }
-
-    // Remove food source, trap, or shelter row
-    var removeRowBtn = e.target.closest(".remove-row-btn");
-    if (removeRowBtn) {
-      var row = removeRowBtn.closest("tr");
-      var destroyField = row.querySelector("input[name*='_destroy']");
-      if (destroyField && row.querySelector("input[name*='[id]']")) {
-        destroyField.value = "1";
-        row.style.display = "none";
-      } else {
-        row.remove();
-      }
-      return;
-    }
-  });
 }
 
+bindDocumentListeners();
 document.addEventListener("turbo:load", initEpisodeForm);
 document.addEventListener("DOMContentLoaded", initEpisodeForm);
-// Loaded per page (admin episode form only), possibly after turbo:load has fired.
+// Loaded lazily from app.js (possibly after turbo:load has already fired).
 // initEpisodeForm is idempotent, so also run it now if the DOM is ready.
 if (document.readyState !== "loading") initEpisodeForm();

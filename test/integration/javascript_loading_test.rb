@@ -76,15 +76,22 @@ class JavascriptLoadingTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "the admin episode form imports episode_form; public pages do not" do
+  test "episode_form is loaded lazily from app.js, not via an inline module tag" do
+    app_js = Rails.root.join("app/javascript/app.js").read
+    assert_match(/import\(["']episode_form["']\)/, app_js,
+                 "app.js must dynamic-import episode_form so Turbo+CSP visits work")
+
     sign_in_as(users(:admin))
     get edit_admin_episode_path(episodes(:one))
     assert_response :success
-    assert_includes module_imports(Nokogiri::HTML(response.body)), "episode_form"
+    assert_select "#participants-table"
+    assert_not_includes module_imports(Nokogiri::HTML(response.body)), "episode_form",
+                        "inline import tags break under Turbo Drive + per-request CSP nonces"
 
     get new_admin_episode_path
     assert_response :success
-    assert_includes module_imports(Nokogiri::HTML(response.body)), "episode_form"
+    assert_select "#participants-table"
+    assert_not_includes module_imports(Nokogiri::HTML(response.body)), "episode_form"
 
     get episode_path(episodes(:one))
     assert_not_includes module_imports(Nokogiri::HTML(response.body)), "episode_form"

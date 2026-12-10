@@ -597,5 +597,5 @@
     = f.submit class: "btn btn-primary"
     = link_to "Cancel", admin_episodes_path, class: "btn btn-outline-secondary ms-2"
 
-/ Only the admin episode form needs this script (it is not in the global bundle).
-= javascript_import_module_tag "episode_form"
+/ episode_form is loaded lazily from app.js when #participants-table is present
+/ (dynamic import survives Turbo + CSP nonces; an inline module tag here does not).
