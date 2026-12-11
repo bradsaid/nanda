@@ -57,10 +57,48 @@ class Episode < ApplicationRecord
   scope :without_synopsis, -> { where(BLANK_SYNOPSIS_SQL) }
   scope :with_synopsis,    -> { where.not(BLANK_SYNOPSIS_SQL) }
 
-  # Case-insensitive partial match on the episode title. LIKE metacharacters in
-  # the query are escaped, so a search for "100%" matches that title and not every row.
-  scope :matching_title, ->(query) {
-    where("episodes.title ILIKE ?", "%#{ActiveRecord::Base.sanitize_sql_like(query.to_s)}%")
+  # Case-insensitive partial match across the fields people remember about an
+  # episode: title, synopsis, cast (name or alias), and location (country /
+  # region / site). LIKE metacharacters in the query are escaped, so a search
+  # for "100%" matches that text and not every row. EXISTS keeps joins from
+  # duplicating episodes when several survivors or aliases match.
+  MATCH_SQL = <<~SQL.squish.freeze
+    episodes.title ILIKE :like
+    OR episodes.synopsis ILIKE :like
+    OR EXISTS (
+      SELECT 1 FROM appearances
+      INNER JOIN survivors ON survivors.id = appearances.survivor_id
+      WHERE appearances.episode_id = episodes.id
+        AND (
+          survivors.full_name ILIKE :like
+          OR EXISTS (
+            SELECT 1 FROM unnest(COALESCE(survivors.aliases, ARRAY[]::text[])) AS alias_name
+            WHERE alias_name ILIKE :like
+          )
+        )
+    )
+    OR EXISTS (
+      SELECT 1 FROM locations
+      WHERE locations.id = episodes.location_id
+        AND (
+          locations.country ILIKE :like
+          OR locations.region ILIKE :like
+          OR locations.site ILIKE :like
+        )
+    )
+  SQL
+
+  scope :matching, ->(query) {
+    like = "%#{ActiveRecord::Base.sanitize_sql_like(query.to_s)}%"
+    where(MATCH_SQL, like: like)
+  }
+
+  # Title hits first, then A–Z by title; id keeps page boundaries stable.
+  scope :order_matching_relevance, ->(query) {
+    like = "%#{ActiveRecord::Base.sanitize_sql_like(query.to_s)}%"
+    order(Arel.sql(sanitize_sql_array(["CASE WHEN episodes.title ILIKE ? THEN 0 ELSE 1 END", like])),
+          Arel.sql("LOWER(episodes.title) ASC"),
+          :id)
   }
   # The episodes SitemapUrls lists: every episode, or only those with a synopsis while
   # ThinContent says episodes without one are noindexed.

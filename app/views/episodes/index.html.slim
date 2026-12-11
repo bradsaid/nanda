@@ -1,5 +1,5 @@
 / ===== SEO + JSON-LD: Episodes Index =====
-/ Name search is an internal lookup, same as /survivors?q= and /items?q=: keep it out of the index.
+/ Episode search is an internal lookup, same as /survivors?q= and /items?q=: keep it out of the index.
 - content_for :robots, "noindex, follow" if @q.present?
 - if @location
   - loc_parts = [@location.site, @location.region, @location.country].compact_blank
@@ -207,10 +207,10 @@
                     = survivor_chips(ep.survivors, size: 40)
 
 - elsif @q.present?
-  / === Name search: a flat list of matching titles (season and location filters keep their own tables) ===
+  / === Search: a flat list of matches (season and location filters keep their own tables) ===
   .pb-2.mb-3.border-bottom.site-header
     h1.h3.mb-0.logo Episodes
-    p.subtitle.mb-0 = "Titles matching “#{@q}”"
+    p.subtitle.mb-0 = "Episodes matching “#{@q}”"
   = render "name_search"
   - count = @episodes.total_count
   - unless @episodes.blank?

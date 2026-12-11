@@ -9,8 +9,8 @@ class EpisodesController < ApplicationController
   # pages paginate their cards (one per episode, or per continuous-story season).
   SEASONS_PER_PAGE        = 8
   COUNTRY_BLOCKS_PER_PAGE = 12
-  # Name search on /episodes. A short query can still match a large share of the
-  # catalog, so the unfiltered results are paged like the other public lists.
+  # Episode search on /episodes. A short query can still match a large share of
+  # the catalog, so the unfiltered results are paged like the other public lists.
   SEARCH_PER_PAGE         = 24
 
   def index
@@ -37,7 +37,7 @@ class EpisodesController < ApplicationController
       @episodes = Episode.where(location_id: @location.id)
                          .includes(:location, season: :series, appearances: [{ survivor: { avatar_attachment: :blob } }, { appearance_items: :item }])
                          .order(Arel.sql("air_date IS NULL, air_date DESC, number_in_season ASC"))
-      @episodes = @episodes.matching_title(@q) if @q.present?
+      @episodes = @episodes.matching(@q) if @q.present?
       @seasons = []; @episodes_by_season = {}; @episode_counts = {}
       build_listing_gear_shelf(label: "Seen at this location", episodes: @episodes) { |scope| scope.where(episodes: { location_id: @location.id }) }
 
@@ -53,7 +53,7 @@ class EpisodesController < ApplicationController
       @episodes = Episode.where(season_id: @season.id)
                          .includes(:location, season: :series, appearances: [{ survivor: { avatar_attachment: :blob } }, { appearance_items: :item }])
                          .order("number_in_season ASC")
-      @episodes = @episodes.matching_title(@q) if @q.present?
+      @episodes = @episodes.matching(@q) if @q.present?
       @seasons = []; @episodes_by_season = {}; @episode_counts = {}
       build_listing_gear_shelf(label: "Seen this season", episodes: @episodes) { |scope| scope.where(episodes: { season_id: @season.id }) }
 
@@ -61,8 +61,8 @@ class EpisodesController < ApplicationController
       @sort = params[:sort].to_s
       page  = requested_page or return
 
-      # A name search replaces the season grid with a flat list of matching
-      # titles. Season sort does not apply to that list.
+      # A text search replaces the season grid with a flat list of matches.
+      # Season sort does not apply to that list.
       if @q.present?
         load_episode_name_search(page)
       else
@@ -265,16 +265,17 @@ class EpisodesController < ApplicationController
   end
 
 
-  # Flat, title-ordered page of episodes whose names match @q. Stable on id so
-  # page boundaries do not move between requests.
+  # Flat page of episodes matching @q (title, synopsis, cast, location).
+  # Title hits sort first; then A–Z by title. Stable on id so page boundaries
+  # do not move between requests.
   def load_episode_name_search(page)
-    matching = Episode.matching_title(@q)
+    matching = Episode.matching(@q)
     total    = matching.count
     ensure_page_in_range!(page, total_pages_for(total, SEARCH_PER_PAGE))
     limit, offset = page_window(page, SEARCH_PER_PAGE)
     rows = matching
              .includes(:location, season: :series, survivors: { avatar_attachment: :blob })
-             .order(Arel.sql("LOWER(episodes.title) ASC, episodes.id ASC"))
+             .order_matching_relevance(@q)
              .limit(limit)
              .offset(offset)
              .to_a
@@ -284,7 +285,7 @@ class EpisodesController < ApplicationController
     @episode_counts = {}
   end
 
-  # Same shelf as before when there is no name query. With a query, the shelf
+  # Same shelf as before when there is no search query. With a query, the shelf
   # is limited to the episodes still on the page so it matches the table.
   def build_listing_gear_shelf(label:, episodes:)
     rows = episodes.to_a
