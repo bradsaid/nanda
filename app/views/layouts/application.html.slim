@@ -38,8 +38,10 @@ html lang=(content_for?(:html_lang) ? yield(:html_lang) : "en")
 
     / === Raptive (AdThrive) Head Tag Manual V.2 + Email Link ID ===
     / Gated off admin, forum, auth, and error pages via should_show_ads?.
-    / Both inline scripts are nonce'd for script-src; the loader then inserts
-    / ads.min.js from ads.adthrive.com / ads.rapt-c-*.net (host-allowlisted).
+    / Inline scripts keep a nonce attribute; ad-page script-src uses
+    / 'unsafe-inline' (no nonce) so friendly Google iframes can run too.
+    / The loader then inserts ads.min.js from ads.adthrive.com /
+    / ads.rapt-c-*.net (host-allowlisted).
     - if should_show_ads?
       / Raptive Head Tag Manual V.2
       = javascript_tag nonce: true, "data-no-optimize": "1", "data-cfasync": "false" do
@@ -75,8 +77,9 @@ html lang=(content_for?(:html_lang) ? yield(:html_lang) : "en")
         = yield :json_ld
 
     / Google tag (gtag.js) for GA4 property G-8JGV4BSL96. Loaded and configured
-    / exactly once per page, here. Both tags are nonce'd for script-src. Note the
-    / parentheses: without them Slim renders <script>async src=...</script>.
+    / exactly once per page, here. Both tags keep a nonce attribute for non-ad
+    / pages, whose script-src still requires it. Note the parentheses: without
+    / them Slim renders <script>async src=...</script>.
     script(async src="https://www.googletagmanager.com/gtag/js?id=G-8JGV4BSL96" nonce=content_security_policy_nonce)
     = javascript_tag nonce: true do
       | window.dataLayer = window.dataLayer || [];

@@ -1,9 +1,11 @@
 # config/initializers/content_security_policy.rb
 #
-# script-src carries a per-request nonce (see the nonce settings at the bottom). The layout
-# nonces the gtag.js loader, its inline config, the Raptive head/email tags and the importmap
-# scripts, so those run even without a host entry; the host entries below document what
-# Google and Raptive/AdThrive need.
+# Non-ad pages (admin, forum, auth, errors) keep a per-request nonce in
+# script-src (see the nonce settings at the bottom). The layout still stamps
+# that nonce on the gtag.js loader, its inline config, the Raptive head/email
+# tags and the importmap scripts. Ad-bearing public pages drop the nonce and
+# add 'unsafe-inline' in ApplicationController so Google/Raptive friendly
+# iframes can run the inline scripts they inherit from this policy.
 #
 # `:https` is deliberately still in script-src/connect-src/img-src/style-src/font-src: ad
 # scripts load further scripts from a changing set of Google / bidder hosts at runtime, and
@@ -13,9 +15,10 @@
 # Baseline frame-src does NOT include `:https` — list every iframe host explicitly.
 # worker-src and media-src are set here so they do not fall back to default-src 'self'.
 # Ad-bearing public pages loosen frame-src / worker-src / media-src and add
-# 'unsafe-eval' in ApplicationController (see #apply_ad_content_security_policy):
-# Raptive SafeFrames, identity/bidder iframes, blob workers, and the video player
-# load from a rotating set of hosts that a static allowlist cannot keep up with.
+# 'unsafe-eval' plus 'unsafe-inline' in ApplicationController: Raptive
+# SafeFrames, identity/bidder iframes, blob workers, the video player, and
+# same-origin Google ad iframes load from a rotating set of hosts that a
+# static allowlist cannot keep up with.
 Rails.application.configure do
   config.content_security_policy do |p|
     p.default_src :self
