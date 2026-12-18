@@ -152,7 +152,9 @@ class ShopControllerTest < ActionDispatch::IntegrationTest
 
   test "the same survivor and episode links appear on the item page" do
     Item.create!(name: "pot")
-    with_products do
+    # Item shelves only promote confirmed products that have a photo.
+    confirmed = PRODUCTS[0].merge(match: "confirmed")
+    with_products([confirmed, *PRODUCTS.drop(1)]) do
       get item_path(Item.find_by!(name: "pot"))
       assert_select "#item-shop .shop-survivors a[href=?]", survivor_path(survivors(:one))
       assert_select "#item-shop .shop-episodes a[href=?]", episode_path(episodes(:one))
