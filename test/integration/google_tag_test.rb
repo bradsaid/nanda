@@ -75,7 +75,9 @@ class GoogleTagTest < ActionDispatch::IntegrationTest
       assert_includes directives["connect-src"], host
     end
     assert_includes directives["img-src"], "https://www.google-analytics.com"
-    assert_includes directives["frame-src"], "https://www.googletagmanager.com"
+    frame_src = directives["frame-src"].to_s.split
+    assert frame_src.include?("https:") || frame_src.include?("https://www.googletagmanager.com"),
+           "frame-src must allow Google Tag Manager iframes, got: #{directives['frame-src']}"
   end
 
   # The container was emptied (its only tag duplicated the GA4 tag above), so the page no

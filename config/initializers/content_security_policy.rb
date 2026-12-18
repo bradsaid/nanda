@@ -10,8 +10,12 @@
 # the nonce alone does not cover them (no 'strict-dynamic'). Dropping `:https` from
 # script-src needs a Report-Only run on production traffic first.
 #
-# frame-src does NOT include `:https` — list every iframe host explicitly. Raptive needs its
-# AdThrive / rapt-c hosts here or creatives and sync pixels in iframes are blocked.
+# Baseline frame-src does NOT include `:https` — list every iframe host explicitly.
+# worker-src and media-src are set here so they do not fall back to default-src 'self'.
+# Ad-bearing public pages loosen frame-src / worker-src / media-src and add
+# 'unsafe-eval' in ApplicationController (see #apply_ad_content_security_policy):
+# Raptive SafeFrames, identity/bidder iframes, blob workers, and the video player
+# load from a rotating set of hosts that a static allowlist cannot keep up with.
 Rails.application.configure do
   config.content_security_policy do |p|
     p.default_src :self
@@ -59,11 +63,11 @@ Rails.application.configure do
                   'https://ads.adthrive.com',
                   'https://ads.rapt-c-0.net',
                   'https://ads.rapt-c-1.net'
-
+    p.worker_src  :self
+    p.media_src   :self
   end
 end
 
 # Keep these (do NOT hardcode a nonce string)
 Rails.application.config.content_security_policy_nonce_generator  = ->(_req) { SecureRandom.base64(16) }
 Rails.application.config.content_security_policy_nonce_directives = %w(script-src)
-

@@ -3,6 +3,12 @@ html lang=(content_for?(:html_lang) ? yield(:html_lang) : "en")
   head
     / Must be first in <head> (within the first 1024 bytes, before any text).
     meta charset="utf-8"
+    / Raptive ads.min.js is not SPA-aware ("spa": false). Turbo Drive body swaps
+    / drop AdThrive slots until a hard refresh. Force a full reload on ad pages
+    / so every public pageview re-initializes ads. Admin, forum, and auth keep
+    / Turbo Drive.
+    - if should_show_ads?
+      meta name="turbo-visit-control" content="reload"
 
     / === Core SEO ===
     - site_name = "Naked & Afraid Fan Wiki"

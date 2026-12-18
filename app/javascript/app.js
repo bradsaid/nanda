@@ -7,6 +7,8 @@
 // Dynamic import runs in this already-trusted module, so Turbo Drive visits keep
 // working under per-request CSP nonces (a fresh inline javascript_import_module_tag
 // would carry a nonce that no longer matches the document).
+// Ad-bearing public pages emit <meta name="turbo-visit-control" content="reload">
+// so Raptive re-initializes on every pageview; admin/forum/auth keep Drive.
 // Google Analytics (gtag.js) is loaded by the layout's <head>, not from here.
 import "@hotwired/turbo-rails";
 import "controllers";
