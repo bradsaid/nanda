@@ -11,6 +11,7 @@ class AffiliateRedirectsTest < ActionDispatch::IntegrationTest
 
   PRODUCTS = [
     { item: "pot", category: "pot", product: "Named Pot", brand: "B", match: "confirmed", evidence_url: "https://e.com/n",
+      image: "https://m.media-amazon.com/images/I/test._AC_SL500_.jpg",
       buy: [{ store: "amazon", url: "https://www.amazon.com/dp/B000000001", asin: "B000000001" }] },
     { item: "knife", category: "blade", product: "Elsewhere Knife", brand: "C", match: "likely", evidence_url: "https://e.com/k",
       buy: [{ store: "rei.com", url: "https://www.rei.com/k" }, { store: "x.com", url: "https://x.com/k" }] }
