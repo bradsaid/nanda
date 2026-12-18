@@ -8,10 +8,18 @@ class ApplicationController < ActionController::Base
                 :forum_preview_access?, :show_forum_promo?
 
   # Raptive ads.min.js uses eval, SafeFrames / identity / bidder iframes, blob
-  # workers, and https/data video. Keep the tighter baseline CSP on admin,
-  # forum, auth, and error pages, which never load those tags.
+  # workers, and https/data video. Google also fills some slots in same-origin
+  # ("friendly") iframes that inherit this page's CSP and write inline scripts
+  # and event handlers without our nonce. Browsers ignore 'unsafe-inline'
+  # whenever script-src carries a nonce, so ad pages allow inline script and
+  # drop the nonce. Keep the tighter nonce-based baseline on admin, forum,
+  # auth, and error pages, which never load those tags.
   content_security_policy if: :should_show_ads? do |policy|
-    policy.script_src(*(policy.directives["script-src"] + [ "'unsafe-eval'" ]))
+    # Rails appends 'nonce-...' after this block from
+    # content_security_policy_nonce_directives. Clear that list so the nonce
+    # cannot sneak back into script-src and disable 'unsafe-inline'.
+    request.content_security_policy_nonce_directives = []
+    policy.script_src(*(policy.directives["script-src"] + [ "'unsafe-eval'", "'unsafe-inline'" ]))
     policy.frame_src  :self, :https
     policy.worker_src :self, :blob, :https
     policy.media_src  :self, :https, :data, :blob

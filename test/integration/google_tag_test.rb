@@ -47,8 +47,19 @@ class GoogleTagTest < ActionDispatch::IntegrationTest
     assert_includes inline.first.text, "window.dataLayer = window.dataLayer || [];"
   end
 
-  test "the script nonces match the CSP header's script-src nonce" do
-    doc = page
+  test "ad pages omit the CSP script-src nonce so friendly ad iframes can run inline script" do
+    page
+    script_src = response.headers["Content-Security-Policy"].to_s
+                         .split(";").map(&:strip).find { |d| d.start_with?("script-src") }
+    assert script_src, "no script-src in CSP header"
+    assert_includes script_src, "'unsafe-inline'"
+    assert_not_includes script_src, "'nonce-"
+  end
+
+  test "non-ad pages keep matching script nonces in the CSP header" do
+    get new_session_path
+    assert_response :success
+    doc = Nokogiri::HTML(response.body)
     nonce = csp_script_nonce
     assert nonce.present?, "script-src must carry a nonce"
     loader = doc.at_css("script[src*='gtag/js']")

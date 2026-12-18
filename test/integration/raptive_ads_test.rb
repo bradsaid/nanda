@@ -1,7 +1,9 @@
 require "test_helper"
 
-# Raptive (AdThrive) head tag + Email Link ID must render as nonce'd inline scripts on
-# public pages, stay off admin/forum/error surfaces, and ads.txt must 301 to AdThrive.
+# Raptive (AdThrive) head tag + Email Link ID must render on public pages, stay
+# off admin/forum/error surfaces, and ads.txt must 301 to AdThrive. Ad-page
+# script-src allows 'unsafe-inline' and omits the nonce so friendly Google
+# iframes can fill; non-ad pages keep the nonce-based policy.
 class RaptiveAdsTest < ActionDispatch::IntegrationTest
   SITE_ID     = "6aea11703b95dc19aff76ad0".freeze
   ADS_TXT_URL = "https://ads.adthrive.com/sites/#{SITE_ID}/ads.txt".freeze
@@ -58,12 +60,13 @@ class RaptiveAdsTest < ActionDispatch::IntegrationTest
     assert_includes scripts.first.text, "history.replaceState"
   end
 
-  test "Raptive scripts carry the CSP script-src nonce" do
+  test "Raptive scripts still render on ad pages whose script-src omits the nonce" do
     doc = page("/")
-    nonce = csp_script_nonce
-    assert nonce.present?, "script-src must carry a nonce"
-    assert_equal nonce, raptive_head_scripts(doc).first["nonce"]
-    assert_equal nonce, email_link_scripts(doc).first["nonce"]
+    script_src = csp_directives["script-src"].to_s
+    assert_includes script_src, "'unsafe-inline'"
+    assert_not_includes script_src, "'nonce-"
+    assert_equal 1, raptive_head_scripts(doc).size
+    assert_equal 1, email_link_scripts(doc).size
   end
 
   test "Raptive tags appear on content pages and stay off error pages" do
@@ -129,7 +132,11 @@ class RaptiveAdsTest < ActionDispatch::IntegrationTest
       media_src  = csp_tokens(directives, "media-src")
 
       assert_includes script_src, "'unsafe-eval'", path
+      assert_includes script_src, "'unsafe-inline'", path
+      assert_includes script_src, "'self'", path
       assert_includes script_src, "https:", path
+      assert_not_includes directives["script-src"].to_s, "'nonce-",
+                          "#{path}: script-src must omit the nonce so 'unsafe-inline' is honored"
       assert_includes frame_src, "'self'", path
       assert_includes frame_src, "https:", path
       assert_includes worker_src, "'self'", path
@@ -139,7 +146,6 @@ class RaptiveAdsTest < ActionDispatch::IntegrationTest
       assert_includes media_src, "https:", path
       assert_includes media_src, "data:", path
       assert_includes media_src, "blob:", path
-      assert csp_script_nonce.present?, "#{path}: script-src nonce must survive the ad-page CSP override"
     end
   end
 
@@ -184,6 +190,10 @@ class RaptiveAdsTest < ActionDispatch::IntegrationTest
     media_src  = csp_tokens(directives, "media-src")
 
     assert_not_includes script_src, "'unsafe-eval'", label
+    assert_not_includes script_src, "'unsafe-inline'", label
+    assert_includes directives["script-src"].to_s, "'nonce-",
+                    "#{label}: non-ad script-src must keep the per-request nonce"
+    assert csp_script_nonce.present?, "#{label}: script-src nonce must be present"
     assert_includes frame_src, "https://www.googletagmanager.com", label
     assert_includes frame_src, "https://ads.adthrive.com", label
     assert_not_includes frame_src, "https:", "#{label}: frame-src should stay an explicit host allowlist"
