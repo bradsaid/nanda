@@ -7,6 +7,16 @@ class ApplicationController < ActionController::Base
   helper_method :current_user, :logged_in?, :admin_signed_in?, :forum_enabled?, :should_show_ads?,
                 :forum_preview_access?, :show_forum_promo?
 
+  # Raptive ads.min.js uses eval, SafeFrames / identity / bidder iframes, blob
+  # workers, and https/data video. Keep the tighter baseline CSP on admin,
+  # forum, auth, and error pages, which never load those tags.
+  content_security_policy if: :should_show_ads? do |policy|
+    policy.script_src(*(policy.directives["script-src"] + [ "'unsafe-eval'" ]))
+    policy.frame_src  :self, :https
+    policy.worker_src :self, :blob, :https
+    policy.media_src  :self, :https, :data, :blob
+  end
+
   # Gate Raptive (and any other ad tags) off admin, forum, auth, error pages,
   # and UGC-adjacent surfaces. Forum exclusion matters most for ad-network
   # policy; admin never carries ads.

@@ -109,9 +109,89 @@ class RaptiveAdsTest < ActionDispatch::IntegrationTest
       assert_includes directives["script-src"], host
       assert_includes directives["connect-src"], host
       assert_includes directives["img-src"], host
-      assert_includes directives["frame-src"], host
     end
-    assert_includes directives["frame-src"], "https://track.adthrive.com"
     assert_includes directives["script-src"], "https://securepubads.g.doubleclick.net"
+  end
+
+  def csp_tokens(directives, name)
+    directives[name].to_s.split
+  end
+
+  AD_PAGE_PATHS = [ "/", "/survivors", "/episodes", "/survivors/test-survivor-a", "/shop" ].freeze
+
+  test "ad pages loosen CSP for Raptive eval, frames, workers, and video" do
+    AD_PAGE_PATHS.each do |path|
+      page(path)
+      directives = csp_directives
+      script_src = csp_tokens(directives, "script-src")
+      frame_src  = csp_tokens(directives, "frame-src")
+      worker_src = csp_tokens(directives, "worker-src")
+      media_src  = csp_tokens(directives, "media-src")
+
+      assert_includes script_src, "'unsafe-eval'", path
+      assert_includes script_src, "https:", path
+      assert_includes frame_src, "'self'", path
+      assert_includes frame_src, "https:", path
+      assert_includes worker_src, "'self'", path
+      assert_includes worker_src, "blob:", path
+      assert_includes worker_src, "https:", path
+      assert_includes media_src, "'self'", path
+      assert_includes media_src, "https:", path
+      assert_includes media_src, "data:", path
+      assert_includes media_src, "blob:", path
+      assert csp_script_nonce.present?, "#{path}: script-src nonce must survive the ad-page CSP override"
+    end
+  end
+
+  test "ad pages force a full reload so Turbo Drive cannot strip Raptive slots" do
+    AD_PAGE_PATHS.each do |path|
+      doc = page(path)
+      meta = doc.at_css("meta[name='turbo-visit-control']")
+      assert meta, "#{path} must emit turbo-visit-control"
+      assert_equal "reload", meta["content"], path
+    end
+  end
+
+  test "non-ad pages keep the tighter CSP and Turbo Drive" do
+    ENV["FORUM_ENABLED"] = "true"
+
+    get new_session_path
+    assert_response :success
+    assert_non_ad_csp_and_turbo("/session/new")
+
+    get forum_path
+    assert_response :success
+    assert_non_ad_csp_and_turbo("/forum")
+
+    post session_path, params: { email_address: users(:admin).email_address, password: "password" }
+    get admin_root_path
+    assert_response :success
+    assert_non_ad_csp_and_turbo("/admin")
+
+    get edit_admin_episode_path(episodes(:one))
+    assert_response :success
+    assert_non_ad_csp_and_turbo("admin episode form")
+    assert_select "#participants-table"
+  ensure
+    ENV["FORUM_ENABLED"] = nil
+  end
+
+  def assert_non_ad_csp_and_turbo(label)
+    directives = csp_directives
+    script_src = csp_tokens(directives, "script-src")
+    frame_src  = csp_tokens(directives, "frame-src")
+    worker_src = csp_tokens(directives, "worker-src")
+    media_src  = csp_tokens(directives, "media-src")
+
+    assert_not_includes script_src, "'unsafe-eval'", label
+    assert_includes frame_src, "https://www.googletagmanager.com", label
+    assert_includes frame_src, "https://ads.adthrive.com", label
+    assert_not_includes frame_src, "https:", "#{label}: frame-src should stay an explicit host allowlist"
+    assert_equal %w['self'], worker_src, label
+    assert_equal %w['self'], media_src, label
+
+    doc = Nokogiri::HTML(response.body)
+    assert_nil doc.at_css("meta[name='turbo-visit-control']"), "#{label} must keep Turbo Drive"
+    assert_empty raptive_head_scripts(doc), label
   end
 end
