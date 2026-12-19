@@ -97,7 +97,7 @@ class SeoConsolidationTest < ActionDispatch::IntegrationTest
     assert_operator title.length, :<=, 60
     assert_includes description, "Casey Castaway appeared in 1 episode across 1 challenge"
     assert_includes description, "Highest PSR 8.4"
-    assert_includes description, "35 days lasted"
+    assert_includes description, "Lasted 35 days"
     assert_operator description.length, :<=, 160
     assert_select "h1", text: "Casey Castaway"
     assert_select "a[href=?]", season_path(@season)

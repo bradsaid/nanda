@@ -39,7 +39,7 @@ module SurvivorsHelper
     end
 
     days = apps.map(&:days_lasted).compact
-    parts << "#{days.max} days lasted" if days.any?
+    parts << "Lasted #{pluralize(days.max, 'day')}" if days.any?
 
     countries = Array(country_names).compact_blank
     if countries.any?
@@ -47,7 +47,7 @@ module SurvivorsHelper
       extra = countries.size - shown.size
       loc = shown.to_sentence
       loc += " and #{extra} more" if extra.positive?
-      parts << "filmed in #{loc}"
+      parts << "Filmed in #{loc}"
     end
 
     stats = "#{parts.join('. ')}."

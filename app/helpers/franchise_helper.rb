@@ -337,7 +337,7 @@ module FranchiseHelper
 
   def episodes_index_description(episode_count:, season_count:)
     text = if episode_count.to_i.positive? && season_count.to_i.positive?
-      "Episode guide to #{episode_count} Naked and Afraid episodes across #{season_count} seasons and spin-offs: air dates, locations, cast and items."
+      "Episode guide to #{pluralize(episode_count, 'Naked and Afraid episode')} across #{pluralize(season_count, 'season')} and spin-offs: air dates, locations, cast and items."
     else
       "Naked and Afraid episode guide organized by season with air dates, locations, survivors and items."
     end
