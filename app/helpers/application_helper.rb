@@ -9,7 +9,7 @@ module ApplicationHelper
   # `page` is deliberately not in these lists. It is kept (beyond page 1) only where the
   # page really paginates, see canonical_page_number.
   CANONICAL_PARAMS = {
-    "episodes#index"      => %w[location_id season_id series_id season],
+    "episodes#index"      => %w[location_id],
     "items#index"         => %w[country source],
     "items#show"          => %w[country],
     "items#type"          => %w[country],

@@ -21,7 +21,7 @@
   - content_for :title, season_episodes_title(series_name, @season.number)
   - content_for :meta_description, "#{title_txt}: #{ep_list.size} episode(s) with air dates, locations, survivors, and items."
   - content_for :keywords, "Naked and Afraid, #{series_name}, Season #{@season.number}, episodes, survivors, items"
-  - content_for :canonical_url, canonical_request_url
+  - content_for :canonical_url, "#{request.base_url}#{season_path(@season)}"
   - content_for :og_title, "#{title_txt} – Episodes"
   - content_for :og_description, "Full episode list for #{title_txt}."
 
@@ -37,16 +37,18 @@
   - ep_counts   = (@episode_counts || {})
   - total_count = ep_counts.values.map(&:to_i).sum
 
-  - overview_title = "Naked and Afraid Episodes – By Season"
-  - content_for :title, paginated_title(overview_title, @page_number)
-  - content_for :meta_description, paginated_description("Complete episode guide organized by season with air dates, locations, survivors, and items.", @page_number)
+  - overview_title = "Naked and Afraid Episode Guide: All Seasons & Spin-Offs"
+  - episode_total_for_meta = Episode.count
+  - season_total_for_meta  = Season.count
+  - content_for :title, episodes_index_title(page: @page_number)
+  - content_for :meta_description, paginated_description(episodes_index_description(episode_count: episode_total_for_meta, season_count: season_total_for_meta), @page_number)
   - content_for :keywords, "Naked and Afraid episodes, episode guide, seasons, survivors, locations, items"
   - content_for :canonical_url, canonical_request_url
-  - content_for :og_title, "Naked and Afraid Episodes – Guide by Season"
-  - content_for :og_description, "Browse seasons to see episodes with dates, locations, and survivors."
+  - content_for :og_title, overview_title
+  - content_for :og_description, episodes_index_description(episode_count: episode_total_for_meta, season_count: season_total_for_meta)
 
-/ Server-rendered JSON-LD (ItemList of episodes)
-= render_jsonld(episodes_index_jsonld(episodes: @episodes, season: (defined?(@season) && @season.present?) ? @season : nil, location: @location, episodes_by_season: @episodes_by_season, episode_counts: @episode_counts, position_offset: ((@page_number || 1) - 1) * JsonLdHelper::EPISODES_OVERVIEW_ITEM_CAP))
+/ Server-rendered JSON-LD (ItemList of episodes + BreadcrumbList)
+= render_jsonld([episodes_index_jsonld(episodes: @episodes, season: (defined?(@season) && @season.present?) ? @season : nil, location: @location, episodes_by_season: @episodes_by_season, episode_counts: @episode_counts, position_offset: ((@page_number || 1) - 1) * JsonLdHelper::EPISODES_OVERVIEW_ITEM_CAP), breadcrumb_jsonld([{ name: "Home", path: root_path }, { name: "Episodes", path: episodes_path }])])
 
 - if @location
   / === Filtered by location ===
@@ -162,7 +164,7 @@
   .pb-2.mb-3.border-bottom.site-header
     .d-flex.align-items-center.justify-content-between.flex-wrap.gap-2
       h1.h3.mb-0.logo = "Season #{@season.number} • #{@season.series.name}"
-      = link_to "All seasons", episodes_path, class: "btn btn-outline-secondary btn-sm"
+      = link_to "All seasons", seasons_path, class: "btn btn-outline-secondary btn-sm"
     p.subtitle.mb-0 = "All #{@episodes.size} episode(s) in this season"
 
   = render "name_search", season: @season
@@ -255,7 +257,10 @@
     .text-center.mt-3
       p.subtitle.mb-0.mx-auto(style="max-width: 760px;")
         = "Our database tracks #{episode_total} episodes across #{season_total} seasons, covering #{challenge_total} #{'challenge'.pluralize(challenge_total)} in total. "
-        | Browse every episode across the Naked and Afraid franchise, including Solo, XL, Alone, Savage, Castaways, Last One Standing, and Apocalypse, grouped by season. Click any episode for the full breakdown: air date, location, survivors, items brought and given, and more.
+        | Browse every episode across the Naked and Afraid franchise, including Solo, XL, Alone, Savage, Castaways, Last One Standing, Apocalypse, Global Showdown, and Shipwrecked, grouped by season. See
+        = " "
+        = link_to "all seasons and spin-offs", seasons_path
+        |  for cast lists and where to watch. Click any episode for the full breakdown: air date, location, survivors, items brought and given, and more.
       p.subtitle.mb-0.mx-auto.mt-2(style="max-width: 760px;")
         | Note: the first three seasons (2013 to 2014) did not include a producer-given item. The show began providing a complimentary "given" item mid-Season 4 in 2015, and it has been a regular feature of every team challenge since.
 
@@ -291,7 +296,7 @@
     .card.shadow-sm.mb-3(id="season-#{season.id}")
       .card-header
         .d-flex.align-items-center.justify-content-between
-          .fw-semibold = "#{season.series.name} — Season #{season.number}"
+          .fw-semibold = link_to "#{season.series.name} — Season #{season.number}", season_path(season), class: "text-white text-decoration-none"
           - if season.continuous_story_effective?
             .badge.text-bg-warning.ms-2 Continuous Story
         / debug line to verify sort result (use raw attribute from SELECT)
@@ -326,7 +331,7 @@
         - if count > 3
           .px-3.pb-3
             = link_to "View all #{count} episodes",
-                      episodes_path(season_id: season.id),
+                      season_path(season),
                       class: "btn btn-outline-primary btn-sm"
       - else
         .card-body

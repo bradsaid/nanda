@@ -88,7 +88,7 @@ module FranchiseHelper
   def season_page_title(season)
     name = season_full_name(season)
     short = display_series_name(season.series).sub(/\ANaked and Afraid\s+/i, "").presence
-    site_title("#{name}: Cast, Episodes & Locations", "#{name}: Cast & Episodes", name,
+    site_title("#{name}: Episode Guide & Cast", "#{name}: Cast & Episodes", name,
                ("#{short} Season #{season.number}" if short))
   end
 
@@ -97,11 +97,11 @@ module FranchiseHelper
     n    = overview.episode_count
     return "#{name}: episode guide, cast and where to watch." if n.zero?
     years = overview.years_label || (season.year.to_i > 1900 ? season.year.to_s : nil)
-    first = "#{name}#{" (#{years})" if years}: #{pluralize(n, 'episode')}"
+    first = "#{name} episode guide#{" (#{years})" if years}: #{pluralize(n, 'episode')}"
     first += " filmed in #{short_list(overview.countries, max: 3, more: 'more')}" if overview.countries.any?
     cast = overview.survivors.size
     first += " with #{pluralize(cast, 'survivalist')}" if cast.positive?
-    truncate_at_word("#{first}. Full cast, air dates and where to watch.", SeoHelper::DESCRIPTION_LIMIT)
+    truncate_at_word("#{first}. Cast, air dates, locations and where to watch.", SeoHelper::DESCRIPTION_LIMIT)
   end
 
   # Services (key => url) for a season from the existing streaming map.
@@ -321,17 +321,27 @@ module FranchiseHelper
     link_to(label, season_path(marker[:season_id]))
   end
 
-  def seasons_index_title = site_title("All Naked and Afraid Seasons: Episodes, Cast & Where to Watch",
-                                          "All Naked and Afraid Seasons: Episodes & Cast", "All Naked and Afraid Seasons")
+  def seasons_index_title = site_title("Naked and Afraid Seasons: All Seasons & Spin-Offs",
+                                          "All Naked and Afraid Seasons & Spin-Offs", "Naked and Afraid Seasons")
 
   def seasons_index_description(stats)
     return "Every Naked and Afraid season with episode counts, cast and where to watch." if stats[:total_seasons].zero?
+    spin_offs = [ stats[:total_series].to_i - 1, 0 ].max
     text = "All #{pluralize(stats[:total_seasons], 'Naked and Afraid season')}"
-    text += " across #{pluralize(stats[:total_series], 'series', 'series')}" if stats[:total_series] > 1
+    text += " and #{pluralize(spin_offs, 'spin-off')}" if spin_offs.positive?
     text += " (#{pluralize(stats[:total_episodes], 'episode')})" if stats[:total_episodes].positive?
     first = stats[:first_aired]
-    text += ", from #{first[:date].year}" if first
-    truncate_at_word("#{text}: cast, air dates, filming locations and where to watch.", SeoHelper::DESCRIPTION_LIMIT)
+    text += " from #{first[:date].year}" if first
+    truncate_at_word("#{text}: episode counts, cast, filming locations and where to watch.", SeoHelper::DESCRIPTION_LIMIT)
+  end
+
+  def episodes_index_description(episode_count:, season_count:)
+    text = if episode_count.to_i.positive? && season_count.to_i.positive?
+      "Episode guide to #{episode_count} Naked and Afraid episodes across #{season_count} seasons and spin-offs: air dates, locations, cast and items."
+    else
+      "Naked and Afraid episode guide organized by season with air dates, locations, survivors and items."
+    end
+    truncate_at_word(text, SeoHelper::DESCRIPTION_LIMIT)
   end
 
   def series_index_title = site_title("Naked and Afraid Series in Order: Every Spin-off")

@@ -57,9 +57,13 @@ class PageTitlesHelperTest < ActionView::TestCase
 
   test "survivor titles keep the name and drop the qualifiers first" do
     assert_equal "Ann Alpha – Naked and Afraid Survivor", survivor_page_title("Ann Alpha")
+    assert_equal "Ann Alpha: 3 Naked and Afraid Challenges", survivor_page_title("Ann Alpha", challenges: 3)
     long = "Maximilian Bartholomew Featherstonehaugh-Montgomery III"
     assert_equal long, survivor_page_title(long)
     assert_fits survivor_page_title(LONG)
+    assert_fits survivor_page_title(LONG, challenges: 12)
+    assert_equal "Naked and Afraid Episode Guide: All Seasons & Spin-Offs", episodes_index_title
+    assert_fits episodes_index_title(page: 12)
   end
 
   test "item titles, with and without a country filter" do

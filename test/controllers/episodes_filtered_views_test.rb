@@ -69,16 +69,21 @@ class EpisodesFilteredViewsTest < ActionDispatch::IntegrationTest
     assert_response :not_found
   end
 
-  test "season filter by id lists only that season's episodes and has no jump select" do
+  test "season filter by id 301s to the canonical season page" do
     get episodes_path(season_id: @s2.id)
+    assert_response :moved_permanently
+    assert_redirected_to season_path(@s2)
+    follow_redirect!
     assert_response :success
     assert_includes episode_hrefs, episode_path(@ep_chile)
     assert_not_includes episode_hrefs, episode_path(@ep_peru)
-    assert_empty css_select("select#season-jump")
   end
 
-  test "season filter by series and number works" do
+  test "season filter by series and number 301s to the canonical season page" do
     get episodes_path(series_id: @series.id, season: @s1.number)
+    assert_response :moved_permanently
+    assert_redirected_to season_path(@s1)
+    follow_redirect!
     assert_response :success
     assert_includes episode_hrefs, episode_path(@ep_peru)
     assert_not_includes episode_hrefs, episode_path(@ep_chile)

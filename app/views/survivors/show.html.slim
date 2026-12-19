@@ -7,9 +7,9 @@
 / snippet in search results — much better than a boilerplate template line.
 - bio_plain = ActionView::Base.full_sanitizer.sanitize(@survivor.bio.to_s).squish
 / The bio's first 160 characters (or a generic line); search aliases are woven in only when they still fit.
-- meta_desc = survivor_meta_description(@survivor, bio_plain)
+- meta_desc = survivor_meta_description(@survivor, bio_plain, appearances: @appearances, episodes_count: ep_total, challenges_count: challenges, country_names: @country_counts.keys)
 
-- content_for :title, survivor_page_title(name)
+- content_for :title, survivor_page_title(name, challenges: challenges, episodes: ep_total)
 - content_for :meta_description, meta_desc
 - content_for :keywords, "#{name}, Naked and Afraid, survivor, contestant"
 - content_for :canonical_url, canonical_request_url
@@ -34,6 +34,7 @@
         .d-flex.flex-column.flex-md-row.align-items-md-center.justify-content-md-between.gap-3
           .me-md-4
             h1.h2.mb-2.survivor-name = @survivor.full_name
+            p.subtitle.mb-2 = "#{@survivor.full_name} #{survivor_appearance_summary(ep_total, challenges)} of Naked and Afraid."
             / Spelling variants and nicknames people search for; nothing is shown without any.
             - if (alias_names = @survivor.display_aliases).any?
               p.small.text-muted.mb-2.survivor-aliases = "Also searched as: #{alias_names.join(', ')}"
@@ -368,7 +369,11 @@
               - given   = safe_join(given_links, ", ")
               tr
                 td data-label="Episode" = link_to ep.title, episode_path(ep), class: "link-primary fw-medium"
-                td data-label="Series" = ser&.name || "—"
+                td data-label="Series"
+                  - if ep.season
+                    = link_to (ser&.name || "Season #{ep.season.number}"), season_path(ep.season), class: "link-primary fw-medium"
+                  - else
+                    | —
                 td data-label="Air Date" = ep.air_date.presence || "—"
                 td data-label="Location" = [ep.location&.country, ep.location&.region, ep.location&.site].compact.join(" / ").presence || "—"
                 td.text-end data-label="Days" = a.days_lasted.presence || "—"

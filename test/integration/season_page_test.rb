@@ -40,23 +40,23 @@ class SeasonPageTest < ActionDispatch::IntegrationTest
   test "regular season: title, h1, description and breadcrumb name the series and the intent" do
     get season_path(@s11)
     assert_response :success
-    assert_equal "Naked and Afraid Season 11: Cast, Episodes & Locations", title
+    assert_equal "Naked and Afraid Season 11: Episode Guide & Cast", title
     assert_operator title.length, :<=, 65
     assert_equal [ "Naked and Afraid Season 11" ], css_select("h1").map { |h| h.text.strip }
-    assert_match(/\ANaked and Afraid Season 11 \(2021\): 2 episodes filmed in Panama and Colombia with 3 survivalists\./, description)
+    assert_match(/\ANaked and Afraid Season 11 episode guide \(2021\): 2 episodes filmed in Panama and Colombia with 3 survivalists\./, description)
     assert_operator description.length, :<=, 160
     assert_select "nav[aria-label=Breadcrumb]", /Seasons\s*»\s*Naked and Afraid Season 11/
   end
 
   test "XL season 10 is clearly different from regular season 10" do
     get season_path(@xl10)
-    assert_equal "Naked and Afraid XL Season 10: Cast, Episodes & Locations", title
+    assert_equal "Naked and Afraid XL Season 10: Episode Guide & Cast", title
     assert_equal "Naked and Afraid XL Season 10", css_select("h1").first.text.strip
-    assert_match(/\ANaked and Afraid XL Season 10 \(2023\)/, description)
+    assert_match(/\ANaked and Afraid XL Season 10 episode guide \(2023\)/, description)
     xl_title = title
 
     get season_path(@s10)
-    assert_equal "Naked and Afraid Season 10: Cast, Episodes & Locations", title
+    assert_equal "Naked and Afraid Season 10: Episode Guide & Cast", title
     assert_not_equal xl_title, title
     # a season with no episodes: no invented numbers
     assert_equal "Naked and Afraid Season 10: episode guide, cast and where to watch.", description
@@ -171,6 +171,7 @@ class SeasonPageTest < ActionDispatch::IntegrationTest
     season = schema("TVSeason")
     assert_equal "Naked and Afraid XL – Season 10", season["name"]
     assert_equal 1, season["numberOfEpisodes"]
+    assert_includes Array(season["actor"]).map { |a| a["name"] }, "Ann Alpha"
     assert_equal 1, json_ld.count { |s| s["@type"] == "FAQPage" }
   end
 

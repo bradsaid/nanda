@@ -3,7 +3,7 @@ class SeasonsController < ApplicationController
   include GearShelf
 
   # Promotional shelf on /seasons/:id: confirmed products with photos only (same bar as
-  # home / item pages). The episodes?season_id= overview still shows the full mix.
+  # home / item pages). /episodes?season_id=N 301s here, so this is the season listing.
   SEASON_SHOP_MATCHES = %w[confirmed].freeze
 
   def show

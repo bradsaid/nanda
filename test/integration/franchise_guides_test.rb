@@ -30,11 +30,12 @@ class FranchiseGuidesTest < ActionDispatch::IntegrationTest
   test "/seasons title, description and quick answers use the data" do
     get seasons_path
     assert_response :success
-    # The old wording was 61 characters, over the 60-character cap (was 65): the next candidate wins.
-    assert_equal "All Naked and Afraid Seasons: Episodes & Cast", title
+    assert_equal "Naked and Afraid Seasons: All Seasons & Spin-Offs", title
     assert_operator title.length, :<=, SeoHelper::MAX_TITLE_LENGTH
     assert_operator description.length, :<=, 160
-    assert_includes description, "#{Season.count} Naked and Afraid seasons across #{Series.count} series (#{Episode.count} episodes)"
+    assert_includes description, "#{Season.count} Naked and Afraid seasons"
+    assert_includes description, "#{Episode.count} episode"
+    assert_select "h1", text: "Naked and Afraid Seasons"
 
     glance = css_select("#quick-answers-heading").first.parent.parent.text.squish
     assert_includes glance, "First aired: June 1, 1990"

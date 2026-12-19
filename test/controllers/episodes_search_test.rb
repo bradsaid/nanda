@@ -90,7 +90,8 @@ class EpisodesSearchTest < ActionDispatch::IntegrationTest
     assert_not_includes episode_hrefs, episode_path(@plains)
     assert_not_includes episode_hrefs, episode_path(@other)
     assert_select "input[name=season_id][value=?]", @s1.id.to_s
-    assert_select "a[href=?]", episodes_path(season_id: @s1.id, anchor: "episode-results"), text: "Reset"
+    assert_select "a[href=?]", season_path(@s1), text: "Reset"
+    assert_equal "http://www.example.com#{season_path(@s1)}", css_select("link[rel=canonical]").first["href"]
   end
 
   test "search combines with series and season number" do

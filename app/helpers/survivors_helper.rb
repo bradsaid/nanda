@@ -13,24 +13,58 @@ module SurvivorsHelper
 
   META_DESCRIPTION_LIMIT = 160
 
-  # The survivor page's <meta name="description">. Same text as before: the bio's first 160
-  # characters, or a generic profile line when there is no bio. When the survivor has search
-  # aliases they are woven in ONLY if the whole sentence still fits in 160 characters;
-  # otherwise the description is exactly what it was.
-  def survivor_meta_description(survivor, bio_plain)
+  # The survivor page's <meta name="description">. Built from the stats the page already
+  # shows (episodes, challenges, highest PSR, days, countries) so the snippet answers
+  # "who is this survivor" searches. A bio excerpt is appended only when it still fits.
+  # Search aliases are woven in ONLY if the whole sentence still fits in 160 characters.
+  def survivor_meta_description(survivor, bio_plain, appearances: nil, episodes_count: nil, challenges_count: nil, country_names: nil)
     name  = survivor.full_name.to_s
     names = survivor.display_aliases
-    if bio_plain.present?
-      base = bio_plain.first(META_DESCRIPTION_LIMIT)
-      return base if names.empty?
-      woven = "#{bio_plain} (Also searched as: #{names.to_sentence(two_words_connector: ' or ', last_word_connector: ', or ')}.)"
-      woven.length <= META_DESCRIPTION_LIMIT ? woven : base
+    apps  = Array(appearances)
+    episodes   = episodes_count.nil? ? apps.map(&:episode_id).compact.uniq.size : episodes_count.to_i
+    challenges = challenges_count.to_i
+
+    parts = []
+    if episodes.positive?
+      parts << "#{name} #{survivor_appearance_summary(episodes, challenges)} of Naked and Afraid"
     else
-      generic = "Profile for #{name}: episodes, challenges, items brought/given, locations, and results."
-      return generic if names.empty?
-      woven = "Profile for #{name} (also searched as #{names.to_sentence(two_words_connector: ' or ', last_word_connector: ', or ')}): episodes, challenges, items brought/given, locations, and results."
-      woven.length <= META_DESCRIPTION_LIMIT ? woven : generic
+      parts << "#{name} Naked and Afraid survivor profile"
     end
+
+    psrs = apps.map(&:ending_psr).compact
+    if psrs.any?
+      best = psrs.max
+      best_str = (best % 1).zero? ? best.to_i.to_s : format("%.1f", best)
+      parts << "Highest PSR #{best_str}"
+    end
+
+    days = apps.map(&:days_lasted).compact
+    parts << "#{days.max} days lasted" if days.any?
+
+    countries = Array(country_names).compact_blank
+    if countries.any?
+      shown = countries.first(3)
+      extra = countries.size - shown.size
+      loc = shown.to_sentence
+      loc += " and #{extra} more" if extra.positive?
+      parts << "filmed in #{loc}"
+    end
+
+    stats = "#{parts.join('. ')}."
+    stats = truncate_at_word(stats, META_DESCRIPTION_LIMIT)
+
+    bio = bio_plain.to_s.squish
+    if bio.present?
+      room = META_DESCRIPTION_LIMIT - stats.length - 1
+      if room >= 24
+        excerpt = truncate_at_word(bio, room)
+        stats = "#{stats} #{excerpt}" if excerpt.present?
+      end
+    end
+
+    return stats if names.empty?
+    woven = "#{stats} Also searched as #{names.to_sentence(two_words_connector: ' or ', last_word_connector: ', or ')}."
+    woven.length <= META_DESCRIPTION_LIMIT ? woven : stats
   end
 
   # Rows for the survivor page's "Quick facts" card: [{ label:, value: }] with value a
