@@ -31,9 +31,15 @@
     span = season_name
   h1.h3.mt-2.mb-1 = season_name
   p.text-muted.mb-3
-    | Cast, episodes and filming locations · part of
+    | Episode guide, cast and filming locations · part of
     = " "
     = link_to display_series_name(@season.series), series_path(@season.series), class: "link-primary text-decoration-underline" if @season.series
+    |  ·
+    = " "
+    = link_to "All seasons", seasons_path, class: "link-primary text-decoration-underline"
+    |  ·
+    = " "
+    = link_to "Episode guide", episodes_path, class: "link-primary text-decoration-underline"
 
   - if @prev_season || @next_season
     nav.d-flex.justify-content-between.gap-3.mb-3.small aria-label="Other seasons of this series"

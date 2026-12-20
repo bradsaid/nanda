@@ -52,6 +52,8 @@ class SlugUrlHelperTest < ActionView::TestCase
     assert_includes out, %(href="/episodes/testseriesa-s1e1-test-episode-a?a=1">y)
     assert_includes out, %(href="/episodes/by_country/cote-d-ivoire">c)
     assert_includes out, %(href="/episodes/by_country/Atlantis">z)   # unknown: left as written
+    season_html = %(<a href="/episodes?season_id=#{ep.season_id}">season</a>)
+    assert_includes slug_internal_links(season_html), %(href="/seasons/#{ep.season_id}">season)
     assert_includes out, %(href="/survivors/1">s)
     assert_includes out, %(href="https://x.com/episodes/#{ep.id}">ext)
   end

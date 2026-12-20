@@ -62,7 +62,7 @@ class TitleLengthTest < ActionDispatch::IntegrationTest
     paths << "/items/types/#{NameSlugs.slug(:item_type, @item.item_type)}?country=#{CGI.escape(LONG_COUNTRY)}"
     paths << "/food_sources/#{NameSlugs.slug(:food_source, LONG_FOOD)}"
     paths << "/shelters/#{NameSlugs.slug(:shelter, LONG_SHELTER)}"
-    paths << "/episodes?location_id=#{@loc2.id}" << "/episodes?season_id=#{Season.find_by!(series: @long).id}"
+    paths << "/episodes?location_id=#{@loc2.id}" << season_path(Season.find_by!(series: @long))
     paths << forum_topic_path(@topic)
     paths
   end

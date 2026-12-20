@@ -130,6 +130,17 @@ class SlugUrlsTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", episode_path(@episode)
   end
 
+  test "case-variant country URLs such as Australia 301 to the lowercase slug" do
+    Location.create!(country: "Australia", site: "Outback", latitude: -25.0, longitude: 133.0)
+    get "/episodes/by_country/Australia"
+    assert_response :moved_permanently
+    assert_equal "http://www.example.com/episodes/by_country/australia", response.location
+    get "/episodes/by_country/australia"
+    assert_response :success
+    assert_equal "http://www.example.com/episodes/by_country/australia", canonical
+    assert_select "a[href='/episodes/by_country/Australia']", 0
+  end
+
   test "old country URLs (spaces, %20, plus, any case) 301 to the slug and keep the query string" do
     ["/episodes/by_country/South%20Africa", "/episodes/by_country/south%20africa", "/episodes/by_country/SOUTH+AFRICA",
      "/episodes/by_country/South-Africa", "/episodes/by_country/south_africa"].each do |old|

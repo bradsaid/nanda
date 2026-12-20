@@ -37,28 +37,34 @@ class SurvivorAliasesAndFactsTest < ActionDispatch::IntegrationTest
     assert_select "p.survivor-aliases", text: "Also searched as: Ally"
   end
 
-  test "aliases are woven into the generic meta description when it still fits in 160 characters" do
+  test "aliases are woven into the stats meta description when it still fits in 160 characters" do
     @survivor.update!(aliases: ["Ally"])
     get survivor_path(@survivor)
-    assert_equal "Profile for Allison Frueh (also searched as Ally): episodes, challenges, items brought/given, locations, and results.", description
+    assert_includes description, "Allison Frueh appeared in"
+    assert_includes description, "Also searched as Ally"
     assert_operator description.length, :<=, 160
   end
 
-  test "too many aliases leave the meta description exactly as before" do
+  test "too many aliases leave the stats meta description without the alias clause" do
     @survivor.update!(aliases: ["Ally Frueh", "Allison Wanderland", "Allison Freuh", "Alison Freuh", "Ally Freuh"])
     get survivor_path(@survivor)
-    assert_equal "Profile for Allison Frueh: episodes, challenges, items brought/given, locations, and results.", description
+    assert_includes description, "Allison Frueh appeared in"
+    assert_no_match(/Also searched as/, description)
+    assert_operator description.length, :<=, 160
   end
 
-  test "a long bio keeps its first 160 characters; a short bio gets the aliases appended when they fit" do
+  test "a long bio is appended only as far as the 160-character description allows" do
     long = "word " * 80
     @survivor.update!(bio: long, aliases: ["Ally"])
     get survivor_path(@survivor)
-    assert_equal long.squish.first(160), description
+    assert_includes description, "Allison Frueh appeared in"
+    assert_operator description.length, :<=, 160
 
     @survivor.update!(bio: "A short bio.")
     get survivor_path(@survivor)
-    assert_equal "A short bio. (Also searched as: Ally.)", description
+    assert_includes description, "Allison Frueh appeared in"
+    assert_includes description, "A short bio."
+    assert_operator description.length, :<=, 160
   end
 
   test "the survivors search matches aliases, and a miss is still a miss" do

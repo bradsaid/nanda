@@ -58,6 +58,9 @@ module SlugUrlHelper
       raw   = $1
       match = NameSlugs.resolve(:country, CGI.unescape(raw))
       match ? %(href="/episodes/by_country/#{match.slug}) : %(href="/episodes/by_country/#{raw})
+    end.gsub(%r{href="/episodes\?season_id=(\d+)(?=["?#])}) do
+      season = Season.find_by(id: $1)
+      season ? %(href="/seasons/#{season.id}) : %(href="/episodes?season_id=#{$1})
     end
   end
 

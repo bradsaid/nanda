@@ -41,6 +41,6 @@ class FranchiseHelperTest < ActionView::TestCase
     # The "…: Cast & Episodes" form is 61 characters for this series, over the 60-character cap
     # (it was 65), so the title falls back to the bare season name.
     assert_equal "Naked and Afraid Last One Standing Season 12", season_page_title(Season.new(number: 12, series: Series.new(name: "Naked and Afraid Last One Standing")))
-    assert_equal "Naked and Afraid Season 12: Cast, Episodes & Locations", season_page_title(Season.new(number: 12, series: Series.new(name: "Naked and Afraid")))
+    assert_equal "Naked and Afraid Season 12: Episode Guide & Cast", season_page_title(Season.new(number: 12, series: Series.new(name: "Naked and Afraid")))
   end
 end

@@ -635,7 +635,7 @@ module JsonLdHelper
 
   def seasons_index_jsonld(seasons:)
     seasons = Array(seasons)
-    items = seasons.first(20).each_with_index.map do |s, i|
+    items = seasons.each_with_index.map do |s, i|
       props = [
         s.series&.name && { "@type" => "PropertyValue", "name" => "Series",   "value" => s.series.name },
         s.number       && { "@type" => "PropertyValue", "name" => "Season",   "value" => s.number },
@@ -670,6 +670,7 @@ module JsonLdHelper
     label = "#{season.series&.name} – Season #{season.number}"
     first_air = eps_list.map(&:air_date).compact.min&.to_s
     last_air  = eps_list.map(&:air_date).compact.max&.to_s
+    cast = Array(episodes).flat_map { |ep| Array(ep.appearances).map(&:survivor) }.compact.uniq
     schemas = [
       {
         "@context" => "https://schema.org", "@type" => "TVSeason",
@@ -677,7 +678,13 @@ module JsonLdHelper
         "partOfSeries" => { "@type" => "TVSeries", "name" => season.series&.name },
         "numberOfEpisodes" => Array(episodes).size,
         "url" => canonical_request_url
-      }.tap { |h| h["startDate"] = first_air if first_air; h["endDate"] = last_air if last_air }
+      }.tap do |h|
+        h["startDate"] = first_air if first_air
+        h["endDate"] = last_air if last_air
+        if cast.any?
+          h["actor"] = cast.first(20).map { |s| { "@type" => "Person", "name" => s.full_name, "url" => "#{request.base_url}#{survivor_path(s)}" } }
+        end
+      end
     ]
     if list_items.any?
       schemas << { "@context" => "https://schema.org", "@type" => "ItemList",

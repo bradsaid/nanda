@@ -167,7 +167,7 @@ class SeoTitlesAndDescriptionsTest < ActionDispatch::IntegrationTest
     get episodes_path
     assert_response :success
     assert_equal title, h1s.first.text.strip
-    assert_equal "Naked and Afraid Episodes – By Season", title
+    assert_equal "Naked and Afraid Episode Guide: All Seasons & Spin-Offs", title
   end
 
   # ---------- pagination ----------
@@ -203,7 +203,7 @@ class SeoTitlesAndDescriptionsTest < ActionDispatch::IntegrationTest
     assert_match(/\(page 2\)\z/, description)
 
     get episodes_path(page: 2)
-    assert_equal "Naked and Afraid Episodes – By Season — Page 2", title
+    assert_equal "Naked and Afraid Episode Guide: All Seasons — Page 2", title
     assert_match(/\(page 2\)\z/, description)
   end
 end

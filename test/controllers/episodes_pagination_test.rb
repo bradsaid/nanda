@@ -92,7 +92,8 @@ class EpisodesPaginationTest < ActionDispatch::IntegrationTest
     assert_select "ul.pagination", false
     assert_equal "http://www.example.com/episodes?location_id=#{locations(:one).id}", canonical
     get episodes_path(season_id: @seasons.first.id, page: 9)
-    assert_response :success
+    assert_response :moved_permanently
+    assert_redirected_to season_path(@seasons.first)
   end
 
   # -------- /episodes/by_country/:country --------

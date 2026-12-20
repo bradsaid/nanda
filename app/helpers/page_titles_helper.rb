@@ -9,8 +9,21 @@
 # Episode, season, series and region titles live in FranchiseHelper / RegionsHelper and use
 # the same mechanism.
 module PageTitlesHelper
-  def survivor_page_title(name)
-    fitted_title("#{name} – Naked and Afraid Survivor", "#{name} – Naked and Afraid", name)
+  def survivor_page_title(name, challenges: nil, episodes: nil)
+    candidates = []
+    if challenges.to_i.positive?
+      candidates << "#{name}: #{challenges.to_i} Naked and Afraid #{'Challenge'.pluralize(challenges.to_i)}"
+    elsif episodes.to_i.positive?
+      candidates << "#{name}: #{episodes.to_i} Naked and Afraid #{'Episode'.pluralize(episodes.to_i)}"
+    end
+    fitted_title(*candidates, "#{name} – Naked and Afraid Survivor", "#{name} – Naked and Afraid", name)
+  end
+
+  def episodes_index_title(page: nil)
+    fitted_title("Naked and Afraid Episode Guide: All Seasons & Spin-Offs",
+                 "Naked and Afraid Episode Guide: All Seasons",
+                 "Naked and Afraid Episode Guide",
+                 page: page)
   end
 
   # `country` is the ?country= filter, when there is one.
@@ -61,7 +74,7 @@ module PageTitlesHelper
                  *names.map { |n| "Episodes in #{n}" })
   end
 
-  # /episodes?season_id=N (the season's episode guide).
+  # Season-filtered episode search on /episodes (the listing itself lives at /seasons/:id).
   def season_episodes_title(series_name, season_number)
     full = "#{series_name} – Season #{season_number} (Episode Guide)"
     short_series = series_name.to_s.sub(/\ANaked and Afraid[: ]+/i, "").presence

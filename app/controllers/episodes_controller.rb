@@ -50,6 +50,17 @@ class EpisodesController < ApplicationController
         end
       return render status: :not_found, plain: "Season not found" unless @season
 
+      # /seasons/:id is the canonical season listing. A bare ?season_id=N (and the
+      # older ?series_id=&season= pair) used to render a second copy of the same
+      # episodes and split ranking with /seasons/N. Search within a season stays
+      # here: it is noindex, and the season page has no episode search of its own.
+      # sort/page do not change a season listing, so they are dropped on redirect.
+      if @q.blank?
+        @skip_page_view = true
+        redirect_to season_path(@season), status: :moved_permanently
+        return
+      end
+
       @episodes = Episode.where(season_id: @season.id)
                          .includes(:location, season: :series, appearances: [{ survivor: { avatar_attachment: :blob } }, { appearance_items: :item }])
                          .order("number_in_season ASC")
