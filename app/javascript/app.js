@@ -14,6 +14,7 @@ import "@hotwired/turbo-rails";
 import "controllers";
 import "sort_table";
 import "page_timer";
+import "outbound_clicks";
 import "survivors_search";
 import "items_search";
 import "forum_clickable";

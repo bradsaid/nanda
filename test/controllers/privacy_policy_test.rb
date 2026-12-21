@@ -24,7 +24,7 @@ class PrivacyPolicyTest < ActionDispatch::IntegrationTest
 
   test "the last-updated date reflects this revision" do
     get privacy_policy_path
-    assert_select "em", /Last updated: November 20, 2026/
+    assert_select "em", /Last updated: December 21, 2026/
   end
 
   test "the policy has a forum accounts and community content section" do
@@ -66,6 +66,13 @@ class PrivacyPolicyTest < ActionDispatch::IntegrationTest
     assert_select "code", "_vid"
     assert_select "section h2", /Children/
     assert_select "section", /forum and forum accounts are not intended for anyone under 13/
+  end
+
+  test "the outbound click wording lists what is and is not stored" do
+    get privacy_policy_path
+    assert_select "li", /Outbound click counter/
+    assert_select "li", /No IP address, browser user-agent text, session, or account is stored with the click/
+    assert_select "li", /Outbound click records \(no IP address or account\): kept indefinitely/
   end
 
   test "the affiliate click wording lists what is and is not stored" do

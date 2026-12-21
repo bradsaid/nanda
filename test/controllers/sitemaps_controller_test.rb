@@ -82,7 +82,7 @@ class SitemapsControllerTest < ActionDispatch::IntegrationTest
     get "/sitemap.xml"
     assert locs.none? { |l| l.include?("/go/") }, "affiliate redirects must not be listed"
     assert locs.none? { |l| l.include?("/admin") }
-    assert locs.none? { |l| l =~ %r{/(session|passwords|signup|page_view_ping)} }
+    assert locs.none? { |l| l =~ %r{/(session|passwords|signup|page_view_ping|outbound_click)} }
   end
 
   test "lists the contact, privacy policy and terms pages" do
@@ -158,7 +158,7 @@ class SitemapsControllerTest < ActionDispatch::IntegrationTest
 
   test "static pages use the documented revision dates" do
     get "/sitemap.xml"
-    assert_equal "2026-11-20", lastmod_of("/privacy_policy")
+    assert_equal "2026-12-21", lastmod_of("/privacy_policy")
     assert_equal "2026-11-01", lastmod_of("/terms_of_service")
     assert_equal StaticPagesController::GUIDELINES_UPDATED_ON.iso8601, lastmod_of("/forum/guidelines")
     assert_equal "2026-11-02", lastmod_of("/about")

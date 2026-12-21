@@ -30,7 +30,7 @@ class SitemapUrls
     "/about"            => Date.new(2026, 11, 2),
     "/podcasts"         => Date.new(2026, 10, 29),
     "/contact"          => Date.new(2026, 11, 2),
-    "/privacy_policy"   => Date.new(2026, 11, 20), # "Last updated" shown on the page
+    "/privacy_policy"   => Date.new(2026, 12, 21), # "Last updated" shown on the page
     "/terms_of_service" => Date.new(2026, 11, 1),  # "Last updated" shown on the page
     "/forum/guidelines" => StaticPagesController::GUIDELINES_UPDATED_ON
   }.freeze

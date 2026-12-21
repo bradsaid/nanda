@@ -81,6 +81,7 @@ Rails.application.routes.draw do
     resources :survivors
     get "synopsis_queue", to: "synopsis_queue#index"
     resources :affiliate_clicks, only: [:index]
+    resources :outbound_clicks, only: [:index]
     get "shop", to: redirect("/shop", status: 301) # moved to the public shop
     resources :seasons do
       member do
@@ -146,6 +147,7 @@ Rails.application.routes.draw do
   get "shop/guides/:slug", to: "shop_guides#show", as: :shop_guide
 
   post "page_view_ping", to: "page_view_pings#create"
+  post "outbound_click", to: "outbound_clicks#create"
 
   get 'podcasts', to: 'static_pages#podcasts'
   # The homepage lives at "/" only; /home was a duplicate of it.

@@ -1,0 +1,77 @@
+- content_for :title, "Outbound Clicks"
+- content_for :robots, "noindex, nofollow"
+
+.container.my-4
+
+  .mb-3
+    h1.h3.mb-0 Outbound Clicks
+    p.text-muted.small.mb-0 Clicks on links that leave this site (YouTube, social, Amazon, shop buy buttons, and other external pages). Anonymous: known bots are not stored and no IP or visitor id is kept. Shop buy-button product counts also live on the Affiliate Clicks page.
+
+  .row.g-3.mb-3
+    - @totals.each do |label, count|
+      .col-6.col-md-3
+        .card.shadow-sm.text-center
+          .card-body.py-3
+            .h4.mb-0 = number_with_delimiter(count)
+            .small.text-muted = label
+
+  .row.g-3.mb-3
+    .col-lg-6
+      .card.shadow-sm
+        .card-header Top destinations
+        .table-responsive
+          table.table.table-sm.table-hover.mb-0.align-middle
+            thead.table-light
+              tr
+                th(scope="col") Host
+                th.text-end(scope="col") Clicks
+            tbody
+              - if @top_hosts.empty?
+                tr
+                  td.text-muted(colspan="2") No clicks yet.
+              - @top_hosts.each do |host, count|
+                tr
+                  td = host
+                  td.text-end = number_with_delimiter(count)
+    .col-lg-6
+      .card.shadow-sm
+        .card-header Top pages clicked from
+        .table-responsive
+          table.table.table-sm.table-hover.mb-0.align-middle
+            thead.table-light
+              tr
+                th(scope="col") Page
+                th.text-end(scope="col") Clicks
+            tbody
+              - if @top_pages.empty?
+                tr
+                  td.text-muted(colspan="2") No clicks yet.
+              - @top_pages.each do |path, count|
+                tr
+                  td = link_to path, path, class: "text-decoration-none"
+                  td.text-end = number_with_delimiter(count)
+
+  .card.shadow-sm
+    .card-header Latest 50 clicks
+    .table-responsive
+      table.table.table-sm.table-hover.mb-0.align-middle
+        thead.table-light
+          tr
+            th(scope="col") When
+            th(scope="col") Host
+            th(scope="col") Destination
+            th(scope="col") Link text
+            th(scope="col") From page
+            th(scope="col") Device
+        tbody
+          - if @recent.empty?
+            tr
+              td.text-muted(colspan="6") No clicks yet.
+          - @recent.each do |click|
+            tr
+              td.text-nowrap = l(click.created_at.in_time_zone, format: :short)
+              td = click.destination_host
+              td.small = click.destination_url
+              td = click.link_text
+              td = click.referring_path
+              td = click.is_mobile ? "Mobile" : "Desktop"

@@ -13,6 +13,7 @@ pin "sort_table",    to: "sort_table.js"
 pin "leaflet",       to: "leaflet.js", preload: false           # ~147 KB; map pages only
 pin "locations_map", to: "locations_map.js", preload: false  # imported by the layout on map pages
 pin "page_timer",    to: "page_timer.js"
+pin "outbound_clicks", to: "outbound_clicks.js"
 pin "episode_form",  to: "episode_form.js", preload: false      # admin episode form only
 pin "survivors_search", to: "survivors_search.js"
 pin "items_search", to: "items_search.js"

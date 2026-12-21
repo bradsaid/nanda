@@ -11,7 +11,7 @@ def bucket(path)
   when %r{\A/seasons} then "seasons"
   when %r{\A/locations} then "locations"
   when %r{\A/(podcasts|about|contact|privacy)} then "static"
-  when %r{page_view_ping|rails/active_storage|assets|favicon} then "_asset_"
+  when %r{page_view_ping|outbound_click|rails/active_storage|assets|favicon} then "_asset_"
   else "other"
   end
 end

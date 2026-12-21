@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_11_27_120200) do
+ActiveRecord::Schema[8.0].define(version: 2026_12_21_140000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "citext"
   enable_extension "pg_catalog.plpgsql"
@@ -301,6 +301,19 @@ ActiveRecord::Schema[8.0].define(version: 2026_11_27_120200) do
     t.datetime "updated_at", null: false
     t.index ["episode_id"], name: "index_medical_calls_on_episode_id"
     t.index ["survivor_id"], name: "index_medical_calls_on_survivor_id"
+  end
+
+  create_table "outbound_clicks", force: :cascade do |t|
+    t.string "destination_url", null: false
+    t.string "destination_host", null: false
+    t.string "destination_path"
+    t.string "referring_path"
+    t.string "link_text"
+    t.boolean "is_mobile", default: false, null: false
+    t.datetime "created_at", default: -> { "CURRENT_TIMESTAMP" }, null: false
+    t.index ["created_at"], name: "index_outbound_clicks_on_created_at"
+    t.index ["destination_host"], name: "index_outbound_clicks_on_destination_host"
+    t.index ["referring_path"], name: "index_outbound_clicks_on_referring_path"
   end
 
   create_table "page_views", force: :cascade do |t|
