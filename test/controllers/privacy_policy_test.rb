@@ -105,6 +105,11 @@ class PrivacyPolicyTest < ActionDispatch::IntegrationTest
     get privacy_policy_path
     assert_select "a[href='https://policies.google.com/privacy']", text: "https://policies.google.com/privacy"
     assert_match(/We use Google Analytics/, response.body)
+    assert_match(/which links they follow off the site/, response.body)
+    assert_match(/Google Analytics also receives the destination address of that link/, response.body)
+    assert_match(/We do not send the link text/, response.body)
+    assert_no_match(/loaded through Google Tag Manager/, response.body)
+    assert_select "li", /Google Analytics — traffic statistics/
   end
 
   test "gives contact information" do

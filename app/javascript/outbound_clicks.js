@@ -1,6 +1,9 @@
 // Records clicks on links that leave this site. Fire-and-forget: the beacon
 // never delays or cancels navigation. Bound once on document so Turbo Drive
 // visits keep working; skipped on /admin to match page-view tracking.
+// When the layout's GA4 gtag is present, the same click is also sent as a
+// GA4 `click` event with outbound:true. Link text stays on the first-party
+// beacon only, so forum UGC is not copied to Google.
 (function () {
   if (window.__outboundClicksBound) return;
   window.__outboundClicksBound = true;
@@ -49,6 +52,29 @@
     }
   }
 
+  // Same event name and parameters GA4 Enhanced Measurement uses for outbound
+  // clicks, so reports stay comparable. transport_type beacon survives a
+  // same-tab navigation. No-ops when gtag is missing (ad blockers, tests).
+  function sendGa4(dest) {
+    if (typeof window.gtag !== "function") return;
+    var url;
+    try {
+      url = new URL(dest, location.href);
+    } catch (e) {
+      return;
+    }
+    try {
+      window.gtag("event", "click", {
+        outbound: true,
+        link_url: url.href,
+        link_domain: url.hostname,
+        transport_type: "beacon"
+      });
+    } catch (e) {
+      // Tracking must never break the click.
+    }
+  }
+
   function onClick(event) {
     if (location.pathname.indexOf("/admin") === 0) return;
     if (event.type === "auxclick" && event.button !== 1) return;
@@ -64,6 +90,7 @@
       referring_path: location.pathname,
       link_text: (anchor.textContent || "").replace(/\s+/g, " ").trim().slice(0, 200)
     });
+    sendGa4(dest);
   }
 
   document.addEventListener("click", onClick, true);
