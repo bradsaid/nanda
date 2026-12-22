@@ -245,6 +245,33 @@ module ApplicationHelper
     link_to label, ShopCatalog.tagged_url(url), **options
   end
 
+  # Bare http(s) URLs in already-sanitized bio HTML become links. Existing <a>
+  # tags are left as written. Trailing sentence punctuation stays outside the
+  # href. New outbound links match the survivor page: target=_blank and
+  # rel="noopener noreferrer". Bios with no raw URLs are returned unchanged so
+  # stored markup is not rewritten.
+  BIO_URL_RE = %r{https?://[^\s<>"']+}i
+
+  def autolink_bio_urls(sanitized_html)
+    html = sanitized_html.to_s
+    return sanitized_html if html.blank? || !html.match?(BIO_URL_RE)
+
+    fragment = Nokogiri::HTML::DocumentFragment.parse(html)
+    text_nodes = []
+    fragment.traverse do |node|
+      next unless node.text?
+      next if node.ancestors.any? { |ancestor| ancestor.element? && ancestor.name == "a" }
+      next unless node.content.match?(BIO_URL_RE)
+      text_nodes << node
+    end
+    return sanitized_html if text_nodes.empty?
+
+    text_nodes.each do |node|
+      node.replace(Nokogiri::HTML::DocumentFragment.parse(link_bio_urls_in_text(node.content)))
+    end
+    fragment.to_html.html_safe
+  end
+
   # Tags the Amazon links inside already-sanitized bio HTML.
   def affiliate_bio_links(sanitized_html)
     ShopCatalog.tag_html_links(sanitized_html.to_s).html_safe
@@ -550,5 +577,49 @@ module ApplicationHelper
     else
       category.to_s == "animal" ? "🍖" : "🥕"
     end
+  end
+
+  private
+
+  def link_bio_urls_in_text(text)
+    out = +""
+    last = 0
+    text.to_enum(:scan, BIO_URL_RE).each do
+      match = Regexp.last_match
+      out << ERB::Util.html_escape(text[last...match.begin(0)])
+      url, trailing = split_bio_url_trailing(match[0])
+      if url.match?(%r{\Ahttps?://.+}i)
+        href = ERB::Util.html_escape(url)
+        out << %(<a href="#{href}" target="_blank" rel="noopener noreferrer">#{href}</a>)
+        out << ERB::Util.html_escape(trailing)
+      else
+        out << ERB::Util.html_escape(match[0])
+      end
+      last = match.end(0)
+    end
+    out << ERB::Util.html_escape(text[last..])
+    out
+  end
+
+  def split_bio_url_trailing(raw)
+    url = raw.dup
+    trailing = +""
+    loop do
+      break if url.empty?
+      last = url[-1]
+      if ".,;:!?".include?(last)
+        trailing.prepend(last)
+        url = url[0...-1]
+      elsif last == ")" && url.count("(") < url.count(")")
+        trailing.prepend(last)
+        url = url[0...-1]
+      elsif last == "]" && url.count("[") < url.count("]")
+        trailing.prepend(last)
+        url = url[0...-1]
+      else
+        break
+      end
+    end
+    [url, trailing]
   end
 end

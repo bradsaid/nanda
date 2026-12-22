@@ -127,6 +127,23 @@ class SurvivorsControllerTest < ActionDispatch::IntegrationTest
     assert_select "section[aria-labelledby=explore-heading] a[href='#{survivor_path(me)}']", false
   end
 
+  test "bare URLs in a survivor bio are rendered as outbound links" do
+    survivors(:one).update!(bio: "His official website is https://www.stevenkelly.uk, with more at https://www.stevenkelly.uk/naked-and-afraid.")
+    get survivor_path(survivors(:one))
+    assert_response :success
+    assert_select "p.survivor-bio a[href='https://www.stevenkelly.uk'][target=_blank][rel='noopener noreferrer']", text: "https://www.stevenkelly.uk"
+    assert_select "p.survivor-bio a[href='https://www.stevenkelly.uk/naked-and-afraid'][target=_blank][rel='noopener noreferrer']", text: "https://www.stevenkelly.uk/naked-and-afraid"
+    assert_select "p.survivor-bio", text: /His official website is https:\/\/www\.stevenkelly\.uk, with more at https:\/\/www\.stevenkelly\.uk\/naked-and-afraid\./
+  end
+
+  test "existing bio anchors are preserved when a bio also has a bare URL" do
+    survivors(:one).update!(bio: %(See <a href="https://example.com/a" target="_blank" rel="noopener noreferrer">the site</a> and https://example.com/b.))
+    get survivor_path(survivors(:one))
+    assert_response :success
+    assert_select "p.survivor-bio a[href='https://example.com/a']", text: "the site"
+    assert_select "p.survivor-bio a[href='https://example.com/b']", text: "https://example.com/b"
+  end
+
   test "no explore section when there is nobody else to link to" do
     me = Survivor.create!(full_name: "Lonely Tester")
     _season, ep = build_cast(season_number: 3, country: "Peru")
