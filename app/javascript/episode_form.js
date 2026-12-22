@@ -112,6 +112,13 @@ function populateBuilderCheckboxes(container, survivors, namePrefix, idPrefix, f
 var initialisedForms = new WeakSet();
 var documentListenersBound = false;
 
+// Item rows use Bootstrap .d-flex (display:flex !important). A plain inline
+// display:none loses to that, so the X click marks _destroy but the row stays
+// on screen. !important on the inline style wins over the utility class.
+function hideFormRow(el) {
+  if (el) el.style.setProperty("display", "none", "important");
+}
+
 function bindDocumentListeners() {
   if (documentListenersBound) return;
   documentListenersBound = true;
@@ -169,7 +176,7 @@ function bindDocumentListeners() {
       var idField = entry.querySelector("input[name*='[id]']");
       if (destroyField && idField) {
         destroyField.value = "1";
-        entry.style.display = "none";
+        hideFormRow(entry);
       } else {
         entry.remove();
       }
@@ -185,8 +192,8 @@ function bindDocumentListeners() {
       var destroyField = row.querySelector("input[name*='_destroy']");
       if (destroyField && row.querySelector("input[name*='[id]']")) {
         destroyField.value = "1";
-        row.style.display = "none";
-        if (itemsRow && itemsRow.classList.contains("items-row")) itemsRow.style.display = "none";
+        hideFormRow(row);
+        if (itemsRow && itemsRow.classList.contains("items-row")) hideFormRow(itemsRow);
       } else {
         if (itemsRow && itemsRow.classList.contains("items-row")) itemsRow.remove();
         row.remove();
@@ -202,7 +209,7 @@ function bindDocumentListeners() {
       var destroyField = row.querySelector("input[name*='_destroy']");
       if (destroyField && row.querySelector("input[name*='[id]']")) {
         destroyField.value = "1";
-        row.style.display = "none";
+        hideFormRow(row);
       } else {
         row.remove();
       }
@@ -345,8 +352,8 @@ function initEpisodeForm() {
         var destroyField = row.querySelector("input[name*='_destroy']");
         if (destroyField && row.querySelector("input[name*='[id]']")) {
           destroyField.value = "1";
-          row.style.display = "none";
-          if (itemsRow && itemsRow.classList.contains("items-row")) itemsRow.style.display = "none";
+          hideFormRow(row);
+          if (itemsRow && itemsRow.classList.contains("items-row")) hideFormRow(itemsRow);
         } else {
           if (itemsRow && itemsRow.classList.contains("items-row")) itemsRow.remove();
           row.remove();

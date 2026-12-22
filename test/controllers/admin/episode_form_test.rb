@@ -69,6 +69,40 @@ class Admin::EpisodeFormTest < ActionDispatch::IntegrationTest
     assert_match(/duplicates an existing record/i, response.body)
   end
 
+  test "edit form item rows include a remove button, destroy field, and d-flex layout" do
+    item = Item.create!(name: "Remove-me pot")
+    appearance_item = @existing.appearance_items.create!(item: item, source: "brought", quantity: 1)
+    @episode.episode_shelters.create!(shelter_type: "Lean To")
+
+    get edit_admin_episode_path(@episode)
+    assert_response :success
+    assert_select ".item-entry.d-flex .remove-item-btn", minimum: 1
+    assert_select ".item-entry input[name*='[appearance_items_attributes]'][name*='[id]'][value=?]",
+                  appearance_item.id.to_s
+    assert_select ".item-entry input[name*='[appearance_items_attributes]'][name*='[_destroy]'][value='0']"
+    assert_select ".remove-participant-btn", minimum: 1
+    assert_select ".remove-row-btn", minimum: 1
+  end
+
+  test "saving an existing item with _destroy removes it from the episode" do
+    item = Item.create!(name: "Destroyed pot")
+    appearance_item = @existing.appearance_items.create!(item: item, source: "brought", quantity: 1)
+
+    patch admin_episode_path(@episode), params: { episode: {
+      appearances_attributes: {
+        "0" => {
+          id: @existing.id,
+          survivor_id: @survivor.id,
+          appearance_items_attributes: {
+            "0" => { id: appearance_item.id, item_id: item.id, source: "brought", quantity: 1, _destroy: "1" }
+          }
+        }
+      }
+    } }
+    assert_redirected_to admin_episodes_path
+    assert_not AppearanceItem.exists?(appearance_item.id)
+  end
+
   test "Wickiup is a shelter type option and a saved wickiup gets its own shelter page" do
     get edit_admin_episode_path(@episode)
     assert_response :success

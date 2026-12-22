@@ -97,6 +97,16 @@ class JavascriptLoadingTest < ActionDispatch::IntegrationTest
     assert_not_includes module_imports(Nokogiri::HTML(response.body)), "episode_form"
   end
 
+  test "episode form hide beats Bootstrap d-flex so the item X can take a row off screen" do
+    src = Rails.root.join("app/javascript/episode_form.js").read
+    assert_match(/function hideFormRow/, src)
+    assert_match(/setProperty\(\s*["']display["']\s*,\s*["']none["']\s*,\s*["']important["']\s*\)/, src,
+                 "item rows are .d-flex (display:flex !important); hiding must use !important")
+    assert_match(/hideFormRow\(entry\)/, src)
+    assert_match(/\.add-item-btn/, src, "Add Item delegation must stay in the same document click handler")
+    assert_match(/bindDocumentListeners\(\)/, src)
+  end
+
   test "the admin dashboard still imports its chart module" do
     sign_in_as(users(:admin))
     get admin_root_path
