@@ -30,8 +30,13 @@
                 tr
                   td.text-muted(colspan="2") No clicks yet.
               - @top_hosts.each do |host, count|
+                - host_url = outbound_click_host_url(host)
                 tr
-                  td = host
+                  td
+                    - if host_url
+                      = link_to host, host_url, target: "_blank", rel: "noopener noreferrer", class: "text-decoration-none"
+                    - else
+                      = host
                   td.text-end = number_with_delimiter(count)
     .col-lg-6
       .card.shadow-sm
@@ -47,8 +52,13 @@
                 tr
                   td.text-muted(colspan="2") No clicks yet.
               - @top_pages.each do |path, count|
+                - internal = outbound_click_internal_path(path)
                 tr
-                  td = link_to path, path, class: "text-decoration-none"
+                  td
+                    - if internal
+                      = link_to path, internal, class: "text-decoration-none"
+                    - else
+                      = path
                   td.text-end = number_with_delimiter(count)
 
   .card.shadow-sm
@@ -68,10 +78,25 @@
             tr
               td.text-muted(colspan="6") No clicks yet.
           - @recent.each do |click|
+            - dest_url = outbound_click_http_url(click.destination_url)
+            - host_url = dest_url || outbound_click_host_url(click.destination_host)
+            - from_path = outbound_click_internal_path(click.referring_path)
             tr
               td.text-nowrap = l(click.created_at.in_time_zone, format: :short)
-              td = click.destination_host
-              td.small = click.destination_url
+              td
+                - if host_url
+                  = link_to click.destination_host, host_url, target: "_blank", rel: "noopener noreferrer", class: "text-decoration-none"
+                - else
+                  = click.destination_host
+              td.small
+                - if dest_url
+                  = link_to click.destination_url, dest_url, target: "_blank", rel: "noopener noreferrer"
+                - else
+                  = click.destination_url
               td = click.link_text
-              td = click.referring_path
+              td
+                - if from_path
+                  = link_to click.referring_path, from_path, class: "text-decoration-none"
+                - else
+                  = click.referring_path
               td = click.is_mobile ? "Mobile" : "Desktop"

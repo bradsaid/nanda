@@ -131,4 +131,28 @@ class OutboundClicksControllerTest < ActionDispatch::IntegrationTest
     assert_select "td", text: "/shop"
     assert_select "nav[aria-label=Admin] a[href=?]", admin_outbound_clicks_path
   end
+
+  test "an admin can open destination URLs, hosts, and referring pages from the clicks list" do
+    OutboundClick.create!(destination_url: "https://www.youtube.com/watch?v=abc",
+                          destination_host: "www.youtube.com", destination_path: "/watch",
+                          referring_path: "/podcasts", link_text: "Watch on YouTube")
+    OutboundClick.create!(destination_url: "javascript:alert(1)",
+                          destination_host: "evil.example", referring_path: "https://evil.example/")
+
+    sign_in users(:admin)
+    get admin_outbound_clicks_path
+    assert_response :success
+
+    assert_select "a[href=?][target=_blank][rel=?]", "https://www.youtube.com/", "noopener noreferrer",
+                  text: "www.youtube.com"
+    assert_select "a[href=?][target=_blank][rel=?]", "https://www.youtube.com/watch?v=abc",
+                  "noopener noreferrer", text: "www.youtube.com"
+    assert_select "a[href=?][target=_blank][rel=?]", "https://www.youtube.com/watch?v=abc",
+                  "noopener noreferrer", text: "https://www.youtube.com/watch?v=abc"
+    assert_select "a[href=?]", "/podcasts", text: "/podcasts"
+    assert_select "a[href=?]", "javascript:alert(1)", count: 0
+    assert_select "a[href=?]", "https://evil.example/", text: "https://evil.example/", count: 0
+    assert_select "td", text: "javascript:alert(1)"
+    assert_select "td", text: "https://evil.example/"
+  end
 end
