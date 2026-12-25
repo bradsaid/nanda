@@ -101,38 +101,29 @@ class SeasonPageTest < ActionDispatch::IntegrationTest
     assert_select "a[rel=next]", false
   end
 
-  test "visible FAQ answers come from the data and match the FAQPage JSON-LD" do
+  test "visible FAQ answers come from the data and FAQPage JSON-LD is gone" do
     get season_path(@s11)
-    faq = schema("FAQPage")
-    questions = faq["mainEntity"].map { |q| q["name"] }
+    assert_nil schema("FAQPage")
+    visible = css_select(".faq-item").to_h { |n| [ n.at_css("h3").text.strip, n.at_css("p").text.squish ] }
+    questions = visible.keys
     assert_includes questions, "How many episodes are in Naked and Afraid Season 11?"
     assert_includes questions, "Where was Naked and Afraid Season 11 filmed?"
     assert_includes questions, "Who is in the cast of Naked and Afraid Season 11?"
     assert_includes questions, "Where can I watch Naked and Afraid Season 11?"
     assert_includes questions, "How many days is the challenge in Naked and Afraid Season 11?"
 
-    answers = faq["mainEntity"].to_h { |q| [ q["name"], q["acceptedAnswer"]["text"] ] }
     assert_equal "Naked and Afraid Season 11 has 2 episodes, airing from March 5, 2021 to March 12, 2021.",
-                 answers["How many episodes are in Naked and Afraid Season 11?"]
-    assert_match(/filmed in .*Panama.* and .*Colombia/, answers["Where was Naked and Afraid Season 11 filmed?"])
-    assert_includes answers["Who is in the cast of Naked and Afraid Season 11?"], "Ann Alpha"
-    assert_includes answers["Where can I watch Naked and Afraid Season 11?"], "Discovery+"
-
-    # Every JSON-LD question is rendered visibly, with the same plain-text answer.
-    visible = css_select(".faq-item").to_h { |n| [ n.at_css("h3").text.strip, n.at_css("p").text.squish ] }
-    faq["mainEntity"].each do |q|
-      assert visible.key?(q["name"]), "#{q['name']} is not visible"
-      assert_equal visible[q["name"]], CGI.unescapeHTML(ActionController::Base.helpers.strip_tags(q["acceptedAnswer"]["text"])).squish
-    end
-    # links inside answers are absolute in the schema
-    assert_match(%r{href="http://www\.example\.com/survivors/}, answers["Who is in the cast of Naked and Afraid Season 11?"])
+                 visible["How many episodes are in Naked and Afraid Season 11?"]
+    assert_match(/filmed in .*Panama.* and .*Colombia/, visible["Where was Naked and Afraid Season 11 filmed?"])
+    assert_includes visible["Who is in the cast of Naked and Afraid Season 11?"], "Ann Alpha"
+    assert_includes visible["Where can I watch Naked and Afraid Season 11?"], "Discovery+"
   end
 
   test "results, PSR and brought items appear only when the data has them" do
     get season_path(@s11)
     assert_no_match(/Results on record/, response.body)
     assert_select "#season-highlights-heading", false
-    questions = schema("FAQPage")["mainEntity"].map { |q| q["name"] }
+    questions = css_select(".faq-item h3").map { |n| n.text.strip }
     assert_not(questions.any? { |q| q.start_with?("Who tapped out") })
     assert_not(questions.any? { |q| q.start_with?("What was the highest PSR") })
     assert_not(questions.any? { |q| q.start_with?("What items were brought most") })
@@ -153,7 +144,7 @@ class SeasonPageTest < ActionDispatch::IntegrationTest
       assert_select "li", /season knife\s*—\s*2/i
     end
     assert_match(/2 of 3 survivalists/, response.body)
-    answers = schema("FAQPage")["mainEntity"].to_h { |q| [ q["name"], q["acceptedAnswer"]["text"] ] }
+    answers = css_select(".faq-item").to_h { |n| [ n.at_css("h3").text.strip, n.at_css("p").text.squish ] }
     assert_match(/recorded result for 2 of 3 survivalists/, answers["Who tapped out in Naked and Afraid Season 11?"])
     assert_includes answers["What was the highest PSR in Naked and Afraid Season 11?"], "7.5"
     assert_match(/season knife.*\(2\)/i, answers["What items were brought most in Naked and Afraid Season 11?"])
@@ -172,7 +163,7 @@ class SeasonPageTest < ActionDispatch::IntegrationTest
     assert_equal "Naked and Afraid XL – Season 10", season["name"]
     assert_equal 1, season["numberOfEpisodes"]
     assert_includes Array(season["actor"]).map { |a| a["name"] }, "Ann Alpha"
-    assert_equal 1, json_ld.count { |s| s["@type"] == "FAQPage" }
+    assert_equal 0, json_ld.count { |s| s["@type"] == "FAQPage" }
   end
 
   test "season page makes no more queries for a bigger cast" do

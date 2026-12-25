@@ -137,9 +137,9 @@ class SurvivorsPaginationTest < ActionDispatch::IntegrationTest
   test "structured data is still emitted" do
     get survivors_path
     ld = css_select('script[type="application/ld+json"]').flat_map { |n| [JSON.parse(n.text)].flatten }
-    list = ld.find { |s| s.is_a?(Hash) && s["@type"] == "ItemList" }
-    assert list
-    assert_operator list["itemListElement"].size, :>, 0
+    assert ld.any? { |s| s.is_a?(Hash) && s["@type"] == "CollectionPage" }
+    assert ld.any? { |s| s.is_a?(Hash) && s["@type"] == "BreadcrumbList" }
+    assert_nil ld.find { |s| s.is_a?(Hash) && s["@type"] == "ItemList" }
   end
 
   test "page weight stays small: 48 cards per page" do

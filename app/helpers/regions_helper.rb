@@ -72,8 +72,8 @@ module RegionsHelper
     region && Regions.summary(region)
   end
 
-  # CollectionPage + ItemList of the region's places + BreadcrumbList + FAQPage.
-  def region_jsonld(summary, qas:)
+  # CollectionPage + ItemList of the region's places + BreadcrumbList. Visible FAQ stays on the page.
+  def region_jsonld(summary, qas: nil)
     base = request.base_url
     items = summary.countries.each_with_index.map do |c, i|
       { "@type" => "ListItem", "position" => i + 1,
@@ -93,11 +93,7 @@ module RegionsHelper
         { name: "Home", path: root_path },
         { name: "Locations", path: locations_path },
         { name: summary.name, path: by_region_episodes_path(region: summary.slug) }
-      ]),
-      { "@context" => "https://schema.org", "@type" => "FAQPage",
-        "mainEntity" => qas.map { |qa|
-          { "@type" => "Question", "name" => qa[:q],
-            "acceptedAnswer" => { "@type" => "Answer", "text" => (qa[:a_html].presence || qa[:a]).to_s } } } }
+      ])
     ]
   end
 end

@@ -27,7 +27,9 @@ class LatestSeasonTest < ActionDispatch::IntegrationTest
   def description = css_select('head meta[name="description"]').first["content"]
   def canonical = css_select("link[rel=canonical]").first["href"]
   def json_ld = css_select('script[type="application/ld+json"]').map { |n| JSON.parse(n.text) }.flatten
-  def faq_answers = json_ld.find { |n| n["@type"] == "FAQPage" }["mainEntity"].to_h { |q| [q["name"], ActionController::Base.helpers.strip_tags(q["acceptedAnswer"]["text"])] }
+  def faq_answers
+    css_select("details").to_h { |n| [ n.at_css("summary")&.text.to_s.strip, n.at_css("p")&.text.to_s.squish ] }.reject { |q, _| q.blank? }
+  end
 
   test "renders with the title, heading and a clean canonical" do
     run_at do
@@ -95,7 +97,7 @@ class LatestSeasonTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "quick answers come from the air dates and match the FAQPage JSON-LD" do
+  test "quick answers come from the air dates and stay visible without FAQPage JSON-LD" do
     run_at do
       get "/seasons/latest"
       answers = faq_answers
@@ -108,6 +110,7 @@ class LatestSeasonTest < ActionDispatch::IntegrationTest
       assert_equal "No episode in our database is dated this week (November 23 to November 29). The most recent episode that has aired is dated November 20, 2026.",
                    answers["Is there a new Naked and Afraid episode this week?"]
       answers.each_key { |q| assert_select "details summary", text: q }
+      assert_nil json_ld.find { |n| n["@type"] == "FAQPage" }
     end
   end
 

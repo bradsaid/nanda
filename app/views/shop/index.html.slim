@@ -3,6 +3,7 @@
 - content_for :canonical_url, shop_url
 - if @filtered
   - content_for :robots, "noindex, follow"
+= render_jsonld(shop_index_jsonld)
 
 - match_badge = ShopCatalog::BADGES
 

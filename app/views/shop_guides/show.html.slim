@@ -4,9 +4,7 @@
 - content_for :og_title, @guide.title
 - content_for :og_description, @guide.description
 
-= render_jsonld({ "@context" => "https://schema.org", "@type" => "ItemList", "name" => @guide.title, "url" => shop_guide_url(@guide.slug),
-  "numberOfItems" => @products.size,
-  "itemListElement" => @products.each_with_index.map { |p, i| { "@type" => "ListItem", "position" => i + 1, "name" => [p[:brand], p[:product]].compact_blank.join(" ") } } })
+= render_jsonld(shop_guide_jsonld(@guide))
 
 .container.my-4
   nav.small.mb-2
@@ -22,12 +20,47 @@
 
   = render "shop/disclosure"
 
+  - if @guide_episode_count.to_i.positive? || @guide_top_countries.present?
+    .card.shadow-sm.mb-4#guide-database-facts
+      .card-header
+        h2.h5.mb-0 From the episode database
+      .card-body
+        p.mb-2
+          | Survivalists brought this gear in
+          strong.mx-1 = @guide_brought
+          | episode#{'s' unless @guide_brought == 1}
+          |  and were given it in
+          strong.mx-1 = @guide_given
+          | episode#{'s' unless @guide_given == 1}.
+          |  Across
+          strong.mx-1 = @guide_episode_count
+          | episode appearance#{'s' unless @guide_episode_count == 1}.
+        - if @guide_top_countries.present?
+          p.mb-2
+            strong Top filming countries:
+            |
+            = @guide_top_countries.map { |country, n| "#{country} (#{n})" }.join(", ")
+        - if @guide_top_climates.present?
+          p.mb-2
+            strong Top filming climates:
+            |
+            = @guide_top_climates.map { |climate, n| "#{climate} (#{n})" }.join(", ")
+        - if @guide_notable_survivors.present?
+          p.mb-0
+            strong Notable survivalist usage:
+            |
+            - @guide_notable_survivors.each_with_index do |s, i|
+              = ", " if i.positive?
+              = link_to s.full_name, survivor_path(s)
+
   - @groups.each do |item_name, products|
     - item = @items_by_name[item_name.downcase]
     .card.shadow-sm.mb-4
       .card-header
         - if item
-          = link_to "#{item_icon(item)} #{item.name}".strip, item_path(item), class: "text-decoration-none"
+          = link_to item_path(item), class: "text-decoration-none" do
+            span.me-1 aria-hidden="true" = item_icon(item)
+            = item_display_name(item)
         - else
           = item_name.titleize
         small.ms-2 = "(#{products.size})"

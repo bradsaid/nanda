@@ -210,6 +210,14 @@ class ItemsController < ApplicationController
                       .select("locations.country AS country, #{adjusted_total_sql}")
                       .group("locations.country")
                       .order("total DESC")
+
+    usage = Array(@given_ai) + Array(@brought_ai)
+    @top_countries = usage.map { |ai| ai.appearance&.episode&.location&.country }.compact_blank
+                          .tally.sort_by { |_, n| -n }.first(5)
+    @top_climates = usage.filter_map { |ai| climate_band(ai.appearance&.episode&.location) }
+                         .tally.sort_by { |_, n| -n }
+    @notable_survivors = usage.map { |ai| ai.appearance&.survivor }.compact.uniq
+                              .sort_by { |s| s.full_name.to_s }.first(8)
   end
 
   def type
@@ -247,6 +255,17 @@ class ItemsController < ApplicationController
   end
 
   private
+
+  def climate_band(location)
+    lat = location&.latitude
+    return nil if lat.blank?
+    abs = lat.to_f.abs
+    if abs < 23.5 then "Tropical"
+    elsif abs < 35 then "Subtropical"
+    elsif abs < 66.5 then "Temperate"
+    else "Polar / subpolar"
+    end
+  end
 
   # Distinct challenge keys for a set of appearance_items. Normal episodes are
   # one challenge each; every episode of a continuous-story season (or series)

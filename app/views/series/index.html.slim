@@ -6,7 +6,7 @@
 / English member of the hreflang set shared with the es / pt / fr episode guides (EpisodeGuidesHelper).
 - content_for :head, episode_guide_hreflang_tags
 
-= render_jsonld(faq_page_jsonld(faq_qas))
+= render_jsonld(breadcrumb_jsonld([{ name: "Home", path: root_path }, { name: "Series", path: series_index_path }]))
 
 .container.my-4
   .pb-2.mb-4.border-bottom.site-header

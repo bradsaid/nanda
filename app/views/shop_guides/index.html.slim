@@ -1,6 +1,7 @@
 - content_for :title, "Naked and Afraid Gear Guides"
 - content_for :meta_description, "Guides to the knives, fire starters, fishing gear, pots and more used on Naked and Afraid, with the products you can buy and where each was spotted on the show."
 - content_for :canonical_url, shop_guides_url
+= render_jsonld(shop_guides_index_jsonld)
 
 .container.my-4
   nav.small.mb-2

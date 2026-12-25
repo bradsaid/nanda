@@ -447,6 +447,12 @@ module ApplicationHelper
     escaped.html_safe
   end
 
+  # Item names are stored lowercase; titles, headings and meta descriptions show them title-cased.
+  def item_display_name(item_or_name)
+    name = item_or_name.respond_to?(:name) ? item_or_name.name : item_or_name
+    name.to_s.titleize
+  end
+
   def item_icon(item)
     name = item.is_a?(String) ? item : item&.name.to_s
     case name

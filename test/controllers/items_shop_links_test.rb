@@ -34,7 +34,7 @@ class ItemsShopLinksTest < ActionDispatch::IntegrationTest
     end
   end
 
-  test "the shop card sits above the Given and Brought lists and the country table" do
+  test "first-party episode data sits above the shop card" do
     with_products do
       get item_path(@pot)
       body = response.body
@@ -43,7 +43,7 @@ class ItemsShopLinksTest < ActionDispatch::IntegrationTest
       ["Given — Episodes", "Brought — Episodes", "By Country"].each do |heading|
         at = body.index(heading)
         assert at, "#{heading} missing"
-        assert_operator shop, :<, at, "shop card should come before #{heading}"
+        assert_operator at, :<, shop, "#{heading} should come before the shop card"
       end
     end
   end

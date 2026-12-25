@@ -68,19 +68,10 @@ module FranchiseHelper
     safe_join(survivors.map { |s| link_to(s.full_name, survivor_path(s)) }, ", ")
   end
 
-  # FAQPage schema for [{q:, a:, a_html:}]; nil when empty. Link hrefs are made absolute
-  # for the schema (the page itself keeps relative links).
-  def faq_page_jsonld(qas)
-    qas = Array(qas)
-    return nil if qas.empty?
-    {
-      "@context" => "https://schema.org",
-      "@type" => "FAQPage",
-      "mainEntity" => qas.map { |qa|
-        text = (qa[:a_html].presence || qa[:a]).to_s.gsub('href="/', "href=\"#{request.base_url}/")
-        { "@type" => "Question", "name" => qa[:q], "acceptedAnswer" => { "@type" => "Answer", "text" => text } }
-      }
-    }
+  # FAQPage JSON-LD is no longer emitted (Google retired FAQ rich results). Visible
+  # Q&A HTML stays on the page. Kept as a no-op so leftover callers stay safe.
+  def faq_page_jsonld(_qas)
+    nil
   end
 
   # ---------- season pages ----------
@@ -159,15 +150,15 @@ module FranchiseHelper
     truncate_at_word("#{text}. Episode list, cast, air dates and where to watch.", SeoHelper::DESCRIPTION_LIMIT)
   end
 
-  # TVSeries + BreadcrumbList (+ FAQPage when there are Q&As) for a series hub.
-  def series_show_jsonld(series, seasons:, episode_count:, first_air:, qas:)
+  # TVSeries + BreadcrumbList for a series hub. Visible Q&A stays on the page.
+  def series_show_jsonld(series, seasons:, episode_count:, first_air:, qas: nil)
     tv = { "@context" => "https://schema.org", "@type" => "TVSeries", "name" => series.name,
            "url" => canonical_request_url, "numberOfSeasons" => seasons.size, "numberOfEpisodes" => episode_count }
     tv["startDate"] = first_air.to_s if first_air
     tv["description"] = series_synopsis(series) if series_synopsis(series)
     crumbs = breadcrumb_jsonld([{ name: "Home", path: root_path }, { name: "Series", path: series_index_path },
                                 { name: series.name, path: series_path(series) }])
-    [tv, crumbs, faq_page_jsonld(qas)].compact
+    [tv, crumbs]
   end
 
   def series_faq_qas(series, seasons, overview)

@@ -161,7 +161,7 @@ class SitemapsControllerTest < ActionDispatch::IntegrationTest
     assert_equal "2026-12-21", lastmod_of("/privacy_policy")
     assert_equal "2026-11-01", lastmod_of("/terms_of_service")
     assert_equal StaticPagesController::GUIDELINES_UPDATED_ON.iso8601, lastmod_of("/forum/guidelines")
-    assert_equal "2026-11-02", lastmod_of("/about")
+    assert_equal "2026-12-25", lastmod_of("/about")
     assert_equal "2026-10-29", lastmod_of("/podcasts")
   end
 

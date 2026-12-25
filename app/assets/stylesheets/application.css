@@ -1139,7 +1139,22 @@ table.table thead.table-light { background: linear-gradient(to right, #06291a, #
 .shop-product-image img {
   max-width: 100%;
   max-height: 100%;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
+}
+
+/* Reserve space for Raptive / AdThrive units so late-loading ads do not shift content. */
+.adthrive-ad,
+.adthrive-content,
+.raptive-ad-slot,
+[id^="AdThrive_"],
+[class*="adthrive-ad"] {
+  min-height: 90px;
+}
+.adthrive-footer,
+.adthrive-ad.adthrive-sticky {
+  min-height: 50px;
 }
 .shop-product-image .shop-product-placeholder { font-size: 2.25rem; color: #adb5bd; }
 .shop-product-actions {

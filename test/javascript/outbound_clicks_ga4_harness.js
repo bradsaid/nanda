@@ -173,4 +173,14 @@ function gaEvent(tracker) {
   assert(t.beacons.length === 1, "right-click auxclick must be ignored");
 })();
 
+// The same click must not fire two GA4 events if the handler runs twice.
+(function () {
+  const t = loadTracker();
+  const ev = { type: "click", button: 0, timeStamp: 42, target: makeAnchor("https://www.youtube.com/watch?v=abc", "Watch") };
+  t.listeners.click(ev);
+  t.listeners.click(ev);
+  assert(t.beacons.length === 1, "duplicate handler invocation must not double-beacon");
+  assert(t.gtagCalls.length === 1, "duplicate handler invocation must not double-fire GA4");
+})();
+
 console.log("ok");

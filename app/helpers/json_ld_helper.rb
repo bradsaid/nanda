@@ -432,57 +432,35 @@ module JsonLdHelper
       }.compact
     end
 
-    faq = episode_faq_jsonld(episode)
-    schemas << faq if faq
     schemas
   end
 
   # Episodes listed in the season overview's ItemList (3 previews x SEASONS_PER_PAGE seasons).
   EPISODES_OVERVIEW_ITEM_CAP = 24
 
-  # numberOfItems always equals the itemListElement entries emitted. `position_offset:`
-  # shifts `position` for a paginated page (page - 1 pages of EPISODES_OVERVIEW_ITEM_CAP).
+  # Lightweight CollectionPage for the episodes index. The oversized ItemList of
+  # every episode (with PropertyValue extras) is no longer emitted.
   def episodes_index_jsonld(episodes:, season:, location:, episodes_by_season:, episode_counts:, position_offset: 0)
     if location.present?
       loc_name = [location.site, location.region, location.country].compact_blank.join(", ").presence || "Unknown Location"
       name     = "Episodes in #{loc_name}"
       desc     = "Episodes filmed in #{loc_name}."
-      list     = Array(episodes).first(20)
     elsif season.present?
       series_name = season.series&.name || "Naked and Afraid"
       title_txt   = "#{series_name} – Season #{season.number}"
       name        = "#{title_txt} Episodes"
       desc        = "Episodes for #{title_txt}."
-      list        = Array(episodes).first(20)
     else
       name = "Naked and Afraid Episodes"
       desc = "Episode guide organized by season."
-      list = (episodes_by_season || {}).values.flatten.first(EPISODES_OVERVIEW_ITEM_CAP)
-    end
-
-    items = list.each_with_index.map do |ep, i|
-      props = [
-        ep.season&.series&.name && { "@type" => "PropertyValue", "name" => "Series",   "value" => ep.season.series.name },
-        ep.season&.number       && { "@type" => "PropertyValue", "name" => "Season",   "value" => ep.season.number },
-        ep.number_in_season     && { "@type" => "PropertyValue", "name" => "Episode",  "value" => ep.number_in_season },
-        ep.air_date             && { "@type" => "PropertyValue", "name" => "Air Date", "value" => ep.air_date.strftime("%Y-%m-%d") }
-      ].compact
-      {
-        "@type"    => "ListItem",
-        "position" => position_offset + i + 1,
-        "url"      => "#{request.base_url}#{episode_path(ep)}",
-        "name"     => (ep.title.presence || "Episode ##{ep.number_in_season || ep.id}"),
-        "additionalProperty" => props
-      }
     end
 
     {
       "@context" => "https://schema.org",
-      "@type" => "ItemList",
+      "@type" => "CollectionPage",
       "name" => name,
       "description" => desc,
-      "numberOfItems" => items.size,
-      "itemListElement" => items
+      "url" => canonical_request_url
     }
   end
 
@@ -534,21 +512,21 @@ module JsonLdHelper
   # This is the one place that decides; the Offer branch switches on by itself as soon as a
   # verified price is added to the catalog.
   def item_primary_jsonld(item:, props:, subject_of:)
-    description = "#{item.name} appearances across Naked and Afraid episodes."
+    description = "#{item_display_name(item)} appearances across Naked and Afraid episodes."
     offer = item_offer_jsonld(item)
     if offer
       return {
         "@context" => "https://schema.org", "@type" => "Product",
-        "name" => item.name.to_s, "category" => item.item_type.presence,
+        "name" => item_display_name(item), "category" => item.item_type.presence,
         "url" => canonical_request_url, "description" => description,
         "offers" => offer, "additionalProperty" => props, "subjectOf" => subject_of
       }.compact
     end
     {
       "@context" => "https://schema.org", "@type" => "ItemPage",
-      "name" => item.name.to_s, "url" => canonical_request_url, "description" => description,
+      "name" => item_display_name(item), "url" => canonical_request_url, "description" => description,
       "keywords" => item.item_type.presence, "inLanguage" => "en",
-      "about" => { "@type" => "Thing", "name" => item.name.to_s, "description" => description, "subjectOf" => subject_of }
+      "about" => { "@type" => "Thing", "name" => item_display_name(item), "description" => description, "subjectOf" => subject_of }
     }.compact
   end
 
@@ -601,7 +579,7 @@ module JsonLdHelper
     breadcrumb = breadcrumb_jsonld([
       { name: "Home",  path: root_path },
       { name: "Items", path: items_path },
-      { name: item.name.to_s, path: item_path(item) }
+      { name: item_display_name(item), path: item_path(item) }
     ])
     [product, breadcrumb]
   end
@@ -621,15 +599,12 @@ module JsonLdHelper
     }
   end
 
-  def locations_index_jsonld(countries_count_hash)
-    countries = (countries_count_hash || {}).map do |name, total|
-      { "@type" => "Place", "name" => name, "description" => "#{total} episodes filmed" }
-    end
+  def locations_index_jsonld(_countries_count_hash = nil)
     {
       "@context" => "https://schema.org", "@type" => "CollectionPage",
       "name" => "Naked and Afraid Locations",
       "description" => "Map and country breakdown of filming locations across all episodes.",
-      "url" => canonical_request_url, "hasPart" => countries
+      "url" => canonical_request_url
     }
   end
 
@@ -713,34 +688,14 @@ module JsonLdHelper
     schemas
   end
 
-  # Lists the survivors on the page being rendered (all of them, not just the top few), with
-  # `position` continuing from the page's offset (Kaminari's offset_value) so page 2 starts
-  # at 49. numberOfItems is the number of entries emitted.
-  def survivors_index_jsonld(survivors:, top_survivors: nil)
-    list   = Array(survivors)
-    offset = survivors.respond_to?(:offset_value) ? survivors.offset_value.to_i : 0
-    items = list.each_with_index.map do |s, i|
-      total     = s.respond_to?(:episodes_total_count)     ? s.episodes_total_count.to_i     : s.appearances.select(:episode_id).distinct.count
-      collapsed = s.respond_to?(:episodes_collapsed_count) ? s.episodes_collapsed_count.to_i : total
-      img = (absolute_blob_url(s.avatar) if s.respond_to?(:avatar))
-      person = {
-        "@type" => "Person",
-        "name"  => s.try(:full_name) || s.try(:name) || "Survivor ##{s.id}",
-        "url"   => "#{request.base_url}#{survivor_path(s)}",
-        "additionalProperty" => [
-          { "@type" => "PropertyValue", "name" => "Episodes (total)", "value" => total },
-          { "@type" => "PropertyValue", "name" => "Challenges",       "value" => collapsed }
-        ]
-      }
-      person["image"] = img if img
-      { "@type" => "ListItem", "position" => offset + i + 1,
-        "url" => person["url"], "name" => person["name"], "item" => person }
-    end
+  # Lightweight CollectionPage for /survivors. The oversized ItemList of Person
+  # records with PropertyValue extras is no longer emitted.
+  def survivors_index_jsonld(survivors: nil, top_survivors: nil)
     {
-      "@context" => "https://schema.org", "@type" => "ItemList",
+      "@context" => "https://schema.org", "@type" => "CollectionPage",
       "name" => "Naked and Afraid Survivors",
-      "numberOfItems" => items.size,
-      "itemListElement" => items
+      "description" => "Browse Naked and Afraid survivors with episode counts, challenges, items brought/given, and profiles.",
+      "url" => canonical_request_url
     }
   end
 
@@ -805,8 +760,6 @@ module JsonLdHelper
       }.compact
     end
 
-    faq = survivor_faq_jsonld(survivor)
-    schemas << faq if faq
     schemas
   end
 
@@ -908,24 +861,6 @@ module JsonLdHelper
     qas
   end
 
-  # Assembles a FAQPage schema from dynamically-derived Q&As about a survivor.
-  # Google reduced FAQ rich-result surfacing in 2023, but the schema remains
-  # valid and gives crawlers stronger semantic hints about the page content.
-  def survivor_faq_jsonld(survivor)
-    qas = survivor_faq_qas(survivor)
-    return nil if qas.empty?
-    {
-      "@context" => "https://schema.org",
-      "@type" => "FAQPage",
-      "mainEntity" => qas.map { |qa|
-        text = qa[:a_html].presence || qa[:a]
-        { "@type" => "Question",
-          "name" => qa[:q],
-          "acceptedAnswer" => { "@type" => "Answer", "text" => text.to_s } }
-      }
-    }
-  end
-
   # Q&A pairs for an episode — location, air date, cast, and season context.
   def episode_faq_qas(episode)
     ep_label = episode.title.presence || "Episode #{episode.number_in_season || episode.id}"
@@ -958,21 +893,6 @@ module JsonLdHelper
     end
 
     qas
-  end
-
-  # FAQPage schema for an episode.
-  def episode_faq_jsonld(episode)
-    qas = episode_faq_qas(episode)
-    return nil if qas.empty?
-    {
-      "@context" => "https://schema.org",
-      "@type" => "FAQPage",
-      "mainEntity" => qas.map { |qa|
-        { "@type" => "Question",
-          "name" => qa[:q],
-          "acceptedAnswer" => { "@type" => "Answer", "text" => qa[:a] } }
-      }
-    }
   end
 
   def about_jsonld(name:, description:)
@@ -1034,6 +954,10 @@ module JsonLdHelper
           "userInteractionCount" => topic.views_count.to_i }
       ]
     }
+    if opening_post.images.attached?
+      image_url = absolute_blob_url(opening_post.images.first)
+      posting["image"] = image_url if image_url
+    end
 
     comments = Array(replies).first(10).filter_map do |post|
       text = meta_excerpt(html_of.(post), limit: 5000)
@@ -1051,5 +975,93 @@ module JsonLdHelper
     end
     posting["comment"] = comments if comments.any?
     posting
+  end
+
+  def forum_topic_breadcrumb_jsonld(topic)
+    breadcrumb_jsonld([
+      { name: "Home", path: root_path },
+      { name: "Forum", path: forum_path },
+      { name: topic.title.to_s, path: forum_topic_path(topic) }
+    ])
+  end
+
+  def forum_index_jsonld
+    [
+      { "@context" => "https://schema.org", "@type" => "CollectionPage",
+        "name" => "Naked & Afraid Fan Forum",
+        "description" => "Fan discussion for Naked and Afraid: episode reactions, survivor threads, item talk, and more.",
+        "url" => canonical_request_url },
+      breadcrumb_jsonld([
+        { name: "Home", path: root_path },
+        { name: "Forum", path: forum_path }
+      ])
+    ]
+  end
+
+  # ProfilePage for a public forum member. Only public profile fields.
+  def forum_profile_jsonld(user:, posts_count:, topics_count:, member_since:)
+    url = "#{request.base_url}#{forum_profile_path(username: user.username)}"
+    person = {
+      "@type" => "Person",
+      "name" => forum_user_display(user),
+      "url" => url
+    }
+    if user.avatar.attached?
+      image_url = absolute_blob_url(user.avatar)
+      person["image"] = image_url if image_url
+    end
+    person["description"] = meta_excerpt(user.bio.to_s) if user.bio.present?
+    {
+      "@context" => "https://schema.org",
+      "@type" => "ProfilePage",
+      "name" => "#{user.username} — Forum profile",
+      "url" => url,
+      "dateCreated" => member_since.iso8601,
+      "mainEntity" => person,
+      "interactionStatistic" => [
+        { "@type" => "InteractionCounter", "interactionType" => "https://schema.org/WriteAction",
+          "userInteractionCount" => posts_count.to_i }
+      ]
+    }
+  end
+
+  def shop_index_jsonld
+    [
+      { "@context" => "https://schema.org", "@type" => "CollectionPage",
+        "name" => "Shop Naked and Afraid Gear",
+        "description" => "Gear from Naked and Afraid, or the closest buyable match, with where each connection was found.",
+        "url" => canonical_request_url },
+      breadcrumb_jsonld([
+        { name: "Home", path: root_path },
+        { name: "Shop", path: shop_path }
+      ])
+    ]
+  end
+
+  def shop_guides_index_jsonld
+    [
+      { "@context" => "https://schema.org", "@type" => "CollectionPage",
+        "name" => "Naked and Afraid Gear Guides",
+        "url" => canonical_request_url },
+      breadcrumb_jsonld([
+        { name: "Home", path: root_path },
+        { name: "Shop", path: shop_path },
+        { name: "Guides", path: shop_guides_path }
+      ])
+    ]
+  end
+
+  def shop_guide_jsonld(guide)
+    [
+      { "@context" => "https://schema.org", "@type" => "CollectionPage",
+        "name" => guide.title, "description" => guide.description,
+        "url" => canonical_request_url },
+      breadcrumb_jsonld([
+        { name: "Home", path: root_path },
+        { name: "Shop", path: shop_path },
+        { name: "Guides", path: shop_guides_path },
+        { name: guide.heading, path: shop_guide_path(guide.slug) }
+      ])
+    ]
   end
 end

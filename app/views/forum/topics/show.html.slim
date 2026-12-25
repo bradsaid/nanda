@@ -5,8 +5,11 @@
 - thread_desc = meta_excerpt(@opening_post_text).presence || "Discussion on the Naked & Afraid fan forum."
 - content_for :meta_description, paginated_description(thread_desc, list_page)
 / DiscussionForumPosting for public threads, page one only (the opening post is not on the later pages).
+- crumbs = forum_topic_breadcrumb_jsonld(@topic)
 - if forum_enabled? && list_page == 1 && (opening_post = @posts.find { |post| post.id == @opening_post_id })
-  = render_jsonld(forum_topic_jsonld(topic: @topic, opening_post: opening_post, replies: @posts.reject { |post| post.id == @opening_post_id }, reply_count: [ @posts.total_count - 1, 0 ].max))
+  = render_jsonld([forum_topic_jsonld(topic: @topic, opening_post: opening_post, replies: @posts.reject { |post| post.id == @opening_post_id }, reply_count: [ @posts.total_count - 1, 0 ].max), crumbs])
+- else
+  = render_jsonld(crumbs)
 / ===== end SEO =====
 
 .pb-2.mb-3.border-bottom.site-header
@@ -15,10 +18,10 @@
     span.mx-1 &raquo;
     span = @topic.title
   .d-flex.align-items-center.justify-content-between.flex-wrap.gap-3
-    h1.h3.mb-0.logo
+    .d-flex.align-items-center.gap-2.flex-wrap
       - if @topic.pinned?
-        span.badge.text-bg-warning.me-2 pinned
-      = @topic.title
+        span.badge.text-bg-warning pinned
+      h1.h3.mb-0.logo = @topic.title
     .d-flex.gap-2.flex-wrap
       - if logged_in? && current_user.email_verified?
         - if forum_subscribed?(@topic)
@@ -69,7 +72,7 @@
               / posts may already hold such an attachment.
               - if img.blob&.variable?
                 = link_to url_for(img), target: "_blank", rel: "noopener"
-                  = image_tag img.variant(resize_to_limit: [400, 400]), class: "rounded border", loading: "lazy"
+                  = image_tag img.variant(resize_to_limit: [400, 400]), alt: "Image attached to this post", width: 400, height: 400, class: "rounded border", loading: "lazy", decoding: "async"
               - elsif img.blob
                 = link_to img.blob.filename.to_s, url_for(img), target: "_blank", rel: "noopener", class: "small"
 

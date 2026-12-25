@@ -9,7 +9,9 @@
     - shelf.groups.each do |group|
       .px-3.pt-3.d-flex.flex-wrap.align-items-baseline.justify-content-between
         .fw-semibold.shop-shelf-item
-          = link_to "#{item_icon(group.item)} #{group.item.name}", item_path(group.item, item_params), class: "text-decoration-none"
+          = link_to item_path(group.item, item_params), class: "text-decoration-none" do
+            span.me-1 aria-hidden="true" = item_icon(group.item)
+            = item_display_name(group.item)
         - if group.hidden.positive?
           small.text-muted
             = "Showing #{group.entries.size} of #{group.total} · "

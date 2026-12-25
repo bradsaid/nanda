@@ -67,12 +67,14 @@ class PageTitlesHelperTest < ActionView::TestCase
   end
 
   test "item titles, with and without a country filter" do
-    assert_equal "pot – Naked and Afraid Item", item_page_title("pot")
-    assert_equal "pot – Naked and Afraid Item — in Panama", item_page_title("pot", country: "Panama")
+    assert_equal "Pot on Naked and Afraid: Episodes, Survivalists & Stats", item_page_title("pot")
+    assert_equal "Machete on Naked and Afraid: Episodes, Survivalists & Stats", item_page_title("machete")
+    assert_includes item_page_title("pot", country: "Panama"), "Pot"
+    assert_includes item_page_title("pot", country: "Panama"), "Panama"
     t = item_page_title("collapsible titanium cooking pot", country: "Saint Vincent and the Grenadines")
     assert_fits t
     # the item name is the key entity: when the country cannot fit it is dropped, never the item
-    assert_includes t, "collapsible titanium cooking pot"
+    assert_includes t.downcase, "collapsible titanium cooking pot"
     assert_fits item_page_title(LONG)
     assert_fits item_page_title(LONG, country: LONG)
     assert_includes item_page_title("Machete", country: "Saint Vincent and the Grenadines"), "Machete"

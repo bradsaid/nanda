@@ -54,7 +54,7 @@ section.mb-4.guide-intro
               td data-label=landing_t(:table_episodes) = s.episode_count
               td data-label=landing_t(:table_places) = s.places.join(", ").presence || "—"
 
-/ ===== FAQ (visible text matches the FAQPage JSON-LD) =====
+/ ===== FAQ (visible Q&A; FAQPage JSON-LD is no longer emitted) =====
 section.card.shadow-sm.mb-4 aria-labelledby="guide-faq-heading"
   .card-header
     h2#guide-faq-heading.h6.mb-0 = landing_t(:faq_heading)

@@ -7,7 +7,7 @@ class SeriesHubPageTest < ActionDispatch::IntegrationTest
   def description = css_select('head meta[name="description"]').first["content"]
   def json_ld = css_select('script[type="application/ld+json"]').flat_map { |n| p = JSON.parse(n.text); p.is_a?(Array) ? p : [ p ] }
   def schema(type) = json_ld.find { |s| s["@type"] == type }
-  def answers = schema("FAQPage")["mainEntity"].to_h { |q| [ q["name"], CGI.unescapeHTML(ActionController::Base.helpers.strip_tags(q["acceptedAnswer"]["text"])).squish ] }
+  def answers = css_select(".faq-item").to_h { |n| [ n.at_css("h3").text.strip, n.at_css("p").text.squish ] }
 
   LONG_SYNOPSIS = ("The castaways wake up on a remote island and quickly discover that finding water is harder than they thought. " * 3).strip.freeze
 
@@ -43,8 +43,9 @@ class SeriesHubPageTest < ActionDispatch::IntegrationTest
     assert_operator title.length, :<=, 65
   end
 
-  test "Q&A is visible and the FAQPage JSON-LD parses with the same questions and answers" do
+  test "Q&A is visible and FAQPage JSON-LD is no longer emitted" do
     get series_path(@series)
+    assert_nil schema("FAQPage")
     qa = answers
     assert_equal "Naked and Afraid Shipwrecked premiered on July 22, 2022 with “Abandon Ship”.", qa["When did Naked and Afraid Shipwrecked premiere?"]
     assert_equal "Naked and Afraid Shipwrecked has 2 episodes, aired from July 22, 2022 to July 29, 2022.", qa["How many episodes are in Naked and Afraid Shipwrecked?"]

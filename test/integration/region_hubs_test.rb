@@ -54,15 +54,15 @@ class RegionHubsTest < ActionDispatch::IntegrationTest
     assert_not_includes titles, "Not Yet Aired"
   end
 
-  test "FAQ is answered from the data, visible, and matches the FAQPage JSON-LD" do
+  test "FAQ is answered from the data, visible, and FAQPage JSON-LD is gone" do
     get "/episodes/by_region/africa"
-    faq = json_ld.find { |n| n["@type"] == "FAQPage" }
-    qa = faq["mainEntity"].to_h { |q| [q["name"], q["acceptedAnswer"]["text"]] }
-    where = ActionController::Base.helpers.strip_tags(qa["Where in Africa was Naked and Afraid filmed?"])
+    assert_nil json_ld.find { |n| n["@type"] == "FAQPage" }
+    qa = css_select("details").to_h { |n| [ n.at_css("summary").text.strip, n.at_css("p")&.inner_html.to_s ] }
+    where = ActionController::Base.helpers.strip_tags(qa["Where in Africa was Naked and Afraid filmed?"]).squish
     assert_equal "Our database has episodes filmed in Namibia (3 episodes), South Africa (1 episode).", where
-    assert_match(%r{<a href="/episodes/by_country/namibia">Namibia</a>}, qa["Where in Africa was Naked and Afraid filmed?"])
-    assert_equal "4 episodes in our database were filmed in Africa.", qa["How many Naked and Afraid episodes were filmed in Africa?"]
-    assert_equal "Namibia has the most, with 3 episodes.", qa["Which place in Africa has the most Naked and Afraid episodes?"]
+    assert_match(%r{href="/episodes/by_country/namibia"}, qa["Where in Africa was Naked and Afraid filmed?"])
+    assert_equal "4 episodes in our database were filmed in Africa.", ActionController::Base.helpers.strip_tags(qa["How many Naked and Afraid episodes were filmed in Africa?"]).squish
+    assert_equal "Namibia has the most, with 3 episodes.", ActionController::Base.helpers.strip_tags(qa["Which place in Africa has the most Naked and Afraid episodes?"]).squish
     qa.each_key { |q| assert_select "details summary", text: q }
   end
 

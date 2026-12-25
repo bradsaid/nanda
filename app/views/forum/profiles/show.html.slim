@@ -3,6 +3,7 @@
 - profile_intro = "#{@user.username} joined the Naked & Afraid fan forum in #{@member_since.strftime('%B %Y')} and has written #{pluralize(@posts_count, 'post')} and started #{pluralize(@topics_count, 'topic')}."
 - profile_bio   = meta_excerpt(@user.bio.to_s)
 - content_for :meta_description, truncate_at_word([ profile_intro, profile_bio ].compact_blank.join(" "), SeoHelper::DESCRIPTION_LIMIT)
+= render_jsonld([forum_profile_jsonld(user: @user, posts_count: @posts_count, topics_count: @topics_count, member_since: @member_since), breadcrumb_jsonld([{ name: "Home", path: root_path }, { name: "Forum", path: forum_path }, { name: @user.username, path: forum_profile_path(username: @user.username) }])])
 
 .pb-2.mb-4.border-bottom.site-header
   nav.small.mb-1
@@ -11,7 +12,7 @@
     span = @user.username
   .d-flex.align-items-center.gap-3.flex-wrap
     - if @user.avatar.attached?
-      = image_tag @user.avatar.variant(resize_to_limit: [96, 96]), loading: "eager", class: "rounded-circle border", style: "width:64px;height:64px;object-fit:cover;"
+      = image_tag @user.avatar.variant(resize_to_limit: [96, 96]), alt: @user.username, width: 64, height: 64, loading: "eager", decoding: "async", class: "rounded-circle border", style: "width:64px;height:64px;object-fit:cover;"
     .d-flex.flex-column
       .d-flex.align-items-center.gap-2
         h1.h3.mb-0.logo = @user.username

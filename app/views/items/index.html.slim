@@ -10,7 +10,7 @@
 - content_for :og_title, "Naked and Afraid Items"
 - content_for :og_description, "Complete list of Naked and Afraid items — brought, given, rarest, by type, and by country."
 
-= render_jsonld(items_index_jsonld)
+= render_jsonld([items_index_jsonld, breadcrumb_jsonld([{ name: "Home", path: root_path }, { name: "Items", path: items_path }])])
 / ===== end SEO =====
 
 .container.my-5
@@ -52,6 +52,7 @@
 
   / ===== Shop cards: the matching items when searching, else the most-brought gear =====
   - if @shop_shelf && !@shop_shelf.empty?
+    = render "shop/disclosure"
     = render "shop/shelf", shelf: @shop_shelf, links: @shop_links, heading: (@q.present? ? "Shop \"#{@q}\"" : "Gear You Can Buy")
 
   / ===== Top Lists (Adjusted totals) — hidden when searching =====

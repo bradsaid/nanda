@@ -78,7 +78,7 @@
                 - flag = country_flag_url(country, size: 80)
                 - outline = country_outline_url(country, width: 160)
                 - if flag
-                  = image_tag flag, alt: country_flag_alt(country), width: 40, height: 30, class: "shadow-sm rounded", style: "object-fit: cover; flex-shrink: 0;"
+                  = image_tag flag, alt: country_flag_alt(country), width: 40, height: 30, loading: "lazy", decoding: "async", class: "shadow-sm rounded", style: "object-fit: cover; flex-shrink: 0;"
                 - else
                   span.fs-3(aria-hidden="true") 📍
                 .flex-grow-1
@@ -90,7 +90,7 @@
                     - parts << site if site
                     = safe_join(parts, " • ")
                 - if outline
-                  = image_tag outline, alt: "#{country} outline", class: "flex-shrink-0", style: "max-height: 50px; max-width: 60px; object-fit: contain;"
+                  = image_tag outline, alt: "#{country} outline", width: 60, height: 50, loading: "lazy", decoding: "async", class: "flex-shrink-0", style: "max-height: 50px; max-width: 60px; object-fit: contain;"
       - if meta_cards.include?(:air_date)
         .col-md-4
           .card.shadow-sm.h-100
@@ -202,7 +202,7 @@
                 td data-label="Name"
                   .d-flex.align-items-center.gap-2
                     = link_to survivor_path(s), class: "flex-shrink-0" do
-                      = image_tag avatar_src(s, name: s.full_name, variant: :chip), alt: s.full_name, loading: "lazy", class: "rounded-circle border", width: 40, height: 40, style: "object-fit: cover;"
+                      = image_tag avatar_src(s, name: s.full_name, variant: :chip), alt: s.full_name, loading: "lazy", decoding: "async", class: "rounded-circle border", width: 40, height: 40, style: "object-fit: cover;"
                     div
                       = link_to(s.full_name, survivor_path(s), class: "link-primary fw-medium")
                       - if row[:appearance].partner_replacement
@@ -414,7 +414,7 @@
                   - if re_loc
                     .small.text-muted = re_loc
 
-  / ===== FAQ (visible content backing the FAQPage schema) =====
+  / ===== FAQ (visible Q&A; FAQPage JSON-LD is no longer emitted) =====
   - ep_faq_qas = episode_faq_qas(@episode)
   - if ep_faq_qas.any?
     section.card.shadow-sm.mt-4 aria-labelledby="ep-faq-heading"
@@ -435,6 +435,7 @@
     details.mt-4.episode-gear
       summary.fw-semibold.text-muted.small.py-2 = "Gear used in this episode (#{gear_count} #{'product'.pluralize(gear_count)}, affiliate links)"
       .mt-2
+        = render "shop/disclosure"
         = render "shop/shelf", shelf: @shop_shelf, links: @shop_links, heading: "Shop the Gear From This Episode", dom_id: "episode-shop"
 
   / ===== Author byline (E-A-T) =====

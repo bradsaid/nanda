@@ -99,11 +99,7 @@ module LatestSeasonsHelper
         { name: "Home", path: root_path },
         { name: "Seasons", path: seasons_path },
         { name: "Latest season", path: latest_seasons_path }
-      ]),
-      { "@context" => "https://schema.org", "@type" => "FAQPage",
-        "mainEntity" => qas.map { |qa|
-          { "@type" => "Question", "name" => qa[:q],
-            "acceptedAnswer" => { "@type" => "Answer", "text" => (qa[:a_html].presence || qa[:a]).to_s } } } }
+      ])
     ]
   end
 end

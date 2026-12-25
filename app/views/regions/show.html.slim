@@ -60,7 +60,7 @@ section.mb-4 aria-labelledby="region-places-heading"
               td data-label="Aired" = ep.air_date.strftime("%b %-d, %Y")
               td data-label="Location" = [ep.location&.country, ep.location&.region, ep.location&.site].compact_blank.join(", ")
 
-/ ===== FAQ (visible content backing the FAQPage schema) =====
+/ ===== FAQ (visible Q&A; FAQPage JSON-LD is no longer emitted) =====
 section.card.shadow-sm.mb-4 aria-labelledby="region-faq-heading"
   .card-header
     h2#region-faq-heading.h6.mb-0 Frequently Asked Questions

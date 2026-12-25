@@ -32,7 +32,7 @@ p.text-muted.latest-note We add every new season and episode as soon as it is an
         - if (loc = [nxt.location&.country, nxt.location&.region, nxt.location&.site].compact_blank.join(", ")).present?
           span.text-muted.ms-2 = "· #{loc}"
 
-/ ===== Quick answers (visible content backing the FAQPage schema) =====
+/ ===== Quick answers (visible Q&A; FAQPage JSON-LD is no longer emitted) =====
 section.card.shadow-sm.mb-4 aria-labelledby="latest-faq-heading"
   .card-header
     h2#latest-faq-heading.h6.mb-0 Quick answers

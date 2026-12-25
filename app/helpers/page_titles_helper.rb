@@ -27,15 +27,20 @@ module PageTitlesHelper
   end
 
   # `country` is the ?country= filter, when there is one.
+  # Item names are stored lowercase; titles always title-case them.
   def item_page_title(name, country: nil)
+    display = name.to_s.titleize
     if country.present?
-      fitted_title("#{name} – Naked and Afraid Item — in #{country}",
-                 "#{name} – Naked and Afraid Item in #{country}",
-                 "#{name} in #{country} – Naked and Afraid",
-                 "#{name} in #{country}",
-                 name)
+      fitted_title("#{display} in #{country} on Naked and Afraid: Episodes & Stats",
+                 "#{display} in #{country} on Naked and Afraid",
+                 "#{display} in #{country} – Naked and Afraid",
+                 "#{display} in #{country}",
+                 display)
     else
-      fitted_title("#{name} – Naked and Afraid Item", "#{name} – Naked and Afraid", name)
+      fitted_title("#{display} on Naked and Afraid: Episodes, Survivalists & Stats",
+                 "#{display} on Naked and Afraid: Episodes & Stats",
+                 "#{display} on Naked and Afraid",
+                 display)
     end
   end
 

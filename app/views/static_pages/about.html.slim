@@ -1,6 +1,6 @@
 / ===== SEO: About =====
 - page_title = "About – Naked & Afraid Fan Wiki"
-- page_desc  = "Learn more about this Naked & Afraid fan site, its purpose, and how to use it."
+- page_desc  = "Who maintains this Naked and Afraid fan database, how episode, item and PSR data is compiled, and how to send corrections."
 
 - content_for :title, page_title
 - content_for :meta_description, page_desc
@@ -26,9 +26,19 @@
       == "Spot a mistake or have a comment? "
       = link_to "Use the contact form", contact_path
 
-  .card.shadow-sm
+  .card.shadow-sm.mb-4
     .card-header
-      h2.h5.mb-0 The Mission
+      h2.h5.mb-0 Who maintains this database
+    .card-body
+      p.text-muted
+        | This site is maintained by Brad Said, the independent fan curator named on episode and survivor pages. The Naked and Afraid Fan Database team / site operator compiles the public record; no other personal name is published here.
+
+      p.text-muted.mb-0
+        | The database is independent of Discovery Communications and the show's producers. Coverage is limited to the U.S. editions of the franchise.
+
+  .card.shadow-sm.mb-4
+    .card-header
+      h2.h5.mb-0 How episode, item and PSR data is compiled
     .card-body
       p.lead.text-muted
         | This site is an independent fan-built database for Naked and Afraid. It serves as a searchable record of the survivalists, episodes, locations, and items that make up the franchise.
@@ -37,26 +47,48 @@
         | Coverage spans the original Naked and Afraid alongside every U.S. spinoff in the family: XL, Solo, Alone, Savage, Castaways, Last One Standing, Apocalypse, and Global Showdown. Each episode is catalogued with its air date, filming location, participants, what they brought or were given, what they hunted or foraged, and how the challenge played out.
 
       p.text-muted
-        | The site focuses on the U.S. editions of the franchise. Coverage of international versions — Naked and Afraid Brasil, the European adaptations, and the Indian series — sits outside the current scope.
+        | All data is gathered first-hand by watching the episodes themselves, not aggregated from third-party sources. Per-episode details like animals hunted, plants foraged, medical emergencies, ending PSR scores, days survived, and bushcraft builds are logged from the broadcast, cross-checked against on-camera dialogue, and linked back to the survivalist and location records they belong to.
 
-      p.text-muted
-        | All data is gathered first-hand by watching the episodes themselves, not aggregated from third-party sources. The goal is to give long-time fans reliable, granular answers to the questions the show inspires: which survivalist has logged the most days in the wild, how a given item has performed across challenges, how locations compare across seasons, and how the various series connect over time.
+      p.text-muted.mb-0
+        | New entries are added and existing ones enriched as each new episode airs. The "Last updated" date on an episode or survivor page follows that record's own data, and is not bumped by a template or deploy change.
 
-      p.text-muted
-        | New entries are added and existing ones enriched as each new episode airs. Per-episode details like animals hunted, plants foraged, medical emergencies, ending PSR scores, days survived, and bushcraft builds are logged from the broadcast, cross-checked against on-camera dialogue, and linked back to the survivalist and location records they belong to.
-
-      p.text-muted
-        | The site also highlights what the survivalists are doing outside the show: their books, podcasts, survival schools, knife shops, and other ventures. Promoting their work alongside their on-screen accomplishments is part of what this database is for.
-
+  .card.shadow-sm.mb-4
+    .card-header
+      h2.h5.mb-0 How to submit corrections
+    .card-body
       p.text-muted
         | If you spot an error, want to flag a missing detail, or have a question, please
         = " "
         = link_to "use the contact form", contact_path
-        | .
+        | . Include the episode, survivalist or item name and what the broadcast shows, so the record can be checked against the episode.
+
+      p.text-muted.mb-0
+        | Survivor pages also accept a correction note from the page itself. Corrections are reviewed against the episode before the public record is changed.
+
+  .card.shadow-sm.mb-4
+    .card-header
+      h2.h5.mb-0 Amazon Associates and affiliate disclosure
+    .card-body
+      p.text-muted
+        | As an Amazon Associate I earn from qualifying purchases. Links to Amazon on this site, including the Shop and gear guides, are affiliate links: if you buy through one, we may earn a commission at no extra cost to you. Links to other stores are provided for convenience.
+
+      p.text-muted.mb-0
+        | Product photos and listings belong to their stores. Prices and availability change, so check the store page before you buy. Affiliate cards sit below the first-party episode, item and survivalist data on those pages.
+
+  .card.shadow-sm
+    .card-header
+      h2.h5.mb-0 The Mission
+    .card-body
+      p.text-muted
+        | The site focuses on the U.S. editions of the franchise. Coverage of international versions — Naked and Afraid Brasil, the European adaptations, and the Indian series — sits outside the current scope.
+
+      p.text-muted
+        | The goal is to give long-time fans reliable, granular answers to the questions the show inspires: which survivalist has logged the most days in the wild, how a given item has performed across challenges, how locations compare across seasons, and how the various series connect over time.
+
+      p.text-muted
+        | The site also highlights what the survivalists are doing outside the show: their books, podcasts, survival schools, knife shops, and other ventures. Promoting their work alongside their on-screen accomplishments is part of what this database is for.
 
       hr.my-3
       p.text-muted.small.mb-0
         em
           | This is an independent fan-created database. "Naked and Afraid" is a registered trademark of Discovery Communications, LLC. This site is not affiliated with, endorsed by, or sponsored by Discovery Communications or the show's producers. All show data was gathered directly from watching the episodes.
-
-

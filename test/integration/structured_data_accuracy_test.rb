@@ -48,25 +48,24 @@ class StructuredDataAccuracyTest < ActionDispatch::IntegrationTest
     assert_equal (first_position...(first_position + items.size)).to_a, items.map { |i| i["position"] }
   end
 
-  test "/survivors ItemList lists the page's survivors and numberOfItems equals them" do
+  test "/survivors emits CollectionPage and BreadcrumbList, not an ItemList" do
     (1..10).each { |i| Survivor.create!(full_name: format("List %02d Person", i)) }
     get survivors_path
-    list = schema("ItemList")
-    assert_item_list_consistent(list)
-    assert_equal Survivor.count, list["numberOfItems"] # fewer than a page: all of them, not just 6
-    assert_operator list["numberOfItems"], :>, 6
+    assert_equal "CollectionPage", schema("CollectionPage")["@type"]
+    assert schema("BreadcrumbList")
+    assert_nil schema("ItemList")
   end
 
-  test "/survivors page 2 positions continue from the page offset" do
+  test "/survivors page 2 still uses CollectionPage structured data" do
     (1..(SurvivorsController::PER_PAGE + 5)).each { |i| Survivor.create!(full_name: format("Offset %03d Person", i)) }
     get survivors_path(page: 2)
     assert_response :success
-    list = schema("ItemList")
-    assert_item_list_consistent(list, first_position: SurvivorsController::PER_PAGE + 1)
-    assert_equal Survivor.count - SurvivorsController::PER_PAGE, list["numberOfItems"]
+    assert schema("CollectionPage")
+    assert schema("BreadcrumbList")
+    assert_nil schema("ItemList")
   end
 
-  test "/episodes ItemList numberOfItems equals the entries emitted" do
+  test "/episodes emits CollectionPage and BreadcrumbList, not an ItemList" do
     series = Series.create!(name: "Counted XL")
     5.times do |n|
       season = Season.create!(series: series, number: n + 1, year: 2010 + n)
@@ -74,9 +73,9 @@ class StructuredDataAccuracyTest < ActionDispatch::IntegrationTest
     end
     get episodes_path
     assert_response :success
-    list = json_ld.find { |s| s["@type"] == "ItemList" }
-    assert_item_list_consistent(list)
-    assert_operator Episode.count, :>, list["numberOfItems"]
+    assert json_ld.find { |s| s["@type"] == "CollectionPage" }
+    assert json_ld.find { |s| s["@type"] == "BreadcrumbList" }
+    assert_nil json_ld.find { |s| s["@type"] == "ItemList" }
   end
 
   test "/episodes/by_country ItemList is the current page's episodes" do

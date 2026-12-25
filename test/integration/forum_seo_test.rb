@@ -24,12 +24,14 @@ class ForumSeoTest < ActionDispatch::IntegrationTest
     get forum_topic_path(topic)
     assert_response :success
     # The raw page can never be broken out of by user text.
-    assert_equal 1, css_select('script[type="application/ld+json"]').size
+    assert_operator css_select('script[type="application/ld+json"]').size, :>=, 1
+    assert json_ld.any? { |s| s["@type"] == "BreadcrumbList" }
     refute_match %r{</script>x}, response.body
     posting = schema("DiscussionForumPosting")
     assert_equal "Best </script> knife? & why", posting["headline"]
     assert_equal "My first post about knives </script>x. Mail me at for more.", posting["text"]
-    assert_no_match(/secret@example\.com/, css_select('script[type="application/ld+json"]').first.text)
+    ld_blob = css_select('script[type="application/ld+json"]').map(&:text).join
+    assert_no_match(/secret@example\.com/, ld_blob)
     assert_no_match(/secret@example\.com/, css_select('meta[name="description"]').first["content"])
     assert_equal "alice", posting["author"]["name"]
     assert_equal "http://www.example.com/forum/users/alice", posting["author"]["url"]
@@ -44,7 +46,7 @@ class ForumSeoTest < ActionDispatch::IntegrationTest
     assert_equal "Comment", posting["comment"].first["@type"]
     assert_equal "bob", posting["comment"].first["author"]["name"]
     assert Time.iso8601(posting["datePublished"]) <= Time.iso8601(posting["dateModified"])
-    ld_text = css_select('script[type="application/ld+json"]').first.text
+    ld_text = css_select('script[type="application/ld+json"]').map(&:text).join
     assert_no_match(/[\w.+-]+@[\w-]+\.[\w.]+/, ld_text, "no email address anywhere in the structured data")
   ensure
     ENV["FORUM_ENABLED"] = nil

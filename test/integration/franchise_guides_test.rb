@@ -6,8 +6,7 @@ class FranchiseGuidesTest < ActionDispatch::IntegrationTest
   def title = css_select("head title").first.text
   def description = css_select('head meta[name="description"]').first["content"]
   def json_ld = css_select('script[type="application/ld+json"]').flat_map { |n| p = JSON.parse(n.text); p.is_a?(Array) ? p : [ p ] }
-  def faq = json_ld.find { |s| s["@type"] == "FAQPage" }
-  def answers = faq["mainEntity"].to_h { |q| [ q["name"], CGI.unescapeHTML(ActionController::Base.helpers.strip_tags(q["acceptedAnswer"]["text"])).squish ] }
+  def answers = css_select(".faq-item").to_h { |n| [ n.at_css("h3").text.strip, n.at_css("p").text.squish ] }
 
   setup do
     Rails.cache.clear
@@ -44,8 +43,9 @@ class FranchiseGuidesTest < ActionDispatch::IntegrationTest
     assert_select "a[href=?]", season_path(@first.season)
   end
 
-  test "/seasons FAQ is visible, matches the JSON-LD and says what the data says" do
+  test "/seasons FAQ is visible and says what the data says" do
     get seasons_path
+    assert_nil json_ld.find { |s| s["@type"] == "FAQPage" }
     a = answers
     assert_includes a.keys, "How many seasons of Naked and Afraid are there?"
     assert_match(/original Naked and Afraid series has 2 seasons\./, a["How many seasons of Naked and Afraid are there?"])
@@ -54,8 +54,6 @@ class FranchiseGuidesTest < ActionDispatch::IntegrationTest
     assert_includes a["When did Naked and Afraid first air?"], "“The Very First”"
     assert_includes a["When did Naked and Afraid first air?"], "June 1, 1990"
     assert_includes a.keys, "In what order should I watch the seasons?"
-    visible = css_select(".faq-item h3").map { |n| n.text.strip }
-    assert_equal faq["mainEntity"].map { |q| q["name"] }, visible
   end
 
   test "/series title, description, timeline in order of first airing and FAQ" do
@@ -79,7 +77,8 @@ class FranchiseGuidesTest < ActionDispatch::IntegrationTest
     assert_includes a["How many Naked and Afraid series are there?"], "#{Series.count} series, with #{Season.count} seasons and #{Episode.count} episodes"
     assert_includes a["In what order should I watch the Naked and Afraid series?"], "Naked and Afraid (1990)"
     assert_match(/filmed in \d+ countries?/, a["Where was Naked and Afraid filmed?"])
-    assert_select "section[aria-labelledby=series-faq-heading] .faq-item", faq["mainEntity"].size
+    assert_select "section[aria-labelledby=series-faq-heading] .faq-item", answers.size
+    assert_nil json_ld.find { |s| s["@type"] == "FAQPage" }
     # the old content stays
     assert_select ".list-group-item", text: /Naked and Afraid Guide Late/
   end

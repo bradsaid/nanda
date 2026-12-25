@@ -8,8 +8,8 @@
 - content_for :og_title, "Naked and Afraid Survivors"
 - content_for :og_description, "Complete list of survivors with episode totals and challenges."
 
-/ Server-rendered JSON-LD (ItemList of survivors)
-= render_jsonld(survivors_index_jsonld(survivors: @survivors))
+/ Server-rendered JSON-LD (CollectionPage + BreadcrumbList)
+= render_jsonld([survivors_index_jsonld(survivors: @survivors), breadcrumb_jsonld([{ name: "Home", path: root_path }, { name: "Survivors", path: survivors_path }])])
 / ===== end SEO + JSON-LD =====
 
 .container.my-4

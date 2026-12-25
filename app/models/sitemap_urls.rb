@@ -27,7 +27,7 @@ class SitemapUrls
   # The cache key includes a digest of this table, so a deploy that edits a date
   # refreshes the cached sitemap.
   STATIC_LASTMOD = {
-    "/about"            => Date.new(2026, 11, 2),
+    "/about"            => Date.new(2026, 12, 25),
     "/podcasts"         => Date.new(2026, 10, 29),
     "/contact"          => Date.new(2026, 11, 2),
     "/privacy_policy"   => Date.new(2026, 12, 21), # "Last updated" shown on the page

@@ -17,8 +17,8 @@
 - content_for :og_title, "#{season_name}: Cast, Episodes & Locations"
 - content_for :og_description, season_page_description(@season, ov)
 
-/ Server-rendered JSON-LD (TVSeason + ItemList + FAQPage)
-= render_jsonld(season_show_jsonld(season: @season, episodes: @episodes) + [faq_page_jsonld(faq_qas)].compact)
+/ Server-rendered JSON-LD (TVSeason + ItemList + BreadcrumbList)
+= render_jsonld(season_show_jsonld(season: @season, episodes: @episodes))
 / ===== end SEO + JSON-LD =====
 
 

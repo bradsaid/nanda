@@ -11,7 +11,7 @@
 - content_for :og_description, seasons_index_description(stats)
 
 / Server-rendered JSON-LD (ItemList of seasons + BreadcrumbList)
-= render_jsonld([seasons_index_jsonld(seasons: seasons_list), breadcrumb_jsonld([{ name: "Home", path: root_path }, { name: "Seasons", path: seasons_path }]), faq_page_jsonld(faq_qas)].compact)
+= render_jsonld([seasons_index_jsonld(seasons: seasons_list), breadcrumb_jsonld([{ name: "Home", path: root_path }, { name: "Seasons", path: seasons_path }])].compact)
 / ===== end SEO + JSON-LD =====
 
 .pb-3.mb-4.border-bottom.site-header

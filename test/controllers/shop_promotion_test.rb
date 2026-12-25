@@ -340,7 +340,8 @@ class ShopPromotionTest < ActionDispatch::IntegrationTest
     assert_select "link[rel=canonical][href=?]", shop_guide_url("blade")
     assert_select "li.shop-product"
     assert_select ".shop-disclosure"
-    assert_select "script[type='application/ld+json']", /ItemList/
+    assert_select "script[type='application/ld+json']", /BreadcrumbList/
+    assert_select "script[type='application/ld+json']", /CollectionPage/
     count = ShopCatalog.products.count { |p| p[:category] == "blade" }
     assert_select "li.shop-product", count
   end

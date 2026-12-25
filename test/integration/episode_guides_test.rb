@@ -64,16 +64,13 @@ class EpisodeGuidesTest < ActionDispatch::IntegrationTest
       assert_equal ["2023", "2", "Namibia"], cells.drop(1)
     end
 
-    test "#{lang}: FAQ is in the language and its JSON-LD matches the visible text" do
+    test "#{lang}: FAQ is in the language and stays visible without FAQPage JSON-LD" do
       get path
-      faq = json_ld.find { |n| n["@type"] == "FAQPage" }
-      assert_equal lang, faq["inLanguage"]
-      assert_operator faq["mainEntity"].size, :>=, 2
-      faq["mainEntity"].each do |q|
-        assert_select "details summary", text: q["name"]
-        assert_includes css_select("details").map(&:text).join(" ").squish, q["acceptedAnswer"]["text"]
-      end
-      assert_match(/3.*4.*3/, faq["mainEntity"].first["acceptedAnswer"]["text"])
+      assert_nil json_ld.find { |n| n["@type"] == "FAQPage" }
+      questions = css_select("details summary").map { |n| n.text.strip }
+      assert_operator questions.size, :>=, 2
+      questions.each { |q| assert_select "details summary", text: q }
+      assert_match(/3.*4.*3/, css_select("details").map(&:text).join(" "))
       assert_equal "CollectionPage", json_ld.first["@type"]
       assert_equal lang, json_ld.first["inLanguage"]
     end

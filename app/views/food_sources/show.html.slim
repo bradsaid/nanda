@@ -9,7 +9,7 @@
     - first = @food_sources.first
     h1.h3.mb-0.logo
       - if first
-        span.me-1 = food_icon(first)
+        span.me-1 aria-hidden="true" = food_icon(first)
       = food_name
     - if first
       p.subtitle

@@ -100,11 +100,7 @@ module EpisodeGuidesHelper
       breadcrumb_jsonld([
         { name: landing_t(:breadcrumb_home, lang: lang), path: root_path },
         { name: landing_t(:h1, lang: lang), path: EpisodeGuides.path(lang) }
-      ]),
-      { "@context" => "https://schema.org", "@type" => "FAQPage", "inLanguage" => lang,
-        "mainEntity" => qas.map { |qa|
-          { "@type" => "Question", "name" => qa[:q],
-            "acceptedAnswer" => { "@type" => "Answer", "text" => qa[:a].to_s } } } }
+      ])
     ]
   end
 end

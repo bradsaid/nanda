@@ -1,5 +1,5 @@
 / ===== SEO: Item show =====
-- item_name     = @item.name.to_s
+- item_name     = item_display_name(@item)
 - country_param = params[:country].to_s.presence
 - given_ep_cnt  = (@given_ai   || []).map { |ai| ai.appearance&.episode_id }.compact.uniq.size
 - brought_ep_cnt= (@brought_ai || []).map { |ai| ai.appearance&.episode_id }.compact.uniq.size
@@ -7,10 +7,10 @@
 
 / Title + meta
 - content_for :title, item_page_title(item_name, country: country_param)
-- content_for :meta_description, "#{item_name} usage across Naked & Afraid episodes#{country_param ? " in #{country_param}" : ""}: given in #{given_ep_cnt}, brought in #{brought_ep_cnt}, total #{total_cnt}. Episode lists and country breakdown."
+- content_for :meta_description, "#{item_name} usage across Naked and Afraid episodes#{country_param ? " in #{country_param}" : ""}: given in #{given_ep_cnt}, brought in #{brought_ep_cnt}, total #{total_cnt}. Episode lists and country breakdown."
 - content_for :keywords, "#{item_name}, Naked and Afraid item, survival gear, brought items, given items#{country_param ? ", #{country_param}" : ""}"
 - content_for :canonical_url, canonical_request_url
-- content_for :og_title, "#{item_name} – Naked and Afraid Item"
+- content_for :og_title, item_page_title(item_name, country: country_param)
 - content_for :og_description, "Given in #{given_ep_cnt} episode(s), brought in #{brought_ep_cnt}; total #{total_cnt} appearances#{country_param ? " in #{country_param}" : ""}."
 
 / Server-rendered JSON-LD (Product with subjectOf TVEpisodes)
@@ -21,7 +21,9 @@
 .container.my-4
   / Header
   .pb-2.mb-3.border-bottom.site-header
-    h1.h3.mb-0.logo = "#{item_icon(@item)} #{@item.name}"
+    h1.h3.mb-0.logo
+      span.me-1 aria-hidden="true" = item_icon(@item)
+      = item_display_name(@item)
     p.subtitle Analytics for this item across all episodes.
 
   / ---------- Summary: how many challenges this item was brought on ----------
@@ -81,19 +83,29 @@
           .display-6.fw-bold = brought_episode_ids.size
           /.small.text-muted.mt-1 = "Adjusted (continuous=1): #{brought_keys.size}"
 
-  / ---------- Where to buy (above the Given / Brought lists) ----------
-  - if @shop_products.present?
-    .card.shadow-sm.mb-4#item-shop
+  / First-party database value: climates, countries, notable survivalists.
+  - if @top_countries.present? || @top_climates.present? || @notable_survivors.present?
+    .card.shadow-sm.mb-4#item-show-facts
       .card-header
-        h2.h5.mb-0
-          | Shop this item
-          small.ms-2 = "(#{@shop_products.size})"
-        = render "shop/disclosure", compact: true
-        - if (guide = ShopCatalog.guide_for(@shop_products.first))
-          .small.mt-1 = link_to "See the full #{guide.heading} guide →", shop_guide_path(guide.slug)
-      ul.list-group.list-group-flush.my-2
-        - @shop_products.each do |p|
-          = render "shop/product", product: p, item: @item, link_item: false, links: @shop_links
+        h2.h5.mb-0 From the episode database
+      .card-body
+        - if @top_countries.present?
+          p.mb-2
+            strong Top filming countries:
+            |
+            = @top_countries.map { |country, n| "#{country} (#{n})" }.join(", ")
+        - if @top_climates.present?
+          p.mb-2
+            strong Top filming climates:
+            |
+            = @top_climates.map { |climate, n| "#{climate} (#{n})" }.join(", ")
+        - if @notable_survivors.present?
+          p.mb-0
+            strong Notable survivalist usage:
+            |
+            - @notable_survivors.each_with_index do |s, i|
+              = ", " if i.positive?
+              = link_to s.full_name, survivor_path(s)
 
   / ===== Given — by episode (unique within episode) =====
   - given_by_ep = (@given_ai || []).group_by { |ai| ai.appearance.episode }
@@ -187,3 +199,17 @@
               tr
                 td data-label="Country" = r.country.presence || "Unknown"
                 td.text-end data-label="Total" = r.total.to_i
+
+  / Affiliate cards sit below the first-party episode, climate and survivalist data.
+  - if @shop_products.present?
+    .card.shadow-sm.mb-4.mt-4#item-shop
+      .card-header
+        h2.h5.mb-0
+          | Shop this item
+          small.ms-2 = "(#{@shop_products.size})"
+        = render "shop/disclosure"
+        - if (guide = ShopCatalog.guide_for(@shop_products.first))
+          .small.mt-1 = link_to "See the full #{guide.heading} guide →", shop_guide_path(guide.slug)
+      ul.list-group.list-group-flush.my-2
+        - @shop_products.each do |p|
+          = render "shop/product", product: p, item: @item, link_item: false, links: @shop_links

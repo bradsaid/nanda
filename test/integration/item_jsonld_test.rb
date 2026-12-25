@@ -38,9 +38,9 @@ class ItemJsonldTest < ActionDispatch::IntegrationTest
       assert_nil json_ld.find { |s| s["@type"] == "Product" }, "a Product without offers is invalid for rich results"
       page = primary
       assert_equal "ItemPage", page["@type"]
-      assert_equal "machete", page["name"]
+      assert_equal "Machete", page["name"]
       assert_equal "Thing", page["about"]["@type"]
-      assert_equal "machete", page["about"]["name"]
+      assert_equal "Machete", page["about"]["name"]
       assert_equal "blade", page["keywords"]
       assert_nil page["offers"]
       ep = page["about"]["subjectOf"].first
@@ -63,7 +63,7 @@ class ItemJsonldTest < ActionDispatch::IntegrationTest
       get item_path(@item)
       product = primary
       assert_equal "Product", product["@type"]
-      assert_equal "machete", product["name"]
+      assert_equal "Machete", product["name"]
       assert_equal({ "@type" => "Offer", "price" => "24.99", "priceCurrency" => "USD",
                      "url" => "https://www.amazon.com/dp/B000TEST", "availability" => "https://schema.org/InStock" }, product["offers"])
       assert_equal %w[Given\ in\ episodes Brought\ in\ episodes Total\ appearances], product["additionalProperty"].map { |p| p["name"] }

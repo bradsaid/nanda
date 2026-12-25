@@ -12,7 +12,8 @@ class SurvivorAliasesAndFactsTest < ActionDispatch::IntegrationTest
   def description = css_select('head meta[name="description"]').first["content"]
   def json_ld = css_select('script[type="application/ld+json"]').map { |n| JSON.parse(n.text) }.flatten
   def person = json_ld.find { |n| n["@type"] == "Person" }
-  def faq = json_ld.find { |n| n["@type"] == "FAQPage" }
+  def faq_questions = css_select("section[aria-labelledby=faq-heading] details summary").map { |n| n.text.strip }
+  def faq_answers = css_select("section[aria-labelledby=faq-heading] details").to_h { |n| [ n.at_css("summary").text.strip, n.at_css("p").text.squish ] }
 
   # ---- aliases ----
 
@@ -138,8 +139,9 @@ class SurvivorAliasesAndFactsTest < ActionDispatch::IntegrationTest
     assert_nil person["birthDate"]
     assert_nil person["homeLocation"]
     assert_nil person["nationality"]
-    questions = faq["mainEntity"].map { |q| q["name"] }
+    questions = faq_questions
     assert questions.none? { |q| q =~ /How old|Where is|nationality/ }
+    assert_nil json_ld.find { |n| n["@type"] == "FAQPage" }
   end
 
   test "filled-in facts appear in the card, the FAQ and the Person JSON-LD, in sync" do
@@ -158,12 +160,12 @@ class SurvivorAliasesAndFactsTest < ActionDispatch::IntegrationTest
     assert_equal({ "@type" => "Place", "name" => "Austin, Texas" }, person["homeLocation"])
     assert_equal({ "@type" => "Country", "name" => "American" }, person["nationality"])
 
-    answers = faq["mainEntity"].to_h { |q| [q["name"], q["acceptedAnswer"]["text"]] }
+    answers = faq_answers
     assert_match "born in 1985", answers["How old is Allison Frueh?"]
     assert_equal "Allison Frueh's listed hometown is Austin, Texas.", answers["Where is Allison Frueh from?"]
     assert_equal "Allison Frueh's listed nationality is American.", answers["What nationality is Allison Frueh?"]
-    # Each JSON-LD question is visible on the page too.
     answers.each_key { |q| assert_select "details summary", text: q }
+    assert_nil json_ld.find { |n| n["@type"] == "FAQPage" }
   end
 
   test "only the fields that are present produce a Q&A and a row" do
@@ -171,7 +173,7 @@ class SurvivorAliasesAndFactsTest < ActionDispatch::IntegrationTest
     get survivor_path(@survivor)
     assert_select "dt", text: "Hometown"
     assert_select "dt", text: "Born", count: 0
-    questions = faq["mainEntity"].map { |q| q["name"] }
+    questions = faq_questions
     assert_includes questions, "Where is Allison Frueh from?"
     assert_not_includes questions, "How old is Allison Frueh?"
     assert_nil person["birthDate"]
@@ -179,7 +181,7 @@ class SurvivorAliasesAndFactsTest < ActionDispatch::IntegrationTest
 
   test "existing FAQ entries are unchanged and still lead" do
     get survivor_path(@survivor)
-    questions = faq["mainEntity"].map { |q| q["name"] }
+    questions = faq_questions
     assert_equal "Which Naked and Afraid seasons has Allison Frueh appeared in?", questions.first
   end
 

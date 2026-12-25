@@ -6,7 +6,7 @@ li.list-group-item.shop-product id=ShopCatalog.anchor(product)
   .shop-product-row
     .shop-product-image
       - if product[:image].present?
-        = image_tag product[:image], alt: product[:product], loading: "lazy", referrerpolicy: "no-referrer"
+        = image_tag product[:image], alt: product[:product], width: 112, height: 112, loading: "lazy", decoding: "async", referrerpolicy: "no-referrer"
       - else
         span.shop-product-placeholder aria-hidden="true" 🛒
     .shop-product-info

@@ -442,7 +442,7 @@
                 - row[:survivors].each do |s|
                   = link_to s.full_name, survivor_path(s), class: "badge rounded-pill text-bg-light border text-decoration-none fw-normal fs-6"
 
-    / ===== FAQ (visible content backing the FAQPage schema) =====
+    / ===== FAQ (visible Q&A; FAQPage JSON-LD is no longer emitted) =====
     - faq_qas = survivor_faq_qas(@survivor)
     - if faq_qas.any?
       section.card.shadow-sm.mt-4 aria-labelledby="faq-heading"

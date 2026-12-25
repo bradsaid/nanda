@@ -75,6 +75,11 @@
     }
   }
 
+  // One physical click can surface as both click and auxclick, and Turbo Drive
+  // keeps this listener across visits. Track each event once.
+  var lastClickKey = "";
+  var lastClickAt = 0;
+
   function onClick(event) {
     if (location.pathname.indexOf("/admin") === 0) return;
     if (event.type === "auxclick" && event.button !== 1) return;
@@ -84,6 +89,12 @@
 
     var dest = outboundHref(anchor);
     if (!dest) return;
+
+    var key = event.type + "|" + dest + "|" + (event.timeStamp || 0);
+    var now = Date.now();
+    if (key === lastClickKey && now - lastClickAt < 750) return;
+    lastClickKey = key;
+    lastClickAt = now;
 
     send({
       destination_url: dest,
