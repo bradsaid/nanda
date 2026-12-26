@@ -21,6 +21,7 @@ class Episode < ApplicationRecord
   has_many :appearances, dependent: :destroy
   accepts_nested_attributes_for :appearances, allow_destroy: true,
     reject_if: proc { |attrs| attrs['survivor_id'].blank? }
+  after_save :remove_exited_survivors_from_later_episodes
   has_many :appearance_items, through: :appearances
   has_many :survivors, through: :appearances
   has_many :episode_traps, dependent: :destroy
@@ -148,6 +149,50 @@ class Episode < ApplicationRecord
 
   def team_count = self.class.team_count_for(participant_arrangement)
   def multi_team? = team_count > 1
+
+  # Saving an exit episode also sweeps leftover later-episode rows, even
+  # when the appearance itself did not change on this submit.
+  def remove_exited_survivors_from_later_episodes
+    return unless season&.continuous_story_effective?
+
+    appearances.each do |appearance|
+      appearance.remove_later_continuous_appearances if appearance.result.present?
+    end
+  end
+
+  # Survivors who already have a result on an earlier episode of this
+  # continuous-story season. Compared by episode number, matching the admin
+  # copy-participants endpoint: imported rows often have no air date.
+  def prior_exit_survivor_ids
+    return [] unless persisted? && season&.continuous_story_effective? && number_in_season.present?
+
+    Appearance.joins(:episode)
+      .where(episodes: { season_id: season_id })
+      .where("episodes.number_in_season < ?", number_in_season)
+      .where.not(result: [ nil, "" ])
+      .distinct
+      .pluck(:survivor_id)
+  end
+
+  # Bulk-imported continuous seasons list the whole cast on every episode.
+  # A later row is leftover unless this episode itself records a result or
+  # items — those mean the survivor actually appears here.
+  def leftover_after_prior_exit?(appearance, prior_ids = prior_exit_survivor_ids)
+    return false unless prior_ids.include?(appearance.survivor_id)
+    return false if appearance.result.present?
+    appearance.appearance_items.none?
+  end
+
+  # Cast the admin episode form should treat as current: drop leftover
+  # post-exit rows so they are not offered as builders, food-source
+  # survivors, or medical-call subjects.
+  def admin_form_survivors
+    prior_ids = prior_exit_survivor_ids
+    appearances.includes(:survivor, :appearance_items).filter_map do |appearance|
+      next if leftover_after_prior_exit?(appearance, prior_ids)
+      appearance.survivor
+    end.uniq.sort_by { |survivor| survivor.full_name.to_s }
+  end
 
   # False when the arrangement tells us nothing about teams (blank, "Group", free text),
   # so team_count is just the default of 1 and a human should check 2+ survivor episodes.

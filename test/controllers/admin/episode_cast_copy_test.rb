@@ -115,4 +115,65 @@ class Admin::EpisodeCastCopyTest < ActionDispatch::IntegrationTest
       } }
     end
   end
+
+  test "edit form hides a leftover row for someone who already exited earlier" do
+    leftover = @e2.appearances.create!(survivor: @tapper)
+    @e2.episode_shelters.create!(shelter_type: "Lean To")
+    get edit_admin_episode_path(@e2)
+    assert_response :success
+    assert_select "tr.participant-row select[name*='[survivor_id]'] option[selected][value=?]", @stayer.id.to_s
+    assert_select "tr.participant-row select[name*='[survivor_id]'] option[selected][value=?]", @tapper.id.to_s, count: 0
+    assert_select "tr.leftover-prior-exit input[name*='[id]'][value=?]", leftover.id.to_s
+    assert_select "tr.leftover-prior-exit input[name*='[_destroy]'][value='1']"
+    assert_select ".builder-checkboxes label", text: "Stays In"
+    assert_select ".builder-checkboxes label", text: "Taps Out", count: 0
+  end
+
+  test "a later appearance with items still shows, even after an earlier exit" do
+    leftover = @e2.appearances.create!(survivor: @tapper)
+    leftover.appearance_items.create!(item: Item.create!(name: "Kept knife"), source: "brought", quantity: 1)
+    get edit_admin_episode_path(@e2)
+    assert_response :success
+    assert_select "tr.participant-row select[name*='[survivor_id]'] option[selected][value=?]", @tapper.id.to_s
+    assert_select "tr.leftover-prior-exit", count: 0
+  end
+
+  test "the episode where someone taps still lists them" do
+    get edit_admin_episode_path(@e1)
+    assert_response :success
+    assert_select "tr.participant-row select[name*='[survivor_id]'] option[selected][value=?]", @tapper.id.to_s
+  end
+
+  test "saving a tap on an earlier episode removes leftover later appearances" do
+    leftover_e2 = @e2.appearances.create!(survivor: @tapper)
+    leftover_e3 = @e3.appearances.create!(survivor: @tapper)
+    tap_row = @e1.appearances.find_by!(survivor: @tapper)
+
+    patch admin_episode_path(@e1), params: { episode: {
+      title: "One",
+      appearances_attributes: {
+        "0" => { id: tap_row.id, survivor_id: @tapper.id, result: "tap_out", days_lasted: 4 }
+      }
+    } }
+
+    assert_redirected_to admin_episodes_path
+    assert_not Appearance.exists?(leftover_e2.id)
+    assert_not Appearance.exists?(leftover_e3.id)
+    assert Appearance.exists?(@e2.appearances.find_by!(survivor: @stayer).id)
+  end
+
+  test "saving the later episode drops the leftover prior-exit row" do
+    leftover = @e2.appearances.create!(survivor: @tapper)
+    stayer_row = @e2.appearances.find_by!(survivor: @stayer)
+    patch admin_episode_path(@e2), params: { episode: {
+      title: "Two",
+      appearances_attributes: {
+        "0" => { id: leftover.id, _destroy: "1" },
+        "1" => { id: stayer_row.id, survivor_id: @stayer.id }
+      }
+    } }
+    assert_redirected_to admin_episodes_path
+    assert_not Appearance.exists?(leftover.id)
+    assert Appearance.exists?(stayer_row.id)
+  end
 end

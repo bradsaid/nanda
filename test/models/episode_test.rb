@@ -42,6 +42,25 @@ class EpisodeTest < ActiveSupport::TestCase
     [nil, "", "Group", "Tribes of Eight"].each { |a| assert_not Episode.new(participant_arrangement: a).team_count_known?, a.inspect }
   end
 
+  test "prior_exit_survivor_ids lists people who left an earlier continuous episode" do
+    series = Series.create!(name: "Exit XL", continuous_story: true)
+    season = Season.create!(series: series, number: 1, year: 2015)
+    location = locations(:one)
+    e1 = Episode.create!(season: season, number_in_season: 1, title: "One", location: location)
+    e2 = Episode.create!(season: season, number_in_season: 2, title: "Two", location: location)
+    tapper = Survivor.create!(full_name: "Already Gone")
+    stayer = Survivor.create!(full_name: "Still Here")
+    e1.appearances.create!(survivor: tapper, result: "tap_out")
+    e1.appearances.create!(survivor: stayer)
+    leftover = e2.appearances.create!(survivor: tapper)
+    e2.appearances.create!(survivor: stayer)
+
+    assert_equal [ tapper.id ], e2.prior_exit_survivor_ids
+    assert e2.leftover_after_prior_exit?(leftover)
+    assert_equal [ "Still Here" ], e2.admin_form_survivors.map(&:full_name)
+    assert_empty e1.prior_exit_survivor_ids
+  end
+
   test "the SQL team count agrees with the Ruby one for every arrangement" do
     tricky = [" 3 + 2 ", "3+2+", "+", "0", "3+0+2", "3+x+2", "three", "2.5", "-3", "99999999999999999999+1"]
     (PRODUCTION_ARRANGEMENTS.keys + tricky).each do |arrangement|

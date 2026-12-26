@@ -12,7 +12,8 @@
 - shelter_types = ["A-Frame", "Lean To", "Debris Hut", "Raised Platform", "Tarp Shelter", "Cave", "Tree House", "Hammock", "Teepee", "Dugout", "Boma", "Sapling", "Wickiup"]
 - trap_types = ["Snare", "Deadfall", "Fish Basket", "Arapuca", "Terrapin"]
 - trap_results = ["Success", "Fail"]
-- episode_survivors = episode.persisted? ? episode.survivors.order(:full_name).to_a : []
+- prior_exit_ids = episode.persisted? ? episode.prior_exit_survivor_ids : []
+- episode_survivors = episode.persisted? ? episode.admin_form_survivors : []
 
 .col-12.mb-3
   details.card.border-info.shadow-sm
@@ -159,38 +160,45 @@
         = f.fields_for :appearances do |af|
           - a = af.object
           - i = af.object_name[/\[(\d+)\]\z/, 1]
-          tr.participant-row data-appearance-idx=i
-            td
-              = af.hidden_field :id
-              = af.collection_select :survivor_id, Survivor.order(:full_name), :id, :full_name, { include_blank: "Select survivor..." }, { class: "form-select form-select-sm" }
-            td = af.select :role, roles, { include_blank: "" }, { class: "form-select form-select-sm" }
-            td = af.number_field :starting_psr, class: "form-control form-control-sm", step: 0.1, min: 0, max: 10, style: "width:70px"
-            td = af.number_field :ending_psr, class: "form-control form-control-sm", step: 0.1, min: 0, max: 10, style: "width:70px"
-            td = af.number_field :days_lasted, class: "form-control form-control-sm", min: 0, style: "width:65px"
-            td = af.select :result, results, { include_blank: "" }, { class: "form-select form-select-sm" }
-            td = af.number_field :weight_loss, class: "form-control form-control-sm", min: 0, style: "width:70px"
-            td.text-center = af.check_box :partner_replacement, class: "form-check-input"
-            td
-              = af.hidden_field :_destroy, value: "0"
-              button.btn.btn-sm.btn-outline-danger.remove-participant-btn type="button" &times;
-          tr.items-row
-            td colspan="9"
-              .ps-3.pb-2
-                small.text-muted.fw-bold Items
-                .items-container data-appearance-idx=i
-                  = af.fields_for :appearance_items do |aif|
-                    .d-flex.align-items-center.gap-1.mb-1.item-entry
-                      = aif.hidden_field :id
-                      = aif.collection_select :item_id, Item.order(:name), :id, :name, { include_blank: "Select item..." }, { class: "form-select form-select-sm", style: "width:200px" }
-                      = aif.text_field :subtype, class: "form-control form-control-sm", style: "width:140px", placeholder: "Specifically..."
-                      = aif.select :source, sources, { include_blank: "Source..." }, { class: "form-select form-select-sm item-source", style: "width:120px" }
-                      - unclassified = aif.object.persisted? && aif.object.source_given? && aif.object.given_scope.nil?
-                      = aif.select :given_scope, given_scopes, { include_blank: (unclassified ? "Not set yet (counted per person)" : false), selected: (unclassified ? nil : (aif.object.given_scope.presence || AppearanceItem::DEFAULT_GIVEN_SCOPE)) }, { class: "form-select form-select-sm item-given-scope", style: "width:#{unclassified ? 240 : 170}px; #{'display:none' unless aif.object.source_given?}", disabled: !aif.object.source_given?, title: "Given to the whole team (counted once) or to each person", "aria-label": "Given to" }
-                      span.small.text-muted.team-count-note.item-given-scope-note style=("display:none" unless aif.object.source_given?) = team_note
-                      = aif.number_field :quantity, class: "form-control form-control-sm", min: 1, style: "width:60px", placeholder: "Qty"
-                      = aif.hidden_field :_destroy, value: "0"
-                      button.btn.btn-sm.btn-outline-danger.remove-item-btn type="button" &times;
-                button.btn.btn-sm.btn-outline-secondary.add-item-btn type="button" data-appearance-idx=i + Item
+          - if a.persisted? && episode.leftover_after_prior_exit?(a, prior_exit_ids)
+            / Hidden destroy so saving the episode drops the leftover import row.
+            tr.d-none.leftover-prior-exit
+              td colspan="9"
+                = af.hidden_field :id
+                = af.hidden_field :_destroy, value: "1"
+          - else
+            tr.participant-row data-appearance-idx=i
+              td
+                = af.hidden_field :id
+                = af.collection_select :survivor_id, Survivor.order(:full_name), :id, :full_name, { include_blank: "Select survivor..." }, { class: "form-select form-select-sm" }
+              td = af.select :role, roles, { include_blank: "" }, { class: "form-select form-select-sm" }
+              td = af.number_field :starting_psr, class: "form-control form-control-sm", step: 0.1, min: 0, max: 10, style: "width:70px"
+              td = af.number_field :ending_psr, class: "form-control form-control-sm", step: 0.1, min: 0, max: 10, style: "width:70px"
+              td = af.number_field :days_lasted, class: "form-control form-control-sm", min: 0, style: "width:65px"
+              td = af.select :result, results, { include_blank: "" }, { class: "form-select form-select-sm" }
+              td = af.number_field :weight_loss, class: "form-control form-control-sm", min: 0, style: "width:70px"
+              td.text-center = af.check_box :partner_replacement, class: "form-check-input"
+              td
+                = af.hidden_field :_destroy, value: "0"
+                button.btn.btn-sm.btn-outline-danger.remove-participant-btn type="button" &times;
+            tr.items-row
+              td colspan="9"
+                .ps-3.pb-2
+                  small.text-muted.fw-bold Items
+                  .items-container data-appearance-idx=i
+                    = af.fields_for :appearance_items do |aif|
+                      .d-flex.align-items-center.gap-1.mb-1.item-entry
+                        = aif.hidden_field :id
+                        = aif.collection_select :item_id, Item.order(:name), :id, :name, { include_blank: "Select item..." }, { class: "form-select form-select-sm", style: "width:200px" }
+                        = aif.text_field :subtype, class: "form-control form-control-sm", style: "width:140px", placeholder: "Specifically..."
+                        = aif.select :source, sources, { include_blank: "Source..." }, { class: "form-select form-select-sm item-source", style: "width:120px" }
+                        - unclassified = aif.object.persisted? && aif.object.source_given? && aif.object.given_scope.nil?
+                        = aif.select :given_scope, given_scopes, { include_blank: (unclassified ? "Not set yet (counted per person)" : false), selected: (unclassified ? nil : (aif.object.given_scope.presence || AppearanceItem::DEFAULT_GIVEN_SCOPE)) }, { class: "form-select form-select-sm item-given-scope", style: "width:#{unclassified ? 240 : 170}px; #{'display:none' unless aif.object.source_given?}", disabled: !aif.object.source_given?, title: "Given to the whole team (counted once) or to each person", "aria-label": "Given to" }
+                        span.small.text-muted.team-count-note.item-given-scope-note style=("display:none" unless aif.object.source_given?) = team_note
+                        = aif.number_field :quantity, class: "form-control form-control-sm", min: 1, style: "width:60px", placeholder: "Qty"
+                        = aif.hidden_field :_destroy, value: "0"
+                        button.btn.btn-sm.btn-outline-danger.remove-item-btn type="button" &times;
+                  button.btn.btn-sm.btn-outline-secondary.add-item-btn type="button" data-appearance-idx=i + Item
 
     / Empty row template for adding new participants
     template#participant-template
@@ -505,7 +513,9 @@
             tr.medical-call-row
               td
                 = mcf.hidden_field :id
-                = mcf.select :survivor_id, options_from_collection_for_select(@episode.survivors.order(:full_name), :id, :full_name, mc.survivor_id), { include_blank: "Select..." }, { class: "form-select form-select-sm" }
+                - medical_survivors = episode_survivors.dup
+                - medical_survivors << mc.survivor if mc.survivor && medical_survivors.exclude?(mc.survivor)
+                = mcf.select :survivor_id, options_from_collection_for_select(medical_survivors, :id, :full_name, mc.survivor_id), { include_blank: "Select..." }, { class: "form-select form-select-sm" }
               td = mcf.text_field :reason, class: "form-control form-control-sm", placeholder: "e.g. dehydration"
               td.text-center
                 = mcf.check_box :led_to_tapout, class: "form-check-input"
