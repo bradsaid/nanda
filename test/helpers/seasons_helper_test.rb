@@ -43,4 +43,23 @@ class SeasonsHelperTest < ActionView::TestCase
   test "nil season yields an empty label" do
     assert_equal "", season_label(nil)
   end
+
+  test "Naked and Afraid seasons 16, 18, and 19 are listed on Disney+" do
+    [ 16, 18, 19 ].each do |number|
+      services = services_for("Naked and Afraid", number)
+      assert_equal "https://www.disneyplus.com/", services[:disney_plus], "season #{number}"
+    end
+  end
+
+  test "Naked and Afraid XL seasons 7, 8, and 10 are listed on Disney+" do
+    [ 7, 8, 10 ].each do |number|
+      services = services_for("Naked and Afraid XL", number)
+      assert_equal "https://www.disneyplus.com/", services[:disney_plus], "XL season #{number}"
+    end
+  end
+
+  test "Naked and Afraid Global Showdown is listed on Disney+" do
+    services = services_for("Naked and Afraid: Global Showdown", 1)
+    assert_equal "https://www.disneyplus.com/", services[:disney_plus]
+  end
 end

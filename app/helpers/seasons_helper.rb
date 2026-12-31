@@ -64,7 +64,7 @@ module SeasonsHelper
         "Naked and Afraid" => begin
           h = {}
           (1..19).each { |n| h[n] = { discovery_plus: "https://www.discoveryplus.com/" } }
-          [4, 5, 11, 12, 14].each   { |n| h[n][:disney_plus]  = "https://www.disneyplus.com/" }
+          [4, 5, 11, 12, 14, 16, 18, 19].each { |n| h[n][:disney_plus] = "https://www.disneyplus.com/" }
           [4, 5, 7, 11, 12, 14, 18].each { |n| h[n][:hulu]    = "https://www.hulu.com/" }
           [18, 19].each             { |n| h[n][:max]          = "https://play.hbomax.com/" }
           [17, 18].each             { |n| h[n][:discovery_go] = "https://go.discovery.com/" }
@@ -77,7 +77,7 @@ module SeasonsHelper
         "Naked and Afraid XL" => begin
           h = {}
           (1..10).each { |n| h[n] = { discovery_plus: "https://www.discoveryplus.com/" } }
-          h[4][:disney_plus]   = "https://www.disneyplus.com/"
+          [4, 7, 8, 10].each { |n| h[n][:disney_plus] = "https://www.disneyplus.com/" }
           h[4][:hulu]          = "https://www.hulu.com/"
           [9, 10].each { |n| h[n][:discovery_go] = "https://go.discovery.com/" }
           h
@@ -113,7 +113,8 @@ module SeasonsHelper
         },
         "Naked and Afraid: Global Showdown" => {
           1 => { discovery_go: "https://go.discovery.com/",
-                 max:          "https://play.hbomax.com/" }
+                 max:          "https://play.hbomax.com/",
+                 disney_plus:  "https://www.disneyplus.com/" }
         },
         "Naked and Afraid Shipwrecked" => {
           1 => { discovery_go: "https://go.discovery.com/",
