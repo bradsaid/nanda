@@ -8,6 +8,11 @@
 # (repeat offenders) get 403. Legitimate visitors are never touched.
 #
 # The cache store defaults to `Rails.cache` which is Solid Cache in prod.
+#
+# Throttles key on `req.ip` (Rack::Request#ip). That value is the real visitor
+# only when trusted proxies are configured: see
+# config/initializers/trusted_proxies.rb. Cloudflare edge IPs are trusted
+# there so two visitors arriving through the same edge do not share a bucket.
 
 class Rack::Attack
   # Disable in test env so integration specs don't get blocked by empty-UA
